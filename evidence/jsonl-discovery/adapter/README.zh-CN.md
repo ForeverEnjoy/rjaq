@@ -1,8 +1,10 @@
-# 在 55aea31 上复现 #711
+# 在 7b2ac61 上复现 #711
 
 [English](README.md) | 简体中文
 
-适配器测量 JSON 值的区间定位和串行 `.n` 求值。测量使用提交 `55aea31d39ea76ff91b1bb64b9886f09e9aaf78c` 的独立源码副本，保留原工作树和公开 CLI 的行为，不启动工作线程，不设结果队列，也不涉及修改解释器的方案。
+适配器测量 JSON 值的区间定位和串行 `.n` 求值。测量使用提交 `7b2ac61a3d27cb91eefd5c8cdd584465ee3c23a0` 的独立源码副本，保留原工作树和公开 CLI 的行为，不启动工作线程，不设结果队列，也不涉及修改解释器的方案。
+
+与 55aea31 相比，测量驱动只改动了 `prepare.py`。它将源码固定到 7b2ac61，并将原有测量逻辑接入 CLI 新增的求值回调，保留求值错误分类和统一的退出处理。测量模块、计数逻辑、测试数据、检查和证明命令均保持不变。仅供测试的并行工作线程仍然关闭。
 
 ## 构建
 
@@ -18,7 +20,7 @@ base="$execroot/bazel-out/k8-fastbuild/bin/external/rattle+"
 export RATTLE_BIN="$base/rattle"
 export RATTLE_LIBRARY="$base/library"
 bash build.sh "$repo"
-python3 check.py "$fixtures" --reference "$repo/bazel-bin/rjaq" --json checks.json
+python3 check.py "$fixtures" --reference "$released_cli" --json checks.json
 python3 calibrate.py "$fixtures"
 python3 verdict.py "$execroot" plain count --threads 4
 python3 check.py "$fixtures" --reference "$released_cli" --verdict --json checks-verdict.json

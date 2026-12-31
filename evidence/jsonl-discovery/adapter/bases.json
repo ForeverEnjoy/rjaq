@@ -1,0 +1,100 @@
+{
+  "bases": [
+    "55aea31d39ea76ff91b1bb64b9886f09e9aaf78c",
+    "7b2ac61a3d27cb91eefd5c8cdd584465ee3c23a0"
+  ],
+  "release": "649d7c5bd804411583295a50d10bdac29aca4d632bfb7d2eb65a86ddd3ded4b5",
+  "before": {
+    "plain": "d3688701c7b360946d5771aa0e4224e374bce5a8c58569bded5278dba17cb3a9",
+    "count": "767cd2a8f563aeca425bd64160894e3b638f4f1e71b5f4f1518acb6bd6ff316a"
+  },
+  "after": {
+    "plain": "6bcc2636266a66432327b0c9be81eb3f8df8c5abb26f0b01829d142aa2fa7ffa",
+    "count": "ef34dc1d994975cdda665ca39c399dd850c8e9a4bdd593950f51791d2f957434"
+  },
+  "adapter_changed": {
+    "README.md": [
+      "7a7fbecb4a6d490c1dfed12f064b867cedd12df4124d6838ea698649828047cc",
+      "e9f03178b7bb1f344d965ce827a462e0fa9c4c2675bfa06bfe63f55963d7fcb7"
+    ],
+    "prepare.py": [
+      "cd9391b584e9f5764d00784692fe26af52125472a746478b7415d7e9a384e7c2",
+      "7884183e3fb7a78c3fca8a8fb0a412f07f1cb2493b0f75ec860192b205c98bab"
+    ],
+    "plain.patch": [
+      "cd9554ca6db4abc08fd9a9ed052bcc3bb0e08c469da9b6fba8a15db342852918",
+      "f7a033c165f2e83d7c1e70aa1adeef3616e274ca37c82ff561027fc4fc446bc3"
+    ],
+    "count.patch": [
+      "f4097e0d8ff7adf2a3cc5ff9240c2efec66faf7c7edb2d40e1e1253d9df4aa8b",
+      "3c5ccb699fe1b9b39e2103e70300e660d765f002f4c8639d8d0e0ca621bec389"
+    ]
+  },
+  "tests_equal": 162,
+  "normalized_tests_sha256": "613a3205cbae91c4e66a50af4aa824757658ab159882e13f312e50feab0b4e4d",
+  "normalized_report_sha256": "ee8e0b2169f715534bed979c8c75acbda6472889c3125eab31260fd06e8d44b5",
+  "calibration_cases_sha256": "0aff67b7596900361759bf20028ae687f1931626dc6b61e488b73860d16535e7",
+  "cases_equal": [
+    "small",
+    "discarded",
+    "nested",
+    "selected"
+  ],
+  "sources": {
+    "plain": {
+      "added": [
+        "src/parallel.rt",
+        "src/parallel/query.rt",
+        "src/parallel/tests.rt",
+        "src/parallel/worker.rt"
+      ],
+      "changed": [
+        "proofs/Lib.antt",
+        "src/builtins.rt",
+        "src/builtins/time.rt",
+        "src/eval.rt",
+        "src/index.rt",
+        "src/json.rt",
+        "src/main.rt",
+        "src/output.rt",
+        "src/planner.rt"
+      ],
+      "equal_count": 78,
+      "non_main_patch_normalized_sha256": "c7b2e1d43ee3e9fc7c07c13120aec5ecf53aede2ddaa1bf60c51bc2c11a0ac79"
+    },
+    "count": {
+      "added": [
+        "src/parallel.rt",
+        "src/parallel/query.rt",
+        "src/parallel/tests.rt",
+        "src/parallel/worker.rt"
+      ],
+      "changed": [
+        "proofs/Lib.antt",
+        "src/builtins.rt",
+        "src/builtins/time.rt",
+        "src/eval.rt",
+        "src/index.rt",
+        "src/json.rt",
+        "src/main.rt",
+        "src/output.rt",
+        "src/planner.rt"
+      ],
+      "equal_count": 78,
+      "non_main_patch_normalized_sha256": "eca09b942bb6f0f2315f3b8ad533903a462833dd1682e629f06aca9da146d18a"
+    }
+  },
+  "proofs": {
+    "plain": {
+      "bodies": "183f11d05a2bc72f93e2398b994889327f752d5535d5baf0880bcaed252339a5",
+      "theorem": "270d2874bf3ec61af44f4c48af9a2a85a5706b330d824563bae60d776e97fed1",
+      "verdict": "6bcc2636266a66432327b0c9be81eb3f8df8c5abb26f0b01829d142aa2fa7ffa"
+    },
+    "count": {
+      "bodies": "acc6b884eb00c3a7d7f8b8d6f20bd8b0b2dbeb802ee8d9ece89d747d8203e112",
+      "theorem": "43cb0fd5c20c351c4f212c6c8a19ef19201e1be23192ec592501ddc190fb3275",
+      "verdict": "ef34dc1d994975cdda665ca39c399dd850c8e9a4bdd593950f51791d2f957434"
+    }
+  },
+  "archive_sha256": "b309878ac253305338c1deb3f23a1c8bf820a1a7a959522d6405ee7cb2f304eb"
+}

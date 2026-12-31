@@ -76,7 +76,7 @@ def check_builds(ids, calibration):
     files = """README.md build.sh prepare.py instrument.py probe.rt measure.rt
         sample.rt verdict.py logic.tsv check.py calibrate.py generate.py
         plain.patch count.patch all-control.patch""".split()
-    same(ids['base'], '55aea31d39ea76ff91b1bb64b9886f09e9aaf78c', 'base')
+    same(ids['base'], '7b2ac61a3d27cb91eefd5c8cdd584465ee3c23a0', 'base')
     bundle = ADAPTER / 'patches.json'
     packed = read(bundle) if bundle.exists() else {}
     if bundle.exists():
@@ -103,7 +103,7 @@ def check_builds(ids, calibration):
         proof = read(ADAPTER / (build + '-verdict.json'))
         same(proof.pop('flavor'), build, 'flavor')
         inputs = sources[build] = proof.pop('sources')
-        same(len(inputs), 87, build, 'source file count')
+        same(len(inputs), 91, build, 'source file count')
         hashes(inputs)
         patch = patches[build + '.patch']
         same(proof['patch'], sha(patch), build, 'patch')
@@ -536,8 +536,12 @@ def main():
         specs, manifest, counts = fixtures(Path(tmp), ids)
     stats = check_tests(report, specs, manifest, counts, calibration, ids)
     check_timing(timing, ids, binaries, stats, manifest)
+    for suffix in ('b', 'c'):
+        other = read(ROOT / ('timing-' + suffix + '.json'))
+        same(other['sha256'], timing['sha256'], 'repeat tools')
+        check_timing(other, ids, binaries, stats, manifest)
     print('PASS  15 adapter files, 2 verdict records, 9 generated fixtures, 4 control inputs,')
-    print('      162 matching checks per CLI, 4 Keep::All calibrations, 120 timing samples, 20 medians')
+    print('      162 matching checks per CLI, 4 Keep::All calibrations, 360 timing samples, 60 medians')
 
 
 if __name__ == '__main__':

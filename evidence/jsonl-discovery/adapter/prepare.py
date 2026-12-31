@@ -7,7 +7,7 @@ source=Path(sys.argv[1]).resolve()
 flavor=sys.argv[2]
 if flavor not in ('plain','count'):
     raise SystemExit('expected plain or count')
-pin='55aea31d39ea76ff91b1bb64b9886f09e9aaf78c'
+pin='7b2ac61a3d27cb91eefd5c8cdd584465ee3c23a0'
 tree=root/'work'/flavor
 tree.mkdir(parents=True,exist_ok=True)
 subprocess.run(['git','-C',str(source),'cat-file','-e',pin+'^{commit}'],check=True)
@@ -27,10 +27,11 @@ def save(name,base,text):
 p='src/main.rt'
 base=(tree/p).read_text()
 main=replace(base,'mod planner;','mod planner;\nmod probe;')
-main=replace(main,'fn cli(opts: &Options, report: &mut Diagnostic)', 'fn cli(opts: &Options, report: &mut Diagnostic, probe: &mut probe::Request)')
-main=replace(main,'program.files(opts, &mut io::stdout().lock(), report)','probe.run(&program, opts, &mut io::stdout().lock(), report)')
-main=replace(main,'    let result = opts.parse().map_err(|e| (2, e)).and_then(|_| cli(&opts, &mut report));','''    let mut probe = probe::Request::parse(&mut opts);
-    let result = cli(&opts, &mut report, &mut probe);
+main=replace(main,'    let result = opts.parse().map_err(|e| (2, e)).and_then(|_| cli(&opts, &mut report, &mut serial_files));','''    let mut probe = probe::Request::parse(&mut opts);
+    let result = cli(&opts, &mut report, &mut |program, opts, report| {
+        report.category = "evaluation";
+        probe.run(program, opts, &mut io::stdout().lock(), report)
+    });
     probe.save();''')
 save(p,base,main)
 j='src/json.rt'; r='src/json/ranges.rt'

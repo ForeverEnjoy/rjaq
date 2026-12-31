@@ -1,6 +1,8 @@
-# Reproduce #711 on 55aea31
+# Reproduce #711 on 7b2ac61
 
-The adapter measures JSON range discovery and serial `.n` evaluation in independent copies of `55aea31d39ea76ff91b1bb64b9886f09e9aaf78c`. It leaves the checkout and public CLI alone. There are no worker threads, queues of replies or proposed interpreter changes.
+The adapter measures JSON range discovery and serial `.n` evaluation in independent copies of `7b2ac61a3d27cb91eefd5c8cdd584465ee3c23a0`. It leaves the checkout and public CLI alone. There are no worker threads, queues of replies or proposed interpreter changes.
+
+The only driver change since 55aea31 is in `prepare.py`. It pins 7b2ac61 and passes the existing probe to the CLI's new evaluation callback, retaining the evaluation category and common exit handling. The measurement module, counting hooks, fixtures, checks and proof commands are unchanged. The test-only parallel worker remains disabled.
 
 ## Build
 
@@ -16,7 +18,7 @@ base="$execroot/bazel-out/k8-fastbuild/bin/external/rattle+"
 export RATTLE_BIN="$base/rattle"
 export RATTLE_LIBRARY="$base/library"
 bash build.sh "$repo"
-python3 check.py "$fixtures" --reference "$repo/bazel-bin/rjaq" --json checks.json
+python3 check.py "$fixtures" --reference "$released_cli" --json checks.json
 python3 calibrate.py "$fixtures"
 python3 verdict.py "$execroot" plain count --threads 4
 python3 check.py "$fixtures" --reference "$released_cli" --verdict --json checks-verdict.json

@@ -6,6 +6,8 @@ trap 'rm -rf -- "$tmp"' EXIT
 sha256sum --check --quiet SHA256SUMS
 python3 -IBS evidence-verify.py
 python3 -IBS audit-controls.py
+python3 -IBS aggregate.py > "$tmp/aggregate.json"
+cmp aggregate.json "$tmp/aggregate.json"
 python3 -IBS generate.py "$tmp/data" >"$tmp/generation"
 cd peers
 sha256sum --check --quiet SHA256SUMS

@@ -20,8 +20,8 @@
     "std=$RATTLE_ROOT/library/std/std.rti",
     "rjaq=src/main.rt,core,std"
   ],
-  "control": "39211ce443402af8229ef41008d5eee163e5c49aedcd3342cb39881bf5f2c41b",
-  "counting": "f2dfcadaca40c7fc7a4f0a35239c586c7b57d5d0b1e58088117d7f552cdfa41f",
+  "control": "d3415307618cc6b158b9ea1285925c0cc3a13edea015a086407819c23f42e1e7",
+  "counting": "0a9254495024072cf8d3542585210c3e7f1a06498b184c87c0ebc66613e90c73",
   "patch": "5615b4ab1b67b8e9d77beeeb7564764a63d771f3f60b4b5be9abb073a8230549",
   "cases": {
     "small": {

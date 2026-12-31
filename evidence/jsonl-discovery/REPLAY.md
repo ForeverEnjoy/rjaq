@@ -27,7 +27,7 @@ PY
 
 ## Rebuild and remeasure
 
-Use a clean Linux x86-64 checkout of the exact revision in [build.json](build.json) with the pinned project setup. Build the CLI and test harness with Rattle proofs following the [contribution instructions](../../CONTRIBUTING.md). The recorded main run used the proof-checked binaries, all 437 native tests, standalone and scale checks, the differential and planner suites, forward and same-build upgrade checks, pinned upstream and stable comparisons. The stable asset and formula are identified in [programs.json](peers/programs.json).
+Use a clean Linux x86-64 checkout of the exact revision in [build.json](build.json) with the pinned project setup. Build the CLI and test harness with Rattle proofs following the [contribution instructions](../../CONTRIBUTING.md). The recorded main run used the proof-checked binaries, all 453 native tests, standalone and scale checks, the differential and planner suites, forward and same-build upgrade checks, pinned upstream and stable comparisons. The stable asset and formula are identified in [programs.json](peers/programs.json).
 
 Use a scratch copy so the archived records stay unchanged. Example setup from the evidence directory follows. Supply absolute paths for the checkout, verified release and GNU time. Choose a logical CPU allowed by the host.
 
@@ -36,8 +36,8 @@ set -euo pipefail
 repo=/absolute/path/to/rjaq
 released_cli=/absolute/path/to/rjaq-linux-x86_64
 timer=/absolute/path/to/gnu-time
-cpu=2
-test "$(git -C "$repo" rev-parse HEAD)" = 55aea31d39ea76ff91b1bb64b9886f09e9aaf78c
+cpu=46
+test "$(git -C "$repo" rev-parse HEAD)" = 7b2ac61a3d27cb91eefd5c8cdd584465ee3c23a0
 cmp "$repo/bazel-bin/rjaq" "$repo/bazel-bin/rjaq.verdict"
 cmp "$repo/bazel-bin/rjaq_test_harness" "$repo/bazel-bin/rjaq_test_harness.verdict"
 sha256sum "$released_cli" "$repo/bazel-bin/rjaq" "$timer"
@@ -69,3 +69,5 @@ Compare digests with [timing.json](timing.json) and [the adapter identities](ada
 Every round shuffles 20 combinations with one generator seeded with 711. Round 0 is the warm-up. Each of the 120 calls retains its own elapsed time, RSS, block counts, exit state and stream digests. All 72 adapter calls also checked byte and record progress immediately. The detailed `stats` field saves the last matching record for each of 12 input and driver pairs. Counter and trace runs were separate. No sizes or measured times were used to choose which rows to keep.
 
 The [adapter instructions](adapter/README.md) explain the three modes, what gets counted, and the test-only positive control. The [peer survey](peers/README.md) has its own run order, exclusions, commands, release checks and raw sample verifier.
+
+The new main measurements include all 360 calls across 3 complete runs. The command above replays 1 run. Repeat it twice with distinct output paths and use the 3 filenames in [aggregate.py](aggregate.py) to recompute the pooled results. Only warm-ups are excluded.

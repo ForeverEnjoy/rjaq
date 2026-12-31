@@ -1,0 +1,207 @@
+{
+  "samples": 360,
+  "warmups": 60,
+  "inputs": {
+    "timing.json": "6e502e8aff1e0afbeb086bcb24706cfac2f6aed8ab86ca27508b59d812dbf78c",
+    "timing-b.json": "0ae5ece5fe95b4a8fc2d4f86077c7c3b71005aba569759374b6ed1390c09f934",
+    "timing-c.json": "1ddfb3592f9d0605abee32fc00495b4d7072919da6d4fb01b356d72c8cdf8093"
+  },
+  "medians": {
+    "small": {
+      "discover": {
+        "wall_ns": 31051839,
+        "peak_kib": 2216,
+        "wall_ns_by_run": [
+          35398585,
+          30129412,
+          30147146
+        ]
+      },
+      "evaluate": {
+        "wall_ns": 259731188,
+        "peak_kib": 2356,
+        "wall_ns_by_run": [
+          316510399,
+          259078869,
+          255549784
+        ]
+      },
+      "serial": {
+        "wall_ns": 210879677,
+        "peak_kib": 1832,
+        "wall_ns_by_run": [
+          275816430,
+          210879677,
+          203889623
+        ]
+      },
+      "stable": {
+        "wall_ns": 276015205,
+        "peak_kib": 2612,
+        "wall_ns_by_run": [
+          294650009,
+          260269181,
+          263950153
+        ]
+      },
+      "current": {
+        "wall_ns": 265021131,
+        "peak_kib": 2548,
+        "wall_ns_by_run": [
+          365448494,
+          264285575,
+          264211516
+        ]
+      },
+      "discovery_pct": 23.2,
+      "main_pct": -4.0
+    },
+    "discarded": {
+      "discover": {
+        "wall_ns": 3951683,
+        "peak_kib": 2216,
+        "wall_ns_by_run": [
+          5313608,
+          3823811,
+          3702854
+        ]
+      },
+      "evaluate": {
+        "wall_ns": 4860964,
+        "peak_kib": 2396,
+        "wall_ns_by_run": [
+          6493028,
+          4673782,
+          4710231
+        ]
+      },
+      "serial": {
+        "wall_ns": 3847737,
+        "peak_kib": 1848,
+        "wall_ns_by_run": [
+          5207196,
+          3747537,
+          3801509
+        ]
+      },
+      "stable": {
+        "wall_ns": 4364259,
+        "peak_kib": 2612,
+        "wall_ns_by_run": [
+          5701428,
+          4364259,
+          4309385
+        ]
+      },
+      "current": {
+        "wall_ns": 4509382,
+        "peak_kib": 2612,
+        "wall_ns_by_run": [
+          5846009,
+          4413251,
+          4230427
+        ]
+      },
+      "discovery_pct": 26.3,
+      "main_pct": 3.3
+    },
+    "nested": {
+      "discover": {
+        "wall_ns": 23078923,
+        "peak_kib": 2216,
+        "wall_ns_by_run": [
+          24576995,
+          22577138,
+          22396419
+        ]
+      },
+      "evaluate": {
+        "wall_ns": 39061302,
+        "peak_kib": 2416,
+        "wall_ns_by_run": [
+          46131620,
+          38618489,
+          38162050
+        ]
+      },
+      "serial": {
+        "wall_ns": 21219323,
+        "peak_kib": 1840,
+        "wall_ns_by_run": [
+          27252935,
+          21219323,
+          20274353
+        ]
+      },
+      "stable": {
+        "wall_ns": 41446025,
+        "peak_kib": 2612,
+        "wall_ns_by_run": [
+          69168143,
+          39342744,
+          39215183
+        ]
+      },
+      "current": {
+        "wall_ns": 43023686,
+        "peak_kib": 2552,
+        "wall_ns_by_run": [
+          64948887,
+          41898917,
+          42129932
+        ]
+      },
+      "discovery_pct": 84.1,
+      "main_pct": 3.8
+    },
+    "selected": {
+      "discover": {
+        "wall_ns": 3902380,
+        "peak_kib": 2196,
+        "wall_ns_by_run": [
+          6521672,
+          3902380,
+          3803333
+        ]
+      },
+      "evaluate": {
+        "wall_ns": 8237123,
+        "peak_kib": 2752,
+        "wall_ns_by_run": [
+          9417786,
+          8237123,
+          7832191
+        ]
+      },
+      "serial": {
+        "wall_ns": 7331708,
+        "peak_kib": 2588,
+        "wall_ns_by_run": [
+          10505305,
+          7128845,
+          7007327
+        ]
+      },
+      "stable": {
+        "wall_ns": 8603954,
+        "peak_kib": 3372,
+        "wall_ns_by_run": [
+          9117781,
+          8167111,
+          8527560
+        ]
+      },
+      "current": {
+        "wall_ns": 8274653,
+        "peak_kib": 3312,
+        "wall_ns_by_run": [
+          9681674,
+          8052156,
+          8118219
+        ]
+      },
+      "discovery_pct": 12.3,
+      "main_pct": -3.8
+    }
+  }
+}
