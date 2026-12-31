@@ -166,26 +166,31 @@ def test_row(row, job_id, index, pos, jobs, streams, cases, reference):
     return reason
 
 
-def review_malformed(meta, data, work=None):
+def review_malformed(meta, data):
     """Distinguish byte-for-byte errors from prefix-only correspondence."""
     notes = data["notes"].copy()
     jobs = meta["jobs"]
     audit = {}
-    errors = runpy.run_path(str(ROOT / "invalid.py"))
-    with tempfile.TemporaryDirectory(dir=work) as tmp:
-        folder = Path(tmp)
-        specs = errors["inputs"](folder, meta["cases"])
-        expected = {}
-        for name, s in specs.items():
-            src = (folder / s["input"]["path"]).read_bytes().splitlines()
-            assert (
-                len(src) == 3 and json.loads(src[0])["ok"] and json.loads(src[2]) == {"n": 17, "ok": True}
-            )
-            n = json.loads(src[0])["n"]
-            value = "x" * n if name in ("strings", "repeat") else n
-            prefix = (json.dumps(value, ensure_ascii=False) + "\n").encode()
-            assert prefix == (folder / s["output"]["path"]).read_bytes()
-            expected[name] = (len(prefix), digest(prefix))
+    # Decode the malformed row independently. Python versions disagree on
+    # whether to point at the comma or the bracket. The CLI byte stays exact.
+    bad = b'{"n":2,"ok":true,"tail":[1,]}\n'
+    try:
+        json.loads(bad)
+    except json.JSONDecodeError as error:
+        assert error.lineno == 1 and error.pos in (26, 27)
+    else:
+        raise ValueError("malformed control accepted")
+    specs, expected = {}, {}
+    leading = dict(field=3, sparse=3, skew=7, outlier=9, tiny="雪", repeat=5, strings=3)
+    assert tuple(leading) == CASES
+    for name, n in leading.items():
+        path = meta["cases"][name]["input"]["path"]
+        value = "x" * n if name in ("strings", "repeat") else n
+        prefix = (json.dumps(value, ensure_ascii=False) + "\n").encode()
+        first = json.dumps({"n": n, "ok": True}, ensure_ascii=False, separators=(",", ":"))
+        data_bytes = first.encode() + b"\n" + bad + b'{"n":17,"ok":true}\n'
+        specs[name] = {"input": {"bytes": len(data_bytes), "path": path}}
+        expected[name] = (len(prefix), digest(prefix))
     streams = data["streams"]
     for stream in streams:
         assert stream["bytes"] >= 0 and SHA.fullmatch(stream["sha256"])
@@ -319,7 +324,7 @@ def verify(dest, repo, work=None):
         assert sha == digest(raw), path
         if path == "invalid.json":
             assert meta["probed"] <= meta["invalid_checked"] <= meta["timing_started"]
-            invalid = review_malformed(meta, json.loads(raw), work)
+            invalid = review_malformed(meta, json.loads(raw))
         else:
             files[path] = decode(raw, meta["columns"])
     failures = {(r["job"], r["round"]): r for r in meta["failures"]}

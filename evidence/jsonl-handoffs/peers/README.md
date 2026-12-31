@@ -43,6 +43,8 @@ GNU time reports peak RSS in KiB and file system input and output counts with `%
 
 ## Take new measurements
 
+Use the recorded CPython 3.13 environment for the original sampler. Offline verification also works with 3.11 and 3.12. Those decoders point to the closing bracket instead of the trailing comma. The recorded CLI diagnostic and its byte offset must still match exactly.
+
 Following [the survey policy](https://github.com/Constantine3/rjaq/issues/296), the inventory records release URLs, checked documentation, observed versions, revisions and executable digests. ELF build IDs remain null where unavailable. The rjaq asset matches its published checksum and installation formula. The [dependency lock](package-lock.json) pins the npm entry points and dependencies. Prepare the recorded binaries, loader libraries and Python wheels locally. Run `npm ci --ignore-scripts` in a private copy of the package files. Use absolute paths in a private copy of [paths.example.json](paths.example.json). The sampler verifies runtime identities and blocks new sockets and outbound connections with libseccomp.
 
 From this directory, supply the private configuration, repository, new data and results directories, eight logical CPUs on separate cores, and one CPU for the independent controls. Capture a new run separately from the published evidence.
