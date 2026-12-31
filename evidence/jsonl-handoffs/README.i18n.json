@@ -1,0 +1,30 @@
+[
+  {
+    "path": [],
+    "en": "72892d687a6cf1fe16af26eb98e682f4512df1eed69389c685c4f96efe6122de",
+    "zh-CN": "72892d687a6cf1fe16af26eb98e682f4512df1eed69389c685c4f96efe6122de"
+  },
+  {
+    "path": [
+      "Handoff cost on short JSON records [1]"
+    ],
+    "en": "29f19c0f9ed7eb68ed9593df545ea463e0512246ff046952b4c7d264309c92e3",
+    "zh-CN": "fad101508c82941ef065b619f6de0d8dca7d3819c45ba9055decf3c2322cd878"
+  },
+  {
+    "path": [
+      "Handoff cost on short JSON records [1]",
+      "Reading the measurements [1]"
+    ],
+    "en": "77189c23c6298c1853891e212c5df271df6d67a5ca46cc098b1bfaf8185be1e2",
+    "zh-CN": "1ba20a96d53fe2f8d26879fe19071cf7665c89eac49aa0a3d4433af4de7a2e78"
+  },
+  {
+    "path": [
+      "Handoff cost on short JSON records [1]",
+      "Check the data [1]"
+    ],
+    "en": "3bf97b9c0fcb1010cc0a3055b98253cde94c13e17c4f62355b54aa66cb0ba593",
+    "zh-CN": "85ed4d9642307eefb0d73136342044b231e7b0dd56e51fa6acd6306938b57281"
+  }
+]

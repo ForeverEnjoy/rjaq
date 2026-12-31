@@ -1,0 +1,136 @@
+
+// Count only in a separate replay executable. The caller owns offsets and
+// the range queue. Worker and caller transitions share one observation order.
+#[derive(Clone, Copy, Default, Drop)]
+struct Gauge {
+    window_cap: usize,
+    queue_cap: usize,
+    copies: usize,
+    inputs: usize,
+    outputs: usize,
+    replies: usize,
+    copies_total: usize,
+    replies_total: usize,
+    copies_peak: usize,
+    inputs_peak: usize,
+    outputs_peak: usize,
+    replies_peak: usize,
+    payload_peak: usize,
+    retained_peak: usize,
+    at_peak_copies: usize,
+    at_peak_inputs: usize,
+    at_peak_outputs: usize,
+    at_peak_replies: usize,
+    at_peak_queue: usize,
+}
+
+impl Gauge {
+    fn observe(&mut self) {
+        self.copies_peak = self.copies_peak.max(self.copies);
+        self.inputs_peak = self.inputs_peak.max(self.inputs);
+        self.outputs_peak = self.outputs_peak.max(self.outputs);
+        self.replies_peak = self.replies_peak.max(self.replies);
+        let payload = self.copies.saturating_add(self.replies);
+        self.payload_peak = self.payload_peak.max(payload);
+        let held = payload.saturating_add(self.inputs).saturating_add(self.outputs)
+            .saturating_add(self.window_cap).saturating_add(self.queue_cap);
+        if held > self.retained_peak {
+            self.retained_peak = held;
+            self.at_peak_copies = self.copies;
+            self.at_peak_inputs = self.inputs;
+            self.at_peak_outputs = self.outputs;
+            self.at_peak_replies = self.replies;
+            self.at_peak_queue = self.queue_cap;
+        }
+    }
+
+    fn range(&mut self, window: usize, queue: usize) {
+        self.window_cap = window;
+        self.queue_cap = queue;
+        self.observe();
+    }
+
+    fn copy_in(&mut self, capacity: usize, extra_slots: usize) {
+        self.copies_total = self.copies_total.saturating_add(capacity);
+        self.copies = self.copies.saturating_add(capacity);
+        self.inputs = self.inputs.saturating_add(extra_slots);
+        self.observe();
+    }
+
+    fn copy_out(&mut self, capacity: usize, extra_slots: usize) {
+        self.replies_total = self.replies_total.saturating_add(capacity);
+        self.replies = self.replies.saturating_add(capacity);
+        self.outputs = self.outputs.saturating_add(extra_slots);
+        self.observe();
+    }
+
+    fn release_in(&mut self, capacity: usize, slots: usize) {
+        self.copies = self.copies.checked_sub(capacity).expect("row accounting");
+        self.inputs = self.inputs.checked_sub(slots).expect("batch accounting");
+    }
+
+    fn release_out(&mut self, capacity: usize, slots: usize) {
+        self.replies = self.replies.checked_sub(capacity).expect("output accounting");
+        self.outputs = self.outputs.checked_sub(slots).expect("reply accounting");
+    }
+}
+
+fn batch_table(capacity: usize) -> usize {
+    capacity.saturating_mul(std::mem::size_of::<(Vec<u8>, usize)>())
+}
+
+fn reply_table(capacity: usize) -> usize {
+    capacity.saturating_mul(std::mem::size_of::<(Vec<u8>, i32, usize)>())
+}
+
+fn reason(code: Option<Resume>) -> &'static str {
+    match code {
+        None => "none",
+        Some(Resume::Window) => "window",
+        Some(Resume::Budget) => "budget",
+        Some(Resume::Evaluation) => "evaluation",
+        Some(Resume::Launch) => "launch",
+    }
+}
+
+fn number(arg: Option<std::ffi::OsString>) -> usize {
+    arg.and_then(|s| s.into_string().ok()).and_then(|s| s.parse::<usize>().ok()).expect("number")
+}
+
+impl Stats {
+    fn snapshot<R: Read + Drop>(&mut self, ranges: &JsonRanges<R>, gauge: &Mutex<Gauge>) {
+        let (capacity, queued, held, count, span, first, last) = ranges.profile();
+        gauge.lock().range(capacity, queued);
+        self.held_peak = self.held_peak.max(held);
+        self.pending_peak = self.pending_peak.max(count);
+        self.span_peak = self.span_peak.max(span);
+        self.pending_payload_peak = self.pending_payload_peak.max(self.pending_payload);
+        self.gap_peak = self.gap_peak.max(span.checked_sub(self.pending_payload).expect("pending bytes"));
+        self.next_start = first;
+        self.next_end = last;
+    }
+
+    #[unconfined]
+    fn store(&self, path: &str) {
+        let mut out = std::io::BufWriter::new(File::create(path).expect("open stats"));
+        let g = &self.gauge;
+        // OUTPUT
+        out.flush().expect("flush stats");
+    }
+}
+
+#[unconfined]
+fn verify_queue(count: usize, window: usize, path: &str) {
+    let input = File::open(path).expect("input");
+    let mut ranges = JsonRanges::new(input, window, count);
+    loop {
+        match ranges.next() {
+            Step::Ready(row) => println!("ready {} {} {}", row.number, row.start, row.end),
+            Step::End => { println!("end"); break; }
+            Step::Full => { println!("full"); break; }
+            Step::Serial => { println!("serial"); break; }
+        }
+    }
+    let (allocation, queue, held, number, span, _, _) = ranges.profile();
+    println!("bytes {} {} {} {} {}", allocation, queue, held, number, span);
+}
