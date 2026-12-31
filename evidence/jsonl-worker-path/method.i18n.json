@@ -1,0 +1,70 @@
+[
+  {
+    "path": [],
+    "en": "72892d687a6cf1fe16af26eb98e682f4512df1eed69389c685c4f96efe6122de",
+    "zh-CN": "72892d687a6cf1fe16af26eb98e682f4512df1eed69389c685c4f96efe6122de"
+  },
+  {
+    "path": [
+      "What the JSONL workers read and where serial execution resumed [1]"
+    ],
+    "en": "481aab7ed101cc8838d5b5a07f5fd4beb0e64a79978718a13f18112298e46cbe",
+    "zh-CN": "7ce3bcdd7b6ddab05c2bc32825bc7d56108690bfbb4124b50afec4fb0968f678"
+  },
+  {
+    "path": [
+      "What the JSONL workers read and where serial execution resumed [1]",
+      "Source and scope [1]"
+    ],
+    "en": "e42855471b1b74d730c31610be1be7fcd4625cc21b237dc398dc2e31018c5329",
+    "zh-CN": "ad1b54fb1c26521693bd4c411e8fb067bdbc9657bfa2260cd29fc587211426c0"
+  },
+  {
+    "path": [
+      "What the JSONL workers read and where serial execution resumed [1]",
+      "Inputs and dispatch [1]"
+    ],
+    "en": "2668c10853ef756b9b637c992c04544c94b8cffa2738ef10f0def418fb67062b",
+    "zh-CN": "e69b56a62f1e03a720e134f4a8854f856a0e19ba039419c04aeb243d80b18b42"
+  },
+  {
+    "path": [
+      "What the JSONL workers read and where serial execution resumed [1]",
+      "Handoffs and materialization [1]"
+    ],
+    "en": "2838eb45aece1e2c1e133c530e1083ad0c1ebfd7d24c6efa8536c4e83b438600",
+    "zh-CN": "2cc605771f28d0d2c168a88e48809a18fabca7ca01c5aca306a2c4b295f265ab"
+  },
+  {
+    "path": [
+      "What the JSONL workers read and where serial execution resumed [1]",
+      "Errors and the negative control [1]"
+    ],
+    "en": "148929e5884e1c6e290fa6e2e156921bded4b1e8e41805d1f5f7e8eb748b4c75",
+    "zh-CN": "d5a0c63be907e8089df7798a885e831f177d256a95b5542ebe5921a7b6ecfdcf"
+  },
+  {
+    "path": [
+      "What the JSONL workers read and where serial execution resumed [1]",
+      "Pipes and failing sinks [1]"
+    ],
+    "en": "a31103a449911c3ca9f9a9e44db46348424f1271a0eb19cf0b410fa9fceec5ea",
+    "zh-CN": "0d9e846a548cb1771c10db9b6a6db4b9d6d4e17d27a7c222c102e903fe9fe0e1"
+  },
+  {
+    "path": [
+      "What the JSONL workers read and where serial execution resumed [1]",
+      "Published tools [1]"
+    ],
+    "en": "981d00a4705c343cb3813d26d8595b3d3e578a5c0aa8a372701efdaa6e2bbe93",
+    "zh-CN": "ff11e058bc486279231f436017c46990e1b8879e6328b7f17c19e21c4f74126a"
+  },
+  {
+    "path": [
+      "What the JSONL workers read and where serial execution resumed [1]",
+      "Completeness and replay [1]"
+    ],
+    "en": "7b4aab30ce47547af9ea4170712726fc468633eb10f386970e5cb81c5091ceae",
+    "zh-CN": "ed8b0a5e2701b3e5158025bf3248257c50056e4a79d1f4f707d174a8df8192d8"
+  }
+]

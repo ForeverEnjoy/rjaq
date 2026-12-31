@@ -1,0 +1,102 @@
+{
+  "start": "0d7d06eb0a364dbdf86526e3bd5e9264428acf69",
+  "studies": {
+    "original": {
+      "after": {
+        "commit": "9a60cc6b9a23eb40f24bb6e9892d069aed968470",
+        "files": [
+          "paper/claims.json",
+          "scripts/contract-baseline.tsv",
+          "src/json.rt",
+          "src/parallel/query.rt",
+          "src/parallel/tests.rt",
+          "tests/agent_cli.py"
+        ],
+        "parent_tree": "ffe5fb1cb5e6516f8f1cd88a62b4bcb707d73992",
+        "patch": "original-after.patch",
+        "tree": "54050b5b6b547638a8ebb71a6e333707feeb7d5a"
+      },
+      "before": {
+        "commit": "52649c33dd605b46facbff75216fd7153f1e00cd",
+        "files": [
+          ".github/ISSUE_TEMPLATE/bug.yml",
+          ".github/ISSUE_TEMPLATE/compatibility.yml",
+          ".github/ISSUE_TEMPLATE/config.yml",
+          ".github/ISSUE_TEMPLATE/feature.yml",
+          ".github/ISSUE_TEMPLATE/performance.yml",
+          ".github/PULL_REQUEST_TEMPLATE.i18n.json",
+          ".github/PULL_REQUEST_TEMPLATE.md",
+          ".github/PULL_REQUEST_TEMPLATE.zh-CN.md",
+          "AGENTS.i18n.json",
+          "AGENTS.md",
+          "AGENTS.zh-CN.md",
+          "CONTRIBUTING.i18n.json",
+          "CONTRIBUTING.md",
+          "CONTRIBUTING.zh-CN.md",
+          "paper/paper.i18n.json",
+          "paper/paper.md",
+          "paper/paper.zh-CN.md",
+          "scripts/benchmark_sections.py",
+          "scripts/check-readmes.py",
+          "scripts/doc_pairs.py",
+          "scripts/paper.py",
+          "scripts/paper.typ",
+          "tests/benchmark_sections_checks.py",
+          "tests/ci_checks.py"
+        ],
+        "parent_tree": "338cf6b21a3b53e29152b8f104553fd2b053690f",
+        "patch": "original-before.patch",
+        "tree": "ffe5fb1cb5e6516f8f1cd88a62b4bcb707d73992"
+      }
+    },
+    "repeat": {
+      "after": {
+        "commit": "16521906c8574a1200add0591b32c77f10ba2c1c",
+        "files": [
+          "paper/claims.json",
+          "scripts/contract-baseline.tsv",
+          "src/json.rt",
+          "src/parallel/query.rt",
+          "src/parallel/tests.rt",
+          "tests/agent_cli.py"
+        ],
+        "parent_tree": "2d27aeff79c210b4819807d9ccccc076ca145b3c",
+        "patch": "repeat-after.patch",
+        "tree": "4ae899ff1c13bc4e01f292669e04d090757f3144"
+      },
+      "before": {
+        "commit": "213d41041b0c194e032e3bd174964e410cfc6833",
+        "files": [
+          "docs/roadmap.i18n.json",
+          "docs/roadmap.md",
+          "docs/roadmap.zh-CN.md",
+          "docs/semantics.i18n.json",
+          "docs/semantics.md",
+          "docs/semantics.zh-CN.md",
+          "paper/claims.json",
+          "paper/paper.i18n.json",
+          "paper/paper.md",
+          "paper/paper.zh-CN.md",
+          "proofs/Invariants.antt",
+          "proofs/Lib.antt",
+          "proofs/Semantics.antt",
+          "scripts/contract-baseline.tsv",
+          "scripts/paper.typ",
+          "scripts/semantic-rules.json",
+          "scripts/semantic_coverage.py",
+          "specs/Lib.antt",
+          "src/main.rt",
+          "src/tests.rt",
+          "tests/ci_checks.py",
+          "tests/semantic_coverage_checks.py",
+          "tests/semantic_mutations.py",
+          "tests/semantic_replay.py",
+          "tests/stable_report_checks.py"
+        ],
+        "parent_tree": "338cf6b21a3b53e29152b8f104553fd2b053690f",
+        "patch": "repeat-before.patch",
+        "tree": "2d27aeff79c210b4819807d9ccccc076ca145b3c"
+      }
+    }
+  }
+}

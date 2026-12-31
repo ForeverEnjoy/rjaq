@@ -1,0 +1,569 @@
+diff --git a/.github/ISSUE_TEMPLATE/bug.yml b/.github/ISSUE_TEMPLATE/bug.yml
+index cf3939059ed9743eefd610933e217e750e57ea55..2116aef6e4e5dd8ed8c7927489906f06d9e1e120 100644
+--- a/.github/ISSUE_TEMPLATE/bug.yml
++++ b/.github/ISSUE_TEMPLATE/bug.yml
+@@ -1,2 +1,2 @@
+-name: Bug report
+-description: Report a failure, unexpected output or performance regression in rjaq.
++name: Bug report / 缺陷报告
++description: Report a failure, unexpected output or performance regression in rjaq. 报告错误、意外输出或性能回退。
+@@ -7 +7 @@ body:
+-        **Use English only for titles, descriptions, comments, reviews, replies, and follow-ups.**
++        Answer once in English or Simplified Chinese.
+@@ -9 +9 @@ body:
+-        Report suspected security issues privately. See [SECURITY.md](https://github.com/Constantine3/rjaq/blob/main/SECURITY.md) or the [policy in Simplified Chinese](https://github.com/Constantine3/rjaq/blob/main/SECURITY.zh-CN.md).
++        For suspected security issues, follow [SECURITY.md](https://github.com/Constantine3/rjaq/blob/main/SECURITY.md) privately.
+@@ -10,0 +11,3 @@ body:
++        中英文任选其一，只需填写一次。
++        请使用模拟数据，移除凭据、私有提示词、标识符和本地路径。
++        疑似安全问题请按[安全政策](https://github.com/Constantine3/rjaq/blob/main/SECURITY.zh-CN.md)私下报告。
+@@ -14 +17 @@ body:
+-      label: rjaq version and platform
++      label: rjaq version and platform / rjaq 版本和平台
+@@ -16,0 +20 @@ body:
++        请给出 `rjaq --version` 输出、操作系统、CPU 架构和安装方式。源码构建请附提交号。
+@@ -22 +26 @@ body:
+-      label: Minimal command and input
++      label: Minimal command and input / 最小复现命令和输入
+@@ -24,0 +29 @@ body:
++        请给出过滤器、参数和能复现问题的最小输入。
+@@ -31 +36 @@ body:
+-      label: Expected behavior
++      label: Expected behavior / 预期行为
+@@ -33,0 +39 @@ body:
++        若曾经正常，请注明最后一个正常版本。
+@@ -39 +45 @@ body:
+-      label: Actual behavior
++      label: Actual behavior / 实际行为
+@@ -41,0 +48 @@ body:
++        请给出标准输出、标准错误和退出码。若运行变慢，请附输入大小和耗时。
+diff --git a/.github/ISSUE_TEMPLATE/compatibility.yml b/.github/ISSUE_TEMPLATE/compatibility.yml
+index df2daa1b04f120f6ff62bd680f5d2461025658d1..a5fa40a11c084435d892f651444bb1394dd4bf63 100644
+--- a/.github/ISSUE_TEMPLATE/compatibility.yml
++++ b/.github/ISSUE_TEMPLATE/compatibility.yml
+@@ -1,2 +1,2 @@
+-name: jq or jaq compatibility
+-description: Show a difference between rjaq and a specific jq or jaq build.
++name: jq or jaq compatibility / jq 或 jaq 兼容性
++description: Show a difference between rjaq and a specific jq or jaq build. 说明 rjaq 与某个 jq 或 jaq 构建的差异。
+@@ -7,2 +7,2 @@ body:
+-        **Use English only for titles, descriptions, comments, reviews, replies, and follow-ups.**
+-        Check the [known differences](https://github.com/Constantine3/rjaq/blob/main/docs/compatibility.md) or the [guide in Simplified Chinese](https://github.com/Constantine3/rjaq/blob/main/docs/compatibility.zh-CN.md).
++        Answer once in English or Simplified Chinese.
++        Check the [known differences](https://github.com/Constantine3/rjaq/blob/main/docs/compatibility.md).
+@@ -10 +10 @@ body:
+-        Report suspected security issues privately. See [SECURITY.md](https://github.com/Constantine3/rjaq/blob/main/SECURITY.md) or the [policy in Simplified Chinese](https://github.com/Constantine3/rjaq/blob/main/SECURITY.zh-CN.md).
++        Report suspected security issues privately through [SECURITY.md](https://github.com/Constantine3/rjaq/blob/main/SECURITY.md).
+@@ -11,0 +12,3 @@ body:
++        中英文任选其一，只需填写一次。请先查阅[已知差异](https://github.com/Constantine3/rjaq/blob/main/docs/compatibility.zh-CN.md)。
++        请使用模拟数据，移除凭据、私有提示词、标识符和本地路径。
++        疑似安全问题请按[安全政策](https://github.com/Constantine3/rjaq/blob/main/SECURITY.zh-CN.md)私下报告。
+@@ -15 +18 @@ body:
+-      label: rjaq and reference versions
++      label: rjaq and reference versions / rjaq 和对照工具的版本
+@@ -17,0 +21 @@ body:
++        请给出双方的版本字符串和平台。源码构建请附提交号，即使版本号与发行版相同。
+@@ -23 +27 @@ body:
+-      label: Commands and shared input
++      label: Commands and shared input / 命令和共用输入
+@@ -25,0 +30 @@ body:
++        请为两个工具使用相同的最小输入，列出完整参数和过滤器。
+@@ -32 +37 @@ body:
+-      label: Output and exit status of each tool
++      label: Output and exit status of each tool / 各工具的输出和退出码
+@@ -34,0 +40 @@ body:
++        请对比标准输出、标准错误和退出码，注明有影响的空白字符或顺序差异。
+@@ -41 +47 @@ body:
+-      label: Impact on your workflow
++      label: Impact on your workflow / 对工作流程的影响
+@@ -43,0 +50 @@ body:
++        你的脚本依赖哪种行为？
+diff --git a/.github/ISSUE_TEMPLATE/config.yml b/.github/ISSUE_TEMPLATE/config.yml
+index 811e0eda9fd2e11fc888cdabfd9d50cb800866ed..898fdd7fd64d91f16bea44b7dd3f3a15df67d8bd 100644
+--- a/.github/ISSUE_TEMPLATE/config.yml
++++ b/.github/ISSUE_TEMPLATE/config.yml
+@@ -3 +3 @@ contact_links:
+-  - name: Report a security issue privately
++  - name: Report a security issue privately / 私下报告安全问题
+@@ -5 +5 @@ contact_links:
+-    about: Keep sensitive details out of public issues and pull requests.
++    about: Keep sensitive details out of public issues and pull requests. 请勿在公开的 Issue 和拉取请求中披露敏感信息。
+diff --git a/.github/ISSUE_TEMPLATE/feature.yml b/.github/ISSUE_TEMPLATE/feature.yml
+index 5aaa2dbcb54951deb9b7ea2f1a7de6d7651484bf..ecbf900309fbcad4bdf0947cac5e38b200d13e4d 100644
+--- a/.github/ISSUE_TEMPLATE/feature.yml
++++ b/.github/ISSUE_TEMPLATE/feature.yml
+@@ -1,2 +1,2 @@
+-name: Feature request
+-description: Propose a new filter, CLI option or other improvement.
++name: Feature request / 功能建议
++description: Propose a new filter, CLI option or other improvement. 提议新增过滤器、命令行选项或其他改进。
+@@ -7,2 +7,2 @@ body:
+-        **Use English only for titles, descriptions, comments, reviews, replies, and follow-ups.**
+-        Check the [roadmap](https://github.com/Constantine3/rjaq/blob/main/docs/roadmap.md) or the [roadmap in Simplified Chinese](https://github.com/Constantine3/rjaq/blob/main/docs/roadmap.zh-CN.md) for related work.
++        Answer once in English or Simplified Chinese.
++        Check the [roadmap](https://github.com/Constantine3/rjaq/blob/main/docs/roadmap.md) for related work.
+@@ -10 +10 @@ body:
+-        Report suspected security issues privately. See [SECURITY.md](https://github.com/Constantine3/rjaq/blob/main/SECURITY.md) or the [policy in Simplified Chinese](https://github.com/Constantine3/rjaq/blob/main/SECURITY.zh-CN.md).
++        Report suspected security issues privately through [SECURITY.md](https://github.com/Constantine3/rjaq/blob/main/SECURITY.md).
+@@ -11,0 +12,3 @@ body:
++        中英文任选其一，只需填写一次。请先查看[路线图](https://github.com/Constantine3/rjaq/blob/main/docs/roadmap.zh-CN.md)中的相关工作。
++        请使用模拟数据，移除凭据、私有提示词、标识符和本地路径。
++        疑似安全问题请按[安全政策](https://github.com/Constantine3/rjaq/blob/main/SECURITY.zh-CN.md)私下报告。
+@@ -15 +18 @@ body:
+-      label: What are you trying to do?
++      label: What are you trying to do? / 希望解决的问题
+@@ -17,0 +21 @@ body:
++        请描述当前流程和遇到的困难。
+@@ -23 +27 @@ body:
+-      label: Example and desired result
++      label: Example and desired result / 示例和期望结果
+@@ -25,0 +30 @@ body:
++        请给出小段输入、建议的命令和预期输出，方便验证。
+@@ -31 +36 @@ body:
+-      label: Constraints or alternatives
++      label: Constraints or alternatives / 限制或替代方案
+@@ -33,0 +39 @@ body:
++        请说明相关的 jq 或 jaq 行为、输入大小、内存限制或变通办法。
+diff --git a/.github/ISSUE_TEMPLATE/performance.yml b/.github/ISSUE_TEMPLATE/performance.yml
+index ccf3e20aaadabad7566b1081c0fddb31224bc2ce..d33eb74e6a20288adc002b310980f1acb6265222 100644
+--- a/.github/ISSUE_TEMPLATE/performance.yml
++++ b/.github/ISSUE_TEMPLATE/performance.yml
+@@ -1,2 +1,2 @@
+-name: Performance regression
+-description: Compare runtime or memory use across builds.
++name: Performance regression / 性能回退
++description: Compare runtime or memory use across builds. 对比两个构建的耗时或内存用量。
+@@ -7,2 +7 @@ body:
+-        **Use English only for titles, descriptions, comments, reviews, replies, and follow-ups.**
+-        For limited measurements, a bug report is fine.
++        Answer once in English or Simplified Chinese. For limited measurements, a bug report is fine.
+@@ -10 +9 @@ body:
+-        Report suspected security issues privately. See [SECURITY.md](https://github.com/Constantine3/rjaq/blob/main/SECURITY.md) or the [policy in Simplified Chinese](https://github.com/Constantine3/rjaq/blob/main/SECURITY.zh-CN.md).
++        Report suspected security issues privately through [SECURITY.md](https://github.com/Constantine3/rjaq/blob/main/SECURITY.md).
+@@ -11,0 +11,3 @@ body:
++        中英文任选其一。测量数据有限时也可提交普通缺陷报告。
++        请使用模拟数据，移除凭据、私有提示词、标识符和本地路径。
++        疑似安全问题请按[安全政策](https://github.com/Constantine3/rjaq/blob/main/SECURITY.zh-CN.md)私下报告。
+@@ -15 +17 @@ body:
+-      label: Last good and affected builds
++      label: Last good and affected builds / 最后正常和出现回退的构建
+@@ -17,0 +20 @@ body:
++        请提供两次 `rjaq --version` 的输出、安装方式、操作系统和 CPU 架构。尽量附上提交号或程序的 SHA-256，尤其是版本号相同时。
+@@ -23 +26 @@ body:
+-      label: Command and synthetic input
++      label: Command and synthetic input / 命令和模拟输入
+@@ -25,0 +29 @@ body:
++        请给出完整命令、过滤器、输入大小和最小样例或生成命令。注明 `--max-group-bytes` 等限制及是否允许溢写到磁盘。
+@@ -32 +36 @@ body:
+-      label: Before and after
++      label: Before and after / 回退前后的测量结果
+@@ -34,0 +39 @@ body:
++        使用相同的输入和配置。请给出测量命令、重复次数，以及两次构建各自的耗时和峰值常驻内存（RSS），标明单位。缺失的指标可填“未知”。
+@@ -40 +45 @@ body:
+-      label: Raw samples and spill statistics (optional)
++      label: Raw samples and spill statistics (optional) / 原始样本和溢写统计（选填）
+@@ -42,0 +48 @@ body:
++        可提供每次测量的结果或脱敏后的 `--group-stats` 输出。
+@@ -46 +52 @@ body:
+-      label: Workload comparisons (optional for reports)
++      label: Workload comparisons (optional for reports) / 同类工具对比（报告问题时选填）
+@@ -48 +54 @@ body:
+-        For benchmark or design review, link the [dated survey](https://github.com/Constantine3/rjaq/blob/main/docs/ai-benchmarks.md#choosing-comparison-tools) or the [survey in Simplified Chinese](https://github.com/Constantine3/rjaq/blob/main/docs/ai-benchmarks.zh-CN.md#%E9%80%89%E6%8B%A9%E5%AF%B9%E7%85%A7%E5%B7%A5%E5%85%B7). Default to published stable artifacts and link machine-readable versions and digests.
++        For benchmark or design review, link the [dated survey](https://github.com/Constantine3/rjaq/blob/main/docs/ai-benchmarks.md#choosing-comparison-tools) for this task. Default to published stable artifacts and link machine-readable versions and digests.
+@@ -49,0 +56,2 @@ body:
++        基准测试或设计评审请附上本次任务的[调研记录与日期](https://github.com/Constantine3/rjaq/blob/main/docs/ai-benchmarks.zh-CN.md#选择对照工具)。默认使用已发布的稳定版产物，链接机器可读的版本和摘要。
++        按工具和用例列出命令、结果或排除依据。原生等价写法单列，只对核验一致的结果排名。
+diff --git a/.github/PULL_REQUEST_TEMPLATE.i18n.json b/.github/PULL_REQUEST_TEMPLATE.i18n.json
+index 12bec206ac09a1fc0c944836fa50009dd8aca8cf..1fbfe4431bb454a175bd062e327a0ce15550256f 100644
+--- a/.github/PULL_REQUEST_TEMPLATE.i18n.json
++++ b/.github/PULL_REQUEST_TEMPLATE.i18n.json
+@@ -4,2 +4,2 @@
+-    "en": "38aa243c4f8a7a78cc80e897854823e95f8b516dfb8ab2d20d42f52eed6da95f",
+-    "zh-CN": "81b943822201f89ed201a745cd14357f01606042e02f48e5dfa5f9615a351735"
++    "en": "30c89771d568516004660dd9ec990b130579c56428f0db01a6f97afbe208c2b1",
++    "zh-CN": "ed1ce0024c2ec884e36c739fb9896f171c26e6dd1a9d6c26ea03d38186cca814"
+@@ -11 +11 @@
+-    "en": "037e86793aa7634de913b559eadedb2091550c19e528a4abb6698acc740e581c",
++    "en": "53ba26f7d7577768ddb9a8af14b274931a0dcd364d24652485c721d1127f0f4d",
+@@ -18 +18 @@
+-    "en": "37f70466300d19153a80143a39b5965ed66f1d5aa2ee0ba7c0db01230e511012",
++    "en": "5853662ad073763e77b4b3c07785a63d9c7e44d55ba32e9c1b63788be3e31a52",
+@@ -25 +25 @@
+-    "en": "281225d81add89b1b1314bbf23a6f4f5b1a6b827c9caa5b02eb57c4b1948dc88",
++    "en": "6be6d61471e4d86ad248c5bc8fe5a7b5d0cabb6b164b8a21343177f223e79f6c",
+diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
+index 7a74926af29cb9fa134537349878e6409ab7b9fe..ac1d386519b754a9d9de3087fceaade8a1a5c47f 100644
+--- a/.github/PULL_REQUEST_TEMPLATE.md
++++ b/.github/PULL_REQUEST_TEMPLATE.md
+@@ -1 +1 @@
+-**Use English only for titles, descriptions, comments, reviews, replies, and follow-ups.**
++English | [简体中文](https://github.com/Constantine3/rjaq/blob/main/.github/PULL_REQUEST_TEMPLATE.zh-CN.md)
+@@ -3 +3 @@
+-Use the [Simplified Chinese reference](https://github.com/Constantine3/rjaq/blob/main/.github/PULL_REQUEST_TEMPLATE.zh-CN.md) for guidance only.
++Answer once in either language. 中英文任选其一。使用中文模板时，请复制上方中文版的 Markdown 替换本模板。
+@@ -7,2 +7,7 @@ Report suspected security issues [privately](https://github.com/Constantine3/rja
+-<!-- Local checks in Simplified Chinese
+-https://github.com/Constantine3/rjaq/blob/main/CONTRIBUTING.zh-CN.md -->
++<!--
++See https://github.com/Constantine3/rjaq/blob/main/CONTRIBUTING.md for local checks.
++For suspected security issues, follow https://github.com/Constantine3/rjaq/blob/main/SECURITY.md privately.
++本地检查见 https://github.com/Constantine3/rjaq/blob/main/CONTRIBUTING.zh-CN.md
++请使用模拟数据，移除私有提示词、凭据、标识符和本地路径。
++疑似安全问题请私下报告，详见 https://github.com/Constantine3/rjaq/blob/main/SECURITY.zh-CN.md
++-->
+@@ -12,0 +18 @@ Link related issues. Explain the problem, user-visible change and any remaining
++<!-- 请附上相关 issue，说明原问题、用户能感知的变化和仍有的限制。 -->
+@@ -20,0 +27 @@ Give a small example or regression test. Note any changes to output, exit status
++<!-- 请给出小示例或回归测试，注明输出、退出码及 jq/jaq 兼容性有无变化。 -->
+@@ -21,0 +29 @@ For optimizations, link the raw samples and both build identities. Report slowdo
++<!-- 优化请附原始样本链接和两个构建的标识，同时报告耗时或内存用量的增加。 -->
+@@ -28 +36,4 @@ Rank only verified matches.
+-<!-- Survey instructions for the PR editor
++<!-- 仅限基准测试和设计评审。请链接本次任务的调研日期、记录和取舍。
++默认使用正式发布的稳定版产物，链接机器可读的版本标识和摘要。
++按工具和用例列出命令、核验结果或排除依据。原生等价写法单列，只对核验一致的结果排名。
++公开对比写工具名和日期。README 中的优势要链接到包含较慢用例的完整结果。
+@@ -31,0 +43,2 @@ https://github.com/Constantine3/rjaq/blob/main/docs/ai-benchmarks.md#choosing-co
++<!-- 提交前运行 python3 scripts/check-dialect.py，
++核对受影响的中英文文档并运行 python3 scripts/check-readmes.py。 -->
+@@ -34,0 +48 @@ List commands, results and any checks you skipped.
++<!-- 本地验证请列出命令、结果和跳过的检查。 -->
+@@ -38 +52,2 @@ Before merging, confirm both `checks` (docs and offline validation) and `core` (
+-<!-- A push can cancel an older run on this PR. -->
++<!-- A push can cancel an older run on this PR.
++可在 CI 结束前发起 PR。推送可能取消本 PR 的旧任务。合并前请确认最新提交的 checks（文档和离线校验）与 core（含证明校验的构建和运行时测试）均通过。 -->
+@@ -44 +59,3 @@ Before merging, confirm both `checks` (docs and offline validation) and `core` (
+-  <!-- For internal or docs-only changes, give a short reason for N/A. -->
++  <!-- For internal or docs-only changes, give a short reason for N/A.
++  中文变更记录见 https://github.com/Constantine3/rjaq/blob/main/CHANGELOG.zh-CN.md#尚未发布
++  用户可见的功能、修复和取舍请同步写入两份变更记录。优化需从两处链接到基准报告的对应章节，列出性能回退。内部或文档改动可简述不适用的原因。 -->
+diff --git a/.github/PULL_REQUEST_TEMPLATE.zh-CN.md b/.github/PULL_REQUEST_TEMPLATE.zh-CN.md
+index 166adff9bc979d10b863eb4f35db17adcf9cae6c..ebfe9a7cb54b3b5762472c6e71fcbd6b24a8c767 100644
+--- a/.github/PULL_REQUEST_TEMPLATE.zh-CN.md
++++ b/.github/PULL_REQUEST_TEMPLATE.zh-CN.md
+@@ -1 +1 @@
+-**标题、正文、评论、评审、回复和后续跟进一律使用英文。**
++[English](https://github.com/Constantine3/rjaq/blob/main/.github/PULL_REQUEST_TEMPLATE.md) | 简体中文
+@@ -3 +3 @@
+-本页仅供中文读者参考。提交时请填写英文模板 [English](https://github.com/Constantine3/rjaq/blob/main/.github/PULL_REQUEST_TEMPLATE.md)。
++中英文任选其一，只需填写一次。
+diff --git a/AGENTS.i18n.json b/AGENTS.i18n.json
+index bec960ce355e121e16a367db46991dee0ce61213..36bcfa3f8a0eabaef623cffc47dd2c62b8840bb5 100644
+--- a/AGENTS.i18n.json
++++ b/AGENTS.i18n.json
+@@ -22,8 +21,0 @@
+-  {
+-    "path": [
+-      "Working on rjaq [1]",
+-      "GitHub discussions [1]"
+-    ],
+-    "en": "23d6e0444350e036c2928e69e787db4e1132bb42d084b6d29672c265c47fb2e5",
+-    "zh-CN": "da53cce6fd8b5f334284b97cdf1b91bc118bf89fdc4f012b90f24befb2b5075e"
+-  },
+diff --git a/AGENTS.md b/AGENTS.md
+index a1b9f2feee91db78ba12af733c8a9f500175b137..094ac7da2ad05049d645d94ce939c7488d57e32f 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -17,6 +16,0 @@ build scripts and external dependencies.
+-## GitHub discussions
+-
+-Use English only for issue and pull request titles, descriptions, comments,
+-reviews, replies and follow-ups. This includes task claims and status updates.
+-Keep repository documentation in English and Simplified Chinese.
+-
+diff --git a/AGENTS.zh-CN.md b/AGENTS.zh-CN.md
+index 6f28c08a76f7ca7e112b500a8630085f966e8b72..9b778e35383756c82e2fef0211c48e1fa8022f4c 100644
+--- a/AGENTS.zh-CN.md
++++ b/AGENTS.zh-CN.md
+@@ -15,5 +14,0 @@
+-## GitHub 讨论
+-
+-Issue 和拉取请求的标题、正文、评论、评审、回复及后续跟进一律使用英文，认领留言和进度更新也一样。
+-仓库文档仍须维护英文和简体中文两个版本。
+-
+diff --git a/CONTRIBUTING.i18n.json b/CONTRIBUTING.i18n.json
+index a58d46ab57707ab17060c631658cbc772316a4af..f01ee3b1fd3d8594abbaa7a457d673bc887979db 100644
+--- a/CONTRIBUTING.i18n.json
++++ b/CONTRIBUTING.i18n.json
+@@ -11,2 +11,2 @@
+-    "en": "adb938b99b7a21d21e627576988afd509d3c9c942de83570984d4ea812fae839",
+-    "zh-CN": "9a9d48f612c086dd00e6268f48251f393ce9b2f3b4fae276c03a60a3134bf5cf"
++    "en": "0b2f612c91fec5d195c1be5ba290fd3b69d1a59913ffa1b2eca054ea476e39a6",
++    "zh-CN": "f330db91df016538fa5ba332e5e8fe026c6903712183a4882e109ef7e5f15d7a"
+@@ -76,2 +76,2 @@
+-    "en": "ebf8ad743c56628c2cf3f98a2e4b2027098bce44a92229b9b910fd2b5cd47338",
+-    "zh-CN": "b523390639aae57b55df5ef1ebc818b90f262eb83067c0aaa11517632f07044d"
++    "en": "b64e64ab7a969b895b059ff1978d254d369a1fd2fdcbac863d29ae5b05db89c3",
++    "zh-CN": "a3cfef10cbbcf57fc6d850085e6c37cb1e3d164353f2acff8f167a0d6020e3aa"
+diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+index fbe0ccfa0082cf2dd8797ece128fe5d7865806f3..7b321c9bb3b3595404cd5e2802d30901faf234d3 100644
+--- a/CONTRIBUTING.md
++++ b/CONTRIBUTING.md
+@@ -11,4 +10,0 @@ Submit only work you have permission to share under the [MIT license](LICENSE).
+-Use English only for issue and pull request titles and descriptions, task claims,
+-comments, reviews, replies and follow-ups. Keep the English and Simplified Chinese
+-documentation in sync.
+-
+@@ -279 +275 @@ Open a focused pull request against `main`. Fill in the
+-[pull request template](.github/PULL_REQUEST_TEMPLATE.md) in English.
++[pull request template](.github/PULL_REQUEST_TEMPLATE.md) once in either language.
+diff --git a/CONTRIBUTING.zh-CN.md b/CONTRIBUTING.zh-CN.md
+index 2919fe2d8b4474971709c7db74bceefc18b5c622..34888f44676639a17e94d5db3af781508bd9cc8f 100644
+--- a/CONTRIBUTING.zh-CN.md
++++ b/CONTRIBUTING.zh-CN.md
+@@ -10,3 +9,0 @@
+-Issue 和拉取请求的标题、正文、认领留言、评论、评审、回复及后续跟进一律使用英文。
+-仓库中的中英文文档仍须同步维护。
+-
+@@ -226,2 +223,2 @@ CI 只读记录。如有记录缺失、过期或没有对应的文档，检查
+-向 `main` 提交范围明确的拉取请求。用英文填写模板，[中文说明](.github/PULL_REQUEST_TEMPLATE.zh-CN.md)仅供参考。
+-关联相关问题，说明对用户的影响，列出运行过的命令、结果和未测试的情况。
++向 `main` 提交范围明确的拉取请求。[拉取请求模板](.github/PULL_REQUEST_TEMPLATE.zh-CN.md)
++用中文或英文填写一次即可。关联相关问题，说明对用户的影响，列出运行过的命令、结果和未测试的情况。
+diff --git a/paper/paper.i18n.json b/paper/paper.i18n.json
+index 58de15900f3f07ef793159a5fa51dbccaa31bfd7..b689858535a00e83a0e62fd910a48cf7e1b30478 100644
+--- a/paper/paper.i18n.json
++++ b/paper/paper.i18n.json
+@@ -78,2 +78,2 @@
+-    "en": "09436933b4e7aa11272aec9b1b646b0aeb045eb2fdaa8f2372bdd4afbc2a5e59",
+-    "zh-CN": "b2cb5cbc92a053b0ccd0ae03428255e5218aaab8b68763255023d1dc69e4156d"
++    "en": "c3d6b3db741278f4d1d0cd1abd5ed611a13e10471996ed2f8a77b0a1722e2691",
++    "zh-CN": "52db61bb75d8f91ae8160d5fb089b8aef82def9457cc3ab7a7402594e648225a"
+diff --git a/paper/paper.md b/paper/paper.md
+index a941c32f40cadef888d445a496f2c4d3c604e06d..90c408fbb9153cde900fc6402a9b0363654d6651 100644
+--- a/paper/paper.md
++++ b/paper/paper.md
+@@ -211,16 +211,12 @@ On 2026-12-31 a separate stable-release experiment ran `.usage.total_tokens` on
+-Success on well-formed data says little about error handling. The
+-[peer comparison](../docs/benchmarks/jsonl-threads/peers/comparison.md) distinguishes
+-identical output on valid input from preservation of the prefix, exit status and
+-diagnostic after a malformed record. These distinctions matter for a client that
+-acts on each complete line before it learns the exit status.
+-
+-The worker experiment uses a warm cache on one shared host. Each configuration
+-has one warm-up and 5 measured runs in randomized rounds. All measured runs count.
+-The [raw observations](../docs/benchmarks/jsonl-threads/samples.jsonl) include
+-output hashes and exit codes. The medians describe this sample. They do not
+-establish a portable speedup or a tail-latency bound.
+-
+-Peak RSS cannot tell us whether Linux can load the executable. The current
+-[build](../BUILD.bazel) reserves 192 MiB for generic tables. The
+-[startup tests](../tests/agent_cli.py) apply 256 MiB address space and data
+-segment limits separately. The verdict permits an abort if the tables fill.
++The [peer study](../docs/benchmarks/jsonl-threads/peers/comparison.md)
++compares outputs on valid input and prefixes, exit codes and diagnostics on
++malformed records. Clients may act on each line before exit.
++
++On one shared host we warmed the cache once per worker configuration, then
++counted all 5 measured runs in randomized rounds. The [raw data](../docs/benchmarks/jsonl-threads/samples.jsonl)
++include output hashes and exit codes. These medians cannot predict speedups
++elsewhere or bound tail latency.
++
++Low peak RSS cannot guarantee startup on Linux. [Tests](../tests/agent_cli.py)
++limit address space and data segment separately to 256 MiB. The verdict allows an
++abort if the [192 MiB generic tables](../BUILD.bazel) fill.
+diff --git a/paper/paper.zh-CN.md b/paper/paper.zh-CN.md
+index cd5c83dbd24dad477cd7739863a062eb782ab866..f52c83f3b5b2c021ddc034e26107868ee242b366 100644
+--- a/paper/paper.zh-CN.md
++++ b/paper/paper.zh-CN.md
+@@ -183,4 +183,3 @@ stop       emit(1) fault(19) fault(17)
+-合法输入上的成功很难说明错误处理是否正确。
+-[同类工具对照](../docs/benchmarks/jsonl-threads/peers/comparison.zh-CN.md)分别检查合法输入的输出是否相同，
+-以及遇到格式错误的记录后是否保留输出前缀、退出状态和诊断信息。
+-如果客户端在得知退出状态之前就逐行采取行动，这些差异会直接影响它的行为。
++[同类工具对照](../docs/benchmarks/jsonl-threads/peers/comparison.zh-CN.md)
++比较合法输入下的输出，以及遇到格式错误的记录时的输出前缀、退出码和诊断信息。
++客户端可能在程序退出前就逐行采取行动。
+@@ -188,3 +187,3 @@ stop       emit(1) fault(19) fault(17)
+-工作线程实验使用一台共享主机和预热过的缓存。每种配置预热一次，再按随机顺序分轮测量 5 次。
+-全部测量都纳入统计。[原始记录](../docs/benchmarks/jsonl-threads/samples.jsonl)包含输出摘要和退出码。
+-中位数描述这组样本，无法保证在其他机器上也有同样的加速效果，也无法给出尾延迟上界。
++工作线程实验在一台共享主机上为每种配置预热缓存一次，再按随机顺序测量 5 轮，全部纳入统计。
++[原始记录](../docs/benchmarks/jsonl-threads/samples.jsonl)包含输出摘要和退出码。
++这些中位数无法预测其他机器上的加速效果，也无法给出尾延迟上界。
+@@ -192 +191 @@ stop       emit(1) fault(19) fault(17)
+-常驻内存峰值无法说明 Linux 能否加载可执行文件。[当前构建](../BUILD.bazel)为泛型表预留 192 MiB。
++即使常驻内存峰值很低，程序也可能无法在 Linux 上启动。
+@@ -194 +193 @@ stop       emit(1) fault(19) fault(17)
+-即使通过证明检查，程序仍可能在表空间耗尽时中止。
++[当前构建](../BUILD.bazel)为泛型表预留 192 MiB。即使通过证明检查，程序仍可能在表空间耗尽时中止。
+diff --git a/scripts/benchmark_sections.py b/scripts/benchmark_sections.py
+index fa8c1b526763df0418f6f6197bc9320dc8bd31ba..29c338247369f46403171aea6f349e53aae6a2d0 100644
+--- a/scripts/benchmark_sections.py
++++ b/scripts/benchmark_sections.py
+@@ -12 +12 @@ import re
+-from urllib.parse import quote, urlsplit
++from urllib.parse import urlsplit
+@@ -73 +73 @@ def check_editor(localized):
+-    links = [(label.endswith(" in Simplified Chinese"), url)
++    links = [(bool(re.search(r"[\u4e00-\u9fff]", label)), url)
+@@ -76,2 +76 @@ def check_editor(localized):
+-    # The English form links to the translated heading using an encoded fragment.
+-    expect(f"{FORM} comparisons", [(False, SURVEY), (True, quote(localized, safe=":/#"))], links)
++    expect(f"{FORM} comparisons", [(False, SURVEY), (True, localized)], links)
+diff --git a/scripts/check-readmes.py b/scripts/check-readmes.py
+index bafe775c28a77067d4303b1cdaf48d67df15bb17..df4431ff820eca3ffcbb440b7d2e28c73626b53b 100644
+--- a/scripts/check-readmes.py
++++ b/scripts/check-readmes.py
+@@ -173,9 +172,0 @@ def check_development_links(pairs):
+-def check_discussion_template(path, source, intro=None):
+-    # Match the opening line that contributors actually see, including the follow-up rule.
+-    notice = "**Use English only for titles, descriptions, comments, reviews, replies, and follow-ups.**"
+-    if intro is not None and not intro.startswith(notice + "\n"):
+-        raise ValueError(f"{path} must open with the English-only discussion rule")
+-    if re.search(r"[\u3400-\u9fff]|either language|English or (?:Simplified )?Chinese", source, re.I):
+-        raise ValueError(f"{path} must use English only")
+-
+-
+@@ -184 +175 @@ def check_community():
+-    from doc_pairs import anchors, sections, switch_label
++    from doc_pairs import anchors, sections
+@@ -193 +184 @@ def check_community():
+-        for suffix, other in ((".md", ".zh-CN.md"), (".zh-CN.md", ".md")):
++        for suffix, label, other in ((".md", "简体中文", ".zh-CN.md"), (".zh-CN.md", "English", ".md")):
+@@ -195 +185,0 @@ def check_community():
+-            label = switch_label(path.as_posix())
+@@ -198,2 +187,0 @@ def check_community():
+-            if template and suffix == ".md":
+-                check_discussion_template(path, source, source)
+@@ -218,3 +206 @@ def check_community():
+-    source = config.read_text(encoding="utf-8")
+-    check_discussion_template(config, source)
+-    if not re.search(rf"^\s*url: {re.escape(private)}$", source, re.M):
++    if not re.search(rf"^\s*url: {re.escape(private)}$", config.read_text(encoding="utf-8"), re.M):
+@@ -223,6 +209,2 @@ def check_community():
+-        pages = ["SECURITY"]
+-        if name == "feature":
+-            pages.append("docs/roadmap")
+-        if name == "compatibility":
+-            pages.append("docs/compatibility")
+-        check_form_links(forms / f"{name}.yml", [blob + page for page in pages])
++        path = forms / f"{name}.yml"
++        check_form_links(path, blob + "SECURITY")
+@@ -312 +294 @@ def check_charts(measured, measurements):
+-def check_form_links(form, bases):
++def check_form_links(form, base):
+@@ -314,3 +296,3 @@ def check_form_links(form, bases):
+-    # Only the first Markdown field's literal value is the contributor-facing introduction.
+-    header = "\nbody:\n  - type: markdown\n    attributes:\n      value: |\n"
+-    value = text.partition(header)[2]
++    intro = text.partition("  - type: markdown")[2].partition("\n  - type: ")[0]
++    # Only the indented literal value is Markdown. A YAML comment outside it cannot supply a link.
++    value = intro.partition("\n      value: |\n")[2]
+@@ -318,9 +300,6 @@ def check_form_links(form, bases):
+-    check_discussion_template(form, text, markdown.removeprefix(" " * 8))
+-    links = [(label, url) for kind, label, url in link_targets(visible_text(markdown)) if not kind]
+-    for base in bases:
+-        localized = [(label, url) for label, url in links if url.startswith(base)]
+-        if ([url for _, url in localized] != [base + ".md", base + ".zh-CN.md"]
+-                or any(not re.search(r"\w", label)
+-                       or label.endswith(" in Simplified Chinese") != url.endswith(".zh-CN.md")
+-                       for label, url in localized)):
+-            raise ValueError(f"{form} must link each language to its own {base} page")
++    links = [(label, url) for kind, label, url in link_targets(visible_text(markdown))
++             if not kind and url.startswith(base)]
++    if ([url for _, url in links] != [base + ".md", base + ".zh-CN.md"]
++            or any(not re.search(r"\w", label) or bool(re.search(r"[\u4e00-\u9fff]", label)) != url.endswith(".zh-CN.md")
++                   for label, url in links)):
++        raise ValueError(f"{form} must link each language to its own {base} page")
+@@ -344,0 +324,2 @@ def main(refresh=None):
++        check_form_links(Path(".github/ISSUE_TEMPLATE/compatibility.yml"),
++                         REPOSITORY_BLOB + "main/docs/compatibility")
+diff --git a/scripts/doc_pairs.py b/scripts/doc_pairs.py
+index f764035d8dcf9b67ea90979324c4f113be9fb48e..74a5e8322860ba9a55c8dfb55d898db6e3edf69d 100644
+--- a/scripts/doc_pairs.py
++++ b/scripts/doc_pairs.py
+@@ -187,7 +186,0 @@ def discover(report_pending):
+-def switch_label(source):
+-    # Only the default PR template is copied into an English-only discussion.
+-    if source == ".github/PULL_REQUEST_TEMPLATE.md":
+-        return "Simplified Chinese reference"
+-    return "English" if source.endswith(".zh-CN.md") else "简体中文"
+-
+-
+@@ -197 +190 @@ def resolve(source, target, label, pairs, destinations):
+-            and label == switch_label(source)):
++            and label == ("English" if source.endswith(".zh-CN.md") else "简体中文")):
+@@ -240 +233 @@ def resolve(source, target, label, pairs, destinations):
+-        if label == switch_label(source):
++        if label == ("English" if chinese else "简体中文"):
+@@ -363 +356 @@ def check_pairs(pages, pairs):
+-        if not re.search(r"[^\W\d_]", re.sub(r"English|简体中文|Simplified Chinese reference", "", body)):
++        if not re.search(r"[^\W\d_]", re.sub(r"English|简体中文", "", body)):
+diff --git a/scripts/paper.py b/scripts/paper.py
+index 0914559ab9d42846073d33edd66d396530a62277..97d6942f2027fafca1d97883bff144b6c86d301a 100644
+--- a/scripts/paper.py
++++ b/scripts/paper.py
+@@ -233,2 +233,3 @@ def outputs(comparison):
+-             "src/eval/product.rt", "src/eval/update.rt", "BUILD.bazel", "tests/agent_cli.py",
+-             *(item["file"] for item in proof["bindings"].values()),
++             "src/eval/product.rt",
++             "BUILD.bazel", "tests/agent_cli.py",
++             "src/eval/update.rt", *(item["file"] for item in proof["bindings"].values()),
+diff --git a/scripts/paper.typ b/scripts/paper.typ
+index 33a801f790bd6d979e3895486e7230b01b936f13..56304785e55571688a544562ec2a59921399bcab 100644
+--- a/scripts/paper.typ
++++ b/scripts/paper.typ
+@@ -5 +5 @@
+-#set page(paper: "a4", margin: (x: 26mm, top: 24mm, bottom: 25mm),
++#set page(paper: "a4", margin: (x: 28mm, top: 26mm, bottom: 27mm),
+@@ -9 +9 @@
+-#set par(justify: true, leading: if zh { 0.75em } else { 0.53em }, spacing: 0.78em)
++#set par(justify: true, leading: if zh { 0.75em } else { 0.56em }, spacing: 0.85em)
+diff --git a/tests/benchmark_sections_checks.py b/tests/benchmark_sections_checks.py
+index cca0c8c561092a42703180d9270bc80eb6eb8da9..cbfc153219b3c9e3dfaf589bd15305c5b9bdd4d8 100644
+--- a/tests/benchmark_sections_checks.py
++++ b/tests/benchmark_sections_checks.py
+@@ -10 +9,0 @@ import unittest
+-from urllib.parse import quote
+@@ -89 +87,0 @@ class Sections(unittest.TestCase):
+-        self.form_survey = quote(self.survey, safe=":/#")
+@@ -93 +91 @@ class Sections(unittest.TestCase):
+-            f"        [Survey in Simplified Chinese]({self.form_survey})\n")
++            f"        [调研]({self.survey})\n")
+@@ -174 +172 @@ class Sections(unittest.TestCase):
+-        self.reject(history.FORM, self.form_survey, history.SURVEY, "performance.yml")
++        self.reject(history.FORM, self.survey, history.SURVEY, "performance.yml")
+@@ -186,2 +184,2 @@ class Sections(unittest.TestCase):
+-        self.reject(history.FORM, "[Survey in Simplified Chinese]", "[Survey]", "performance.yml")
+-        self.reject(history.FORM, "[Survey in Simplified Chinese]", "![Survey in Simplified Chinese]", "performance.yml")
++        self.reject(history.FORM, "[调研]", "[Survey]", "performance.yml")
++        self.reject(history.FORM, "[调研]", "![调研]", "performance.yml")
+diff --git a/tests/ci_checks.py b/tests/ci_checks.py
+index 23b7eb46fa5e69225d9dbc55268510eaaa4130c4..c3f4a60005a118d601cfc1b9406227f80271044b 100644
+--- a/tests/ci_checks.py
++++ b/tests/ci_checks.py
+@@ -701,14 +701 @@ def check_community(work, check):
+-    notice = "**Use English only for titles, descriptions, comments, reviews, replies, and follow-ups.**"
+-    for name in (".github/PULL_REQUEST_TEMPLATE.md", ".github/ISSUE_TEMPLATE/bug.yml",
+-                 ".github/ISSUE_TEMPLATE/compatibility.yml", ".github/ISSUE_TEMPLATE/feature.yml",
+-                 ".github/ISSUE_TEMPLATE/performance.yml"):
+-        page = work / name
+-        original = page.read_text()
+-        assert original.count(notice) == 1
+-        for change in (f"<!-- {notice} -->", "**Use English only for titles and descriptions.**",
+-                       notice + "\n        Answer once in either language.", notice + "\n        可用中文回复。"):
+-            page.write_text(original.replace(notice, change))
+-            check(1, f"{name} must ")
+-        page.write_text(original)
+-
+-    policy = "[policy in Simplified Chinese](https://github.com/Constantine3/rjaq/blob/main/SECURITY.zh-CN.md)"
++    policy = "[安全政策](https://github.com/Constantine3/rjaq/blob/main/SECURITY.zh-CN.md)"
+@@ -720 +707 @@ def check_community(work, check):
+-        (".github/ISSUE_TEMPLATE/feature.yml", "[policy in Simplified Chinese]", "`[policy in Simplified Chinese]`"),
++        (".github/ISSUE_TEMPLATE/feature.yml", "[安全政策]", "`[安全政策]`"),
+@@ -727,3 +713,0 @@ def check_community(work, check):
+-        (".github/ISSUE_TEMPLATE/config.yml", "Report a security issue privately", "私下报告安全问题"),
+-        (".github/ISSUE_TEMPLATE/feature.yml", "roadmap.zh-CN.md", "missing.zh-CN.md"),
+-        (".github/ISSUE_TEMPLATE/feature.yml", "    attributes:", "    comments:"),
+@@ -734 +717,0 @@ def check_community(work, check):
+-        assert old in original, (name, old)
+@@ -795 +778 @@ def check_compatibility(work, check):
+-    translated = "[guide in Simplified Chinese](https://github.com/Constantine3/rjaq/blob/main/docs/compatibility.zh-CN.md)"
++    translated = "[已知差异](https://github.com/Constantine3/rjaq/blob/main/docs/compatibility.zh-CN.md)"
+@@ -800 +783 @@ def check_compatibility(work, check):
+-        (form, "[guide in Simplified Chinese]", "[known differences]", form),
++        (form, "[已知差异]", "[known differences]", form),
+@@ -817 +800 @@ def check_compatibility(work, check):
+-    hidden = original.replace(translated, "known differences")
++    hidden = original.replace(translated, "已知差异")

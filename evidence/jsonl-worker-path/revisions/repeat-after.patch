@@ -1,0 +1,162 @@
+diff --git a/paper/claims.json b/paper/claims.json
+index 2a4bc1a48e0446583da1007159251b4658b0e99e..0484cb1cc79040ebbbafa1fc2579c779b71aebd6 100644
+--- a/paper/claims.json
++++ b/paper/claims.json
+@@ -506 +506 @@
+-    "tests/agent_cli.py": "0220d1606f0bffeabfec9582cc1617ead7c2473b3ee540a24832c8f964643548",
++    "tests/agent_cli.py": "44b6cbe7f7708a6739d711e5e0e8634e28d7c12cafd46cf7c0f287f3fa36b3fa",
+diff --git a/scripts/contract-baseline.tsv b/scripts/contract-baseline.tsv
+index 0d6ffce88b3332ad318915f1ddd5e685cbdb2dff..f09f72506eb5c5a2a7c830b1d92a07fbd1e8cc88 100644
+--- a/scripts/contract-baseline.tsv
++++ b/scripts/contract-baseline.tsv
+@@ -208,0 +209 @@ src/parallel/dispatch.rt	workers	0	4	1	34ec6539caa1402d571c6be9eb444912a01ee5e3a
++src/parallel/query.rt	impl Query < Value >::projection	0	1	0	98effddd81d56408bff5c76bb3969c44a9b519d3c06916f24f47f566b87058be
+diff --git a/src/json.rt b/src/json.rt
+index c2878f439dd3f8b70966372826f77adb2cce53ab..bf00c70f379b2d62cb0d209d7a5b692cbae864ca 100644
+--- a/src/json.rt
++++ b/src/json.rt
+@@ -537,0 +538,7 @@ pub(crate) fn run_value(bytes: &[u8]) -> Result<Value, String> {
++// JsonRanges has isolated one complete value. Keep the enclosing row for
++// fixed_path, including the original value at a wrong-type ancestor.
++pub(crate) fn worker_path(bytes: &[u8], keys: &[Value]) -> Result<Value, String> {
++    Reader::new(bytes, 0, Syntax::Input).next(false, Keep::path(keys, None))?
++        .ok_or_else(|| "empty worker record".to_string())
++}
++
+diff --git a/src/parallel/query.rt b/src/parallel/query.rt
+index 70d92aebaabdec147bf269d57f96704bb8f41782..f05be402437cfff04448b16a1a96781c45459ab4 100644
+--- a/src/parallel/query.rt
++++ b/src/parallel/query.rt
+@@ -83,0 +84,21 @@ impl Query<Value> {
++    fn projection(&self) -> Option<&[Value]>
++        ensures selected {
++            elim result [
++            | Some keys ↦ self.now ≡ types.parallel-query-Query.Path keys.now × keys.now ≢ []
++            | None ↦ (keys : _) → self.now ≡ types.parallel-query-Query.Path keys → keys ≡ []
++            ]
++        }
++    {
++        match self {
++            Self::Path(keys) if !keys.is_empty() => Some(keys.as_slice()),
++            _ => None,
++        }
++    }
++
++    pub(super) fn row(&self, input: &[u8]) -> Result<Value, String> {
++        match self.projection() {
++            Some(keys) => json::worker_path(input, keys),
++            None => json::run_value(input),
++        }
++    }
++
+@@ -110 +131 @@ impl Query<Value> {
+-        let row = json::run_value(input).map_err(|_| Resume::Evaluation)?;
++        let row = self.row(input).map_err(|_| Resume::Evaluation)?;
+diff --git a/src/parallel/tests.rt b/src/parallel/tests.rt
+index dc9e4150d2e015f279d5bfb734b21a47893f2673..2d1bc385fe3b0cc90ec0fdb957ee56c44272d2c7 100644
+--- a/src/parallel/tests.rt
++++ b/src/parallel/tests.rt
+@@ -377,0 +378,65 @@ fn literal_paths_keep_duplicates_escapes_and_empty_keys() {
++}
++
++#[test]
++fn only_nonempty_worker_paths_project_the_input() {
++    use super::Query;
++    use crate::json;
++
++    let input = r#"{"a":{"n":[1,{"v":2}],"pad":0},"ok":true,"count":3}"#;
++    let query = Query::Path(vec!["a".to_string(), "n".to_string()]).local();
++    let row = query.row(input.as_bytes()).unwrap();
++    assert_eq!(json::stringify(&row).as_str(), r#"{"a":{"n":[1,{"v":2}]}}"#);
++    // Discovery normally catches a malformed tail before handing it off.
++    // The worker's own reader must still validate discarded fields.
++    assert!(query.row(r#"{"a":{"n":1},"x":[1,]}"#.as_bytes()).is_err());
++
++    for other in [
++        Query::Path(Vec::new()),
++        Query::Select(vec!["ok".to_string()], vec!["a".to_string()]),
++        Query::Repeat("x".to_string(), vec!["count".to_string()], false),
++        Query::Empty,
++    ] {
++        let row = other.local().row(input.as_bytes()).unwrap();
++        assert_eq!(json::stringify(&row).as_str(), input);
++    }
++}
++
++#[test]
++#[unconfined]
++fn projected_paths_replace_ancestors_and_resume_at_the_last_commit() {
++    let input = concat!(
++        "{}\n{\"a\":null}\n{\"a\":{\"k\":1}}\n",
++        "{\"a\":{\"n\":1},\"\\u0061\":{\"k\":2}}\n",
++        "{\"a\":true,\"a\":{\"n\":2,\"\\u006e\":3}}\n",
++        "{\"a\":{\"n\":4},b\"a\":{\"n\":[1,{\"x\":2}]}}\n",
++        "{[0]:false,b\"a\":{\"n\":{\"v\":b\"\\xff\",\"w\":1e5}}}\n",
++        "{\"a\":{\"n\":7}}\n"
++    );
++    let want = b"null\nnull\nnull\nnull\n3\n[1,{\"x\":2}]\n{\"v\":b\"\\xff\",\"w\":1e5}\n7\n";
++    let path = fixture("projection", input.as_bytes());
++    for count in [1, 2, 4, 8] {
++        let mut request = Request::new(count);
++        request.batch = 1;
++        request.delay_first = true;
++        let args = ["--json-errors", "-c", ".a.n", &path];
++        fs::write(path.as_str(), input.as_bytes()).unwrap();
++        assert_eq!(compare(&mut request, &args), (0, want.to_vec(), String::new()));
++        assert_eq!(request.stats.active, count);
++        assert_eq!(request.stats.committed, 8);
++        assert!(request.stats.resume.is_none());
++
++        for (row, reason, message) in [
++            (r#"{"a":{"n":1},"\u0061":[1,2]}"#, Resume::Evaluation, "cannot index [1,2]"),
++            (r#"{"a":{"n":1},"x":[1,]}"#, Resume::Window, "\"line\":9,\"byte\":20"),
++        ] {
++            let data = format!("{}{}\n{{\"a\":{{\"n\":17}}}}\n", input, row);
++            fs::write(path.as_str(), data.as_bytes()).unwrap();
++            let (code, out, error) = compare(&mut request, &args);
++            assert_eq!((code, out), (5, want.to_vec()));
++            assert!(error.contains(message));
++            assert!(request.stats.resume == Some(reason));
++            assert_eq!(request.stats.committed, 8);
++            assert_eq!(request.stats.offset, input.len() - 1);
++        }
++    }
++    fs::remove_file(path.as_str()).unwrap();
+diff --git a/tests/agent_cli.py b/tests/agent_cli.py
+index e38b936cd9e4e94648925f0f119bb7641a43a799..89db873fad3d80aa3bc93f00e3a853d939bdbc2f 100644
+--- a/tests/agent_cli.py
++++ b/tests/agent_cli.py
+@@ -890,0 +891,33 @@ class AgentCLI(unittest.TestCase):
++    def test_threads_project_nested_keys_without_committing_a_bad_tail(self):
++        # Dispatch even a short input sequence. The large sibling fits in the
++        # input window and the selected integers fit in every reply slot.
++        prefix = (b'{"pad":"' + b'x' * 131072 + b'","a":{"n":3}}\n'
++                  b'{"a":{"n":1},"\\u0061":{"k":2}}\n'
++                  b'{"a":{"n":4},b"a":{"\\u006e":"\xff"}}\n')
++        want = b'3\nnull\n"\xff"\n'
++        with tempfile.TemporaryDirectory() as tmp:
++            path = Path(tmp) / "projection.jsonl"
++            args = ["--json-errors", "-Mc", ".a.n", path]
++            for row, category in [
++                (b'{"a":{"n":2,"\\u006e":5}}', None),
++                (b'{"a":{"n":1},"\\u0061":true}', "evaluation"),
++                (b'{"a":{"n":1},"x":[1,]}', "input"),
++            ]:
++                path.write_bytes(prefix + row + b'\n{"a":{"n":17}}\n')
++                serial = run(self.program, args)
++                self.assertEqual(serial.stdout, want if category else want + b"5\n17\n")
++                if category:
++                    self.assertEqual(serial.returncode, 5)
++                    error = json.loads(serial.stderr)
++                    self.assertEqual(error["category"], category)
++                    if category == "input":
++                        self.assertEqual((error["line"], error["byte"]), (4, 20))
++                    else:
++                        self.assertIn("cannot index true", error["message"])
++                else:
++                    self.assertEqual((serial.returncode, serial.stderr), (0, b""))
++                for count in ("1", "2", "4", "8"):
++                    p = run(self.program, ["--threads", count, *args])
++                    self.assertEqual((p.returncode, p.stdout, p.stderr),
++                                     (serial.returncode, serial.stdout, serial.stderr), (count, row))
++

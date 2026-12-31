@@ -1,0 +1,793 @@
+{
+  "checksums": {
+    "match": true,
+    "observed_utc": "2026-12-31T16:55:53.096377+00:00",
+    "resolved": "https://release-assets.githubusercontent.com/github-production-release-asset/1503123743/bc31b391-afcc-40a8-9de0-b304d181afb5",
+    "sha256": "3d90eb774ace27df2aadb7986218ff99f2a9edfcb0af7943fc26ba61ff6b7239",
+    "size": 84,
+    "status": "200",
+    "url": "https://github.com/Constantine3/rjaq/releases/download/v0.19.0/SHA256SUMS"
+  },
+  "dasel.docs": {
+    "blob": "ed91dc6df6e8cd5b86a79f194ecc8e4c92bdb57a",
+    "match": true,
+    "observed_utc": "2026-12-31T16:55:57.274648+00:00",
+    "resolved": "https://raw.githubusercontent.com/TomWright/dasel/10a84d04b959afe5121bdbc172b3e50369370ac7/README.md",
+    "sha256": "6d43ed183ec3a533a371deb3086f0b0a846a9e1443a51d261ca46d04d4699107",
+    "size": 6712,
+    "status": "200",
+    "url": "https://raw.githubusercontent.com/TomWright/dasel/10a84d04b959afe5121bdbc172b3e50369370ac7/README.md"
+  },
+  "dasel.release": {
+    "match": true,
+    "observed_utc": "2026-12-31T16:55:57.471384+00:00",
+    "resolved": "https://github.com/TomWright/dasel/releases/tag/v3.12.1",
+    "sha256": "bb3a39a129130a1c5535e8c85eb9e3b3361fd5bf0b14d23640367abd1ab1d0b9",
+    "size": 160747,
+    "status": "200",
+    "url": "https://github.com/TomWright/dasel/releases/latest"
+  },
+  "dsq.docs": {
+    "blob": "f6731aa16ccbd6341f8eaf535e5c1d083481b4da",
+    "match": true,
+    "observed_utc": "2026-12-31T16:56:04.619953+00:00",
+    "resolved": "https://raw.githubusercontent.com/multiprocessio/dsq/0ff1a1218f57fbd81d9dae48e82cbe3f24572b88/README.md",
+    "sha256": "875483e697450aea2d5f81846bcf6c4b2c11f845de27dfb63947108e74552d69",
+    "size": 24751,
+    "status": "200",
+    "url": "https://raw.githubusercontent.com/multiprocessio/dsq/0ff1a1218f57fbd81d9dae48e82cbe3f24572b88/README.md"
+  },
+  "dsq.release": {
+    "match": true,
+    "observed_utc": "2026-12-31T16:56:03.996731+00:00",
+    "resolved": "https://github.com/multiprocessio/dsq/releases/tag/v0.23.0",
+    "sha256": "58f170e46a2b47356f65dd2c448be2cca9fbf33d8eddcc93b2702c11d71f699f",
+    "size": 152256,
+    "status": "200",
+    "url": "https://github.com/multiprocessio/dsq/releases/latest"
+  },
+  "duckdb.docs": {
+    "blob": "62a575f9e8e82d1bbbba89ce140b3803af28fdbe",
+    "match": true,
+    "observed_utc": "2026-12-31T16:56:00.123179+00:00",
+    "resolved": "https://raw.githubusercontent.com/duckdb/duckdb/8d78114e90a53823803660bf821f6073ac87da8c/README.md",
+    "sha256": "907b44f4727089c4475a5f9342e76ed2cdb39cac5619feb4ed9c5c065f5cc559",
+    "size": 3480,
+    "status": "200",
+    "url": "https://raw.githubusercontent.com/duckdb/duckdb/8d78114e90a53823803660bf821f6073ac87da8c/README.md"
+  },
+  "duckdb.release": {
+    "match": true,
+    "observed_utc": "2026-12-31T16:56:00.305044+00:00",
+    "resolved": "https://github.com/duckdb/duckdb/releases/tag/v2.0.1",
+    "sha256": "615ae5da9bd1b763a12493796e9bb6d71e460baf31e860981b651a53993cae01",
+    "size": 211993,
+    "status": "200",
+    "url": "https://github.com/duckdb/duckdb/releases/latest"
+  },
+  "flatjsonl.docs": {
+    "blob": "95cd79912caea5552875a63d5221c0c02e4c3f5c",
+    "match": true,
+    "observed_utc": "2026-12-31T16:56:08.158222+00:00",
+    "resolved": "https://raw.githubusercontent.com/vearutop/flatjsonl/af23716c5a658284a90333fb240582717eaacb01/README.md",
+    "sha256": "1d8bd3386edf8637d09864851e33e5ef80f48b401c990f782ebf245269177e66",
+    "size": 12473,
+    "status": "200",
+    "url": "https://raw.githubusercontent.com/vearutop/flatjsonl/af23716c5a658284a90333fb240582717eaacb01/README.md"
+  },
+  "flatjsonl.release": {
+    "match": true,
+    "observed_utc": "2026-12-31T16:56:08.327829+00:00",
+    "resolved": "https://github.com/vearutop/flatjsonl/releases/tag/v0.10.8",
+    "sha256": "864aa616baf66b6cf3b199344402a16a4201b5001e4749a79db3f6dcc22f963e",
+    "size": 153914,
+    "status": "200",
+    "url": "https://github.com/vearutop/flatjsonl/releases/latest"
+  },
+  "fq.docs": {
+    "blob": "954ae9a14e5614f1b1569f0b90ee8ff1b32c5546",
+    "match": true,
+    "observed_utc": "2026-12-31T16:56:01.353208+00:00",
+    "resolved": "https://raw.githubusercontent.com/wader/fq/6f01e5ba28957801ba6154458c0e89d1eb7e8941/README.md",
+    "sha256": "e1c44ac55aa73319b4201a64241755164ae3c2139876e17595b24a1c87e6ef96",
+    "size": 9461,
+    "status": "200",
+    "url": "https://raw.githubusercontent.com/wader/fq/6f01e5ba28957801ba6154458c0e89d1eb7e8941/README.md"
+  },
+  "fq.release": {
+    "match": true,
+    "observed_utc": "2026-12-31T16:55:59.843743+00:00",
+    "resolved": "https://github.com/wader/fq/releases/tag/v0.18.0",
+    "sha256": "09869cb050bc8af8cca1d80c50446f54d55cdc55a9dc90aa527dc5e9547bdfea",
+    "size": 187134,
+    "status": "200",
+    "url": "https://github.com/wader/fq/releases/latest"
+  },
+  "fx.docs": {
+    "blob": "78ed87104344e23cfde89339970df8fee8cebd6f",
+    "match": true,
+    "observed_utc": "2026-12-31T16:55:56.479375+00:00",
+    "resolved": "https://raw.githubusercontent.com/antonmedv/fx/0cd57fae925d65f2f488b227d9c141316859e893/README.md",
+    "sha256": "1c4e1934539fda93b3b38c7a5b4a3d66a88ed227d113bf9053aac5fd420828bb",
+    "size": 470,
+    "status": "200",
+    "url": "https://raw.githubusercontent.com/antonmedv/fx/0cd57fae925d65f2f488b227d9c141316859e893/README.md"
+  },
+  "fx.release": {
+    "match": true,
+    "observed_utc": "2026-12-31T16:55:56.673100+00:00",
+    "resolved": "https://github.com/antonmedv/fx/releases/tag/40.0.2",
+    "sha256": "fc2a1bb8e53ea1a40c101e681e710711b9debf428e64e9c0a6e4b61ef313e9c9",
+    "size": 159010,
+    "status": "200",
+    "url": "https://github.com/antonmedv/fx/releases/latest"
+  },
+  "gojq.docs": {
+    "blob": "e577ea71dd9a1f7b0527728422d1fc897de577ee",
+    "match": true,
+    "observed_utc": "2026-12-31T16:55:53.794499+00:00",
+    "resolved": "https://raw.githubusercontent.com/itchyny/gojq/d12562d5df5ce08fad7b6389861dd3fd9d50d5db/README.md",
+    "sha256": "719208306fcb1813787dd457868eee041b7190f17407095313fce200ed5b5f92",
+    "size": 12697,
+    "status": "200",
+    "url": "https://raw.githubusercontent.com/itchyny/gojq/d12562d5df5ce08fad7b6389861dd3fd9d50d5db/README.md"
+  },
+  "gojq.release": {
+    "match": true,
+    "observed_utc": "2026-12-31T16:55:54.178300+00:00",
+    "resolved": "https://github.com/itchyny/gojq/releases/tag/v0.12.21",
+    "sha256": "83793f2dd1da50b69807fad62c4cab0cc46d66f13ea35339610df98014331aa9",
+    "size": 148286,
+    "status": "200",
+    "url": "https://github.com/itchyny/gojq/releases/latest"
+  },
+  "gron.docs": {
+    "blob": "cde814bcdce93e7c29b9bb5c6775809825b282c6",
+    "match": true,
+    "observed_utc": "2026-12-31T16:56:10.144446+00:00",
+    "resolved": "https://raw.githubusercontent.com/tomnomnom/gron/badf401da553eb41b7ffde4be6a64809ed0ed846/main.go",
+    "sha256": "e2b4d509ff776e3bb66544ef41a24889d625b88d404bdeacdfb589c96917f568",
+    "size": 11590,
+    "status": "200",
+    "url": "https://raw.githubusercontent.com/tomnomnom/gron/badf401da553eb41b7ffde4be6a64809ed0ed846/main.go"
+  },
+  "gron.release": {
+    "match": true,
+    "observed_utc": "2026-12-31T16:56:10.312293+00:00",
+    "resolved": "https://github.com/tomnomnom/gron/releases/tag/v0.7.1",
+    "sha256": "1411b3738d2f952ed9ecce69a805d92778377848a66822bfa4675a73d7c1ab30",
+    "size": 150061,
+    "status": "200",
+    "url": "https://github.com/tomnomnom/gron/releases/latest"
+  },
+  "jaq.docs": {
+    "blob": "33165bfc0617e55bd283c3bd88dcb88559dff823",
+    "match": true,
+    "observed_utc": "2026-12-31T16:55:53.974660+00:00",
+    "resolved": "https://raw.githubusercontent.com/01mf02/jaq/aba8cad2067e7e854a6fc4f1879bb728150e1a0a/README.md",
+    "sha256": "d103f04adcd9f2442fd8afa99ce05b58d15a28ae81258306cbe1710690933280",
+    "size": 11476,
+    "status": "200",
+    "url": "https://raw.githubusercontent.com/01mf02/jaq/aba8cad2067e7e854a6fc4f1879bb728150e1a0a/README.md"
+  },
+  "jaq.release": {
+    "match": true,
+    "observed_utc": "2026-12-31T16:55:54.342778+00:00",
+    "resolved": "https://github.com/01mf02/jaq/releases/tag/v3.3.0",
+    "sha256": "83e553617f0950fa810ee8a58adf944aa850f7477982a5f17dffded739c8e40d",
+    "size": 152697,
+    "status": "200",
+    "url": "https://github.com/01mf02/jaq/releases/latest"
+  },
+  "jdx.docs": {
+    "blob": "478cf650d710640e772959dd458fa8abcf3be8cb",
+    "match": true,
+    "observed_utc": "2026-12-31T16:56:05.307934+00:00",
+    "resolved": "https://raw.githubusercontent.com/eladbash/jdx/ebe4c3c880c578069e15245acac5920288fbd5dc/README.md",
+    "sha256": "95df65e6d28baae5e682bb41f0d0cdca415e4b970b289b3e2309b80a56b5a11e",
+    "size": 10477,
+    "status": "200",
+    "url": "https://raw.githubusercontent.com/eladbash/jdx/ebe4c3c880c578069e15245acac5920288fbd5dc/README.md"
+  },
+  "jdx.release": {
+    "match": true,
+    "observed_utc": "2026-12-31T16:56:05.714535+00:00",
+    "resolved": "https://github.com/eladbash/jdx/releases/tag/v0.2.0",
+    "sha256": "3d170af94d06d1ec522f2649aa2416ad26f8b6c8001d4fcd9321a67f41e960b5",
+    "size": 145186,
+    "status": "200",
+    "url": "https://github.com/eladbash/jdx/releases/latest"
+  },
+  "jello.docs": {
+    "blob": "2c28b41eeafeb20bb7c86248ff42f890aa79a66e",
+    "match": true,
+    "observed_utc": "2026-12-31T16:56:02.094386+00:00",
+    "resolved": "https://raw.githubusercontent.com/kellyjonbrazil/jello/8af3970366723eb40408ad823edbf2b893e9617e/README.md",
+    "sha256": "daf50f57dc6cc055a79979113536a7a42e4d519c32e3f7c62914c553cde3b741",
+    "size": 20829,
+    "status": "200",
+    "url": "https://raw.githubusercontent.com/kellyjonbrazil/jello/8af3970366723eb40408ad823edbf2b893e9617e/README.md"
+  },
+  "jello.release": {
+    "match": true,
+    "observed_utc": "2026-12-31T16:56:02.042440+00:00",
+    "resolved": "https://github.com/kellyjonbrazil/jello/releases/tag/v2.2.0",
+    "sha256": "81bd36eb40f498cff064824df87147cb201ee403c72f046a0618f0a6468ee30b",
+    "size": 157002,
+    "status": "200",
+    "url": "https://github.com/kellyjonbrazil/jello/releases/latest"
+  },
+  "jg.docs": {
+    "blob": "484bf3ec61746fcc10b443bacf8f622742381f4a",
+    "match": true,
+    "observed_utc": "2026-12-31T16:55:57.898931+00:00",
+    "resolved": "https://raw.githubusercontent.com/micahkepe/jsongrep/28d55ce89546178b281951aac2cb249762cafc92/README.md",
+    "sha256": "47c0a9ba33bfd0ce54c1be07066fe425b858495f9cc2c61c3f2adad684b8c932",
+    "size": 16611,
+    "status": "200",
+    "url": "https://raw.githubusercontent.com/micahkepe/jsongrep/28d55ce89546178b281951aac2cb249762cafc92/README.md"
+  },
+  "jg.release": {
+    "match": true,
+    "observed_utc": "2026-12-31T16:55:58.078082+00:00",
+    "resolved": "https://github.com/micahkepe/jsongrep/releases/tag/v0.11.0",
+    "sha256": "a83c05e86734aca0f13ae3f725823b1e0a0a3b982ef5953be7d227babb69aa20",
+    "size": 160260,
+    "status": "200",
+    "url": "https://github.com/micahkepe/jsongrep/releases/latest"
+  },
+  "jj.docs": {
+    "blob": "a96a9c78821173880202b36e1c3676109073f830",
+    "match": true,
+    "observed_utc": "2026-12-31T16:55:58.242989+00:00",
+    "resolved": "https://raw.githubusercontent.com/tidwall/jj/edc12d8082f6012a0b3577f3421f18eb42b51a12/README.md",
+    "sha256": "ede173b445fc33e9e55ddf16f67fff833dd28323054e9de0ef9600c2d6f632f6",
+    "size": 7076,
+    "status": "200",
+    "url": "https://raw.githubusercontent.com/tidwall/jj/edc12d8082f6012a0b3577f3421f18eb42b51a12/README.md"
+  },
+  "jj.release": {
+    "match": true,
+    "observed_utc": "2026-12-31T16:55:58.425899+00:00",
+    "resolved": "https://github.com/tidwall/jj/releases/tag/v1.9.2",
+    "sha256": "a2bcfe640a02c9f1d6cefd4f78fd46f3876e00bbcb70a6cdde58ea25dba33877",
+    "size": 144039,
+    "status": "200",
+    "url": "https://github.com/tidwall/jj/releases/latest"
+  },
+  "jless.docs": {
+    "blob": "3099f3b40c838ae4cbd55e1cfd18862fcfc40c3d",
+    "match": true,
+    "observed_utc": "2026-12-31T16:56:09.633056+00:00",
+    "resolved": "https://raw.githubusercontent.com/PaulJuliusMartinez/jless/21dd6100edb47145bb9570931bec29697bcd0d9b/README.md",
+    "sha256": "7aa58189b0911772fab4768387d41fae8339eaf380f2e6c20ef922662afc0a24",
+    "size": 3167,
+    "status": "200",
+    "url": "https://raw.githubusercontent.com/PaulJuliusMartinez/jless/21dd6100edb47145bb9570931bec29697bcd0d9b/README.md"
+  },
+  "jless.release": {
+    "match": true,
+    "observed_utc": "2026-12-31T16:56:10.013566+00:00",
+    "resolved": "https://github.com/PaulJuliusMartinez/jless/releases/tag/v0.9.0",
+    "sha256": "c10a39507ed86e30d29093c046cb7ad45626830f4207d80b98c6027c5cde5fc6",
+    "size": 158836,
+    "status": "200",
+    "url": "https://github.com/PaulJuliusMartinez/jless/releases/latest"
+  },
+  "jlif.docs": {
+    "blob": "93e09ddd09e46ab1d0baffaae3321692665ee65a",
+    "match": true,
+    "observed_utc": "2026-12-31T16:56:11.014098+00:00",
+    "resolved": "https://raw.githubusercontent.com/jakobwesthoff/jlif/35374d3f864bae23f5c724b6ad94fa5e5601e0ac/README.md",
+    "sha256": "033f0360a69e589286af3747f80103e1fab9fa52242f901642df7cbee16ca331",
+    "size": 7373,
+    "status": "200",
+    "url": "https://raw.githubusercontent.com/jakobwesthoff/jlif/35374d3f864bae23f5c724b6ad94fa5e5601e0ac/README.md"
+  },
+  "jlif.release": {
+    "match": true,
+    "observed_utc": "2026-12-31T16:56:11.340160+00:00",
+    "resolved": "https://github.com/jakobwesthoff/jlif/releases/tag/v1.1.1",
+    "sha256": "8a0b503ac4ef78baf99f5d11dc59d1d7f5aaea06757bb26608ef9f191e3653a1",
+    "size": 144427,
+    "status": "200",
+    "url": "https://github.com/jakobwesthoff/jlif/releases/latest"
+  },
+  "jonq.docs": {
+    "blob": "065a0c249585aae7cfccd4018a628b2c543faf98",
+    "match": true,
+    "observed_utc": "2026-12-31T16:56:07.809497+00:00",
+    "resolved": "https://raw.githubusercontent.com/duriantaco/jonq/78f3ff06c48b456d573f589558d34771fd9137f0/README.md",
+    "sha256": "27f3b3ce624b12d86b6c11934a8b2464d316f446ea584b9376b473d054672329",
+    "size": 11102,
+    "status": "200",
+    "url": "https://raw.githubusercontent.com/duriantaco/jonq/78f3ff06c48b456d573f589558d34771fd9137f0/README.md"
+  },
+  "jonq.release": {
+    "match": true,
+    "observed_utc": "2026-12-31T16:56:07.573646+00:00",
+    "resolved": "https://github.com/duriantaco/jonq/releases/tag/v0.3.4",
+    "sha256": "fb7ab47c07e82a55c2c66647cf61f62f887f10cc86d3c52a5ff28341d528a84e",
+    "size": 150828,
+    "status": "200",
+    "url": "https://github.com/duriantaco/jonq/releases/latest"
+  },
+  "jora.docs": {
+    "blob": "e6f8f5568a4618bebd77a20619f07eaffa20b9e9",
+    "match": true,
+    "observed_utc": "2026-12-31T16:56:08.974662+00:00",
+    "resolved": "https://raw.githubusercontent.com/discoveryjs/jora-cli/2fa7b502c9bad4b6f08d63299cadd1f7ad6673ee/README.md",
+    "sha256": "4dd9a4a25f22352ae0bffdf79f092e89639e733e22423e9fed5dd7fa8a97b633",
+    "size": 6097,
+    "status": "200",
+    "url": "https://raw.githubusercontent.com/discoveryjs/jora-cli/2fa7b502c9bad4b6f08d63299cadd1f7ad6673ee/README.md"
+  },
+  "jora.release": {
+    "match": true,
+    "observed_utc": "2026-12-31T16:56:08.465632+00:00",
+    "resolved": "https://registry.npmjs.org/jora-cli/latest",
+    "sha256": "a5bc3ffc9e60393bba458d158272efcd8f87218a2e62cf14886ec97a17c49a9a",
+    "size": 1981,
+    "status": "200",
+    "tag": "2.2.0",
+    "url": "https://registry.npmjs.org/jora-cli/latest"
+  },
+  "jp.docs": {
+    "blob": "b1a352d4a3c9473be2fb4f5fd3fdde96939d9f30",
+    "match": true,
+    "observed_utc": "2026-12-31T16:55:58.750244+00:00",
+    "resolved": "https://raw.githubusercontent.com/jmespath/jp/1331b6f3cbdbea8820b89eea5b8d1a92148f6b32/README.md",
+    "sha256": "0663f47b2890e5530621073925cbdd31def2b6b2cd390b4d54728a76b4eccbce",
+    "size": 8831,
+    "status": "200",
+    "url": "https://raw.githubusercontent.com/jmespath/jp/1331b6f3cbdbea8820b89eea5b8d1a92148f6b32/README.md"
+  },
+  "jp.release": {
+    "match": true,
+    "observed_utc": "2026-12-31T16:55:59.008219+00:00",
+    "resolved": "https://github.com/jmespath/jp/releases/tag/0.2.1",
+    "sha256": "efbb945f4b5229cefc243924ed29d320539e12823099b00d34f164cc855caebe",
+    "size": 151642,
+    "status": "200",
+    "url": "https://github.com/jmespath/jp/releases/latest"
+  },
+  "jq.docs": {
+    "blob": "9ef09cc4f2071afadbe0bdb12a93d77ef710a553",
+    "match": true,
+    "observed_utc": "2026-12-31T16:55:52.696315+00:00",
+    "resolved": "https://raw.githubusercontent.com/jqlang/jq/34f7186b86743a083a589741b6cea95293524108/README.md",
+    "sha256": "8d8885652b071a412749c366eb960dd54e76ab3232a98826a14e9a44083df716",
+    "size": 2434,
+    "status": "200",
+    "url": "https://raw.githubusercontent.com/jqlang/jq/34f7186b86743a083a589741b6cea95293524108/README.md"
+  },
+  "jq.release": {
+    "match": true,
+    "observed_utc": "2026-12-31T16:55:53.282132+00:00",
+    "resolved": "https://github.com/jqlang/jq/releases/tag/jq-1.8.2",
+    "sha256": "88d1ac3d45f90ad2a912dd639bcec91c600198f9df18396d09e65d8bb2d17e1f",
+    "size": 208514,
+    "status": "200",
+    "url": "https://github.com/jqlang/jq/releases/latest"
+  },
+  "jql.docs": {
+    "blob": "e3899f42ee7263275dd4ac8320c9eb26e070f1fb",
+    "match": true,
+    "observed_utc": "2026-12-31T16:55:56.870089+00:00",
+    "resolved": "https://raw.githubusercontent.com/yamafaktory/jql/3caa45eda5284864d4639317ccea3273874f03c2/README.md",
+    "sha256": "9c838d764df73a54555ceca5d5b4ee92be4e3ed846af876b0d992dd1f1694ada",
+    "size": 10188,
+    "status": "200",
+    "url": "https://raw.githubusercontent.com/yamafaktory/jql/3caa45eda5284864d4639317ccea3273874f03c2/README.md"
+  },
+  "jql.release": {
+    "match": true,
+    "observed_utc": "2026-12-31T16:55:57.101561+00:00",
+    "resolved": "https://github.com/yamafaktory/jql/releases/tag/jql-v9.0.6",
+    "sha256": "d5c48051f640a9a4d930ed8b34da3679608021cabd8b47d29c541c388a95728b",
+    "size": 156589,
+    "status": "200",
+    "url": "https://github.com/yamafaktory/jql/releases/latest"
+  },
+  "jqp.docs": {
+    "blob": "0281d59ff7c12ac219774ce72374750462c8f924",
+    "match": true,
+    "observed_utc": "2026-12-31T16:56:09.206876+00:00",
+    "resolved": "https://raw.githubusercontent.com/noahgorstein/jqp/79214e6ec436ded2eef3eb6cccc36cc0ad54ae0e/README.md",
+    "sha256": "91dfe64317279b3814101df4119d9ec6eef9f191c24ba66cabf7ea744af1573d",
+    "size": 8240,
+    "status": "200",
+    "url": "https://raw.githubusercontent.com/noahgorstein/jqp/79214e6ec436ded2eef3eb6cccc36cc0ad54ae0e/README.md"
+  },
+  "jqp.release": {
+    "match": true,
+    "observed_utc": "2026-12-31T16:56:09.508743+00:00",
+    "resolved": "https://github.com/noahgorstein/jqp/releases/tag/v0.9.0",
+    "sha256": "c772902b741fecdd9f929d72a630e67ea0da73cb7baab4ea5535c5dd0bd29c1a",
+    "size": 162476,
+    "status": "200",
+    "url": "https://github.com/noahgorstein/jqp/releases/latest"
+  },
+  "jsift.docs": {
+    "blob": "a7fb60aa06a0018a43736074e462127debc98623",
+    "match": true,
+    "observed_utc": "2026-12-31T16:56:03.507441+00:00",
+    "resolved": "https://raw.githubusercontent.com/aikoschurmann/jsift/e931e21c138b8f6a3597f0dea8c41530d797be09/README.md",
+    "sha256": "1b292f7b42bc49b765bba62381b967137102da306e2ee10b66a58aea9c97a8bd",
+    "size": 38182,
+    "status": "200",
+    "url": "https://raw.githubusercontent.com/aikoschurmann/jsift/e931e21c138b8f6a3597f0dea8c41530d797be09/README.md"
+  },
+  "jsift.release": {
+    "match": true,
+    "observed_utc": "2026-12-31T16:56:03.215930+00:00",
+    "resolved": "https://github.com/aikoschurmann/jsift/releases/tag/v3.1.0",
+    "sha256": "0f71e574e6904e6aa2763edadded13464dd85575913a4dfe8697e377beedf11d",
+    "size": 144367,
+    "status": "200",
+    "url": "https://github.com/aikoschurmann/jsift/releases/latest"
+  },
+  "jsonfilter.docs": {
+    "blob": "3313c7866ee4256cae1a00bbc21786913d77488f",
+    "match": true,
+    "observed_utc": "2026-12-31T16:56:08.406837+00:00",
+    "resolved": "https://raw.githubusercontent.com/jsonlines/jsonfilter/7180dfb6695cb4df7677a807c2fd79724154ce70/readme.md",
+    "sha256": "b206852301fa8ee64aa44007d8901f7f5c1d9f85328e78c34d96e0d21b1c6bf5",
+    "size": 2428,
+    "status": "200",
+    "url": "https://raw.githubusercontent.com/jsonlines/jsonfilter/7180dfb6695cb4df7677a807c2fd79724154ce70/readme.md"
+  },
+  "jsonfilter.release": {
+    "match": true,
+    "observed_utc": "2026-12-31T16:56:07.887592+00:00",
+    "resolved": "https://registry.npmjs.org/jsonfilter/latest",
+    "sha256": "cc47e4a1fecc149ec27518d707b6ef17f36af2cdfa782248d10618a80cd97a58",
+    "size": 1445,
+    "status": "200",
+    "tag": "1.1.2",
+    "url": "https://registry.npmjs.org/jsonfilter/latest"
+  },
+  "jsonl-cli.docs": {
+    "blob": "608421d76661be1919931ced25c843e9bb069103",
+    "match": true,
+    "observed_utc": "2026-12-31T16:56:10.577979+00:00",
+    "resolved": "https://raw.githubusercontent.com/Raknaos/jsonl-cli/main/README.md",
+    "sha256": "e022b2fc1b99171b35d9615f060f4d6865392ba68d3222c7cef14e68e4484117",
+    "size": 1172,
+    "status": "200",
+    "url": "https://raw.githubusercontent.com/Raknaos/jsonl-cli/main/README.md"
+  },
+  "jsonl-cli.release": {
+    "match": true,
+    "observed_utc": "2026-12-31T16:56:10.348314+00:00",
+    "resolved": "https://github.com/Raknaos/jsonl-cli/releases/",
+    "sha256": "a3db1d15e6e9a33ef9690c84456318e68c225356175b6c8d96b2de1ad47b46ad",
+    "size": 142523,
+    "status": "200",
+    "url": "https://github.com/Raknaos/jsonl-cli/releases/"
+  },
+  "jsrmx.docs": {
+    "blob": "4b2758dab342e5aa0722f7335edb7980718545c6",
+    "match": true,
+    "observed_utc": "2026-12-31T16:56:11.169389+00:00",
+    "resolved": "https://raw.githubusercontent.com/VimCommando/jsrmx/e0ef84b201ccba4158a928dbc2dddcce9a1625bc/readme.md",
+    "sha256": "30fd016953da615204405b3a75dae35e7ff717c3f468c1210f01581243454d38",
+    "size": 8788,
+    "status": "200",
+    "url": "https://raw.githubusercontent.com/VimCommando/jsrmx/e0ef84b201ccba4158a928dbc2dddcce9a1625bc/readme.md"
+  },
+  "jsrmx.release": {
+    "match": true,
+    "observed_utc": "2026-12-31T16:56:11.430459+00:00",
+    "resolved": "https://github.com/VimCommando/jsrmx/releases/tag/v0.2.0",
+    "sha256": "4b2f708e0036a6c291ac5c1e5bedca2884e3c6c0df0e1d59b469966c5ea4fb7c",
+    "size": 155428,
+    "status": "200",
+    "url": "https://github.com/VimCommando/jsrmx/releases/latest"
+  },
+  "logq.docs": {
+    "blob": "4545ad1c1b23eecdd6f22a4b593cd6e4b72c32ec",
+    "match": true,
+    "observed_utc": "2026-12-31T16:56:04.764091+00:00",
+    "resolved": "https://raw.githubusercontent.com/MnO2/logq/c11d15aca9a2c0be70d1106453fc8ded44cc72b1/README.md",
+    "sha256": "79eadf75c4b931b61a82bc48b0b29b7362cf5c8be3ea460dbd9320a0e70279ed",
+    "size": 29661,
+    "status": "200",
+    "url": "https://raw.githubusercontent.com/MnO2/logq/c11d15aca9a2c0be70d1106453fc8ded44cc72b1/README.md"
+  },
+  "logq.release": {
+    "match": true,
+    "observed_utc": "2026-12-31T16:56:05.020193+00:00",
+    "resolved": "https://github.com/MnO2/logq/releases/tag/v0.6.1",
+    "sha256": "fbe8c2ba8e61753454913f01dc660d32d2f2c92bbd4ae29b4223b6e298d65163",
+    "size": 148379,
+    "status": "200",
+    "url": "https://github.com/MnO2/logq/releases/latest"
+  },
+  "mlr.docs": {
+    "blob": "455d14a27dde539e2e6a65a14e0c13142eb02823",
+    "match": true,
+    "observed_utc": "2026-12-31T16:55:55.594305+00:00",
+    "resolved": "https://raw.githubusercontent.com/johnkerl/miller/be73dcd88b96976f06c21e2a2cd9c0f74b653bd5/README.md",
+    "sha256": "8b7f28c81a2020203c73dfd7c55d4437e6cb5c338c244ddda8350e25e1b1c765",
+    "size": 29823,
+    "status": "200",
+    "url": "https://raw.githubusercontent.com/johnkerl/miller/be73dcd88b96976f06c21e2a2cd9c0f74b653bd5/README.md"
+  },
+  "mlr.release": {
+    "match": true,
+    "observed_utc": "2026-12-31T16:55:55.867864+00:00",
+    "resolved": "https://github.com/johnkerl/miller/releases/tag/v6.25.0",
+    "sha256": "d0b9130857602846c4ae4468adf92c2421910c3f680daf7e538c9f0bd0ab9c51",
+    "size": 231888,
+    "status": "200",
+    "url": "https://github.com/johnkerl/miller/releases/latest"
+  },
+  "ndjson-cli.docs": {
+    "blob": "bbc1d35b2dd7f39542391e950bbfbc8471c3605a",
+    "match": true,
+    "observed_utc": "2026-12-31T16:56:08.843800+00:00",
+    "resolved": "https://raw.githubusercontent.com/mbostock/ndjson-cli/dcff1be298070fc4df88776442ca200768a4b970/README.md",
+    "sha256": "febe4b17dad0d05cffc6b64631d6590aadeeaa08a229e496b8791374ca0ce6e4",
+    "size": 14238,
+    "status": "200",
+    "url": "https://raw.githubusercontent.com/mbostock/ndjson-cli/dcff1be298070fc4df88776442ca200768a4b970/README.md"
+  },
+  "ndjson-cli.release": {
+    "match": true,
+    "observed_utc": "2026-12-31T16:56:08.196715+00:00",
+    "resolved": "https://registry.npmjs.org/ndjson-cli/latest",
+    "sha256": "fabf1ee6d482930e9f1a0e96815950b61184fc2de1f469d54b87c5e53afbcef7",
+    "size": 1616,
+    "status": "200",
+    "tag": "0.3.1",
+    "url": "https://registry.npmjs.org/ndjson-cli/latest"
+  },
+  "nu.docs": {
+    "blob": "0c9442b6050220c652a5a8a6c3e0d0d4a65f44b6",
+    "match": true,
+    "observed_utc": "2026-12-31T16:56:07.151244+00:00",
+    "resolved": "https://raw.githubusercontent.com/nushell/nushell/9d9b5bd62f818f160df11c0e6cea6482fb7459d0/README.md",
+    "sha256": "8894a1ff03997ae1e58190fac16fbc6876c1aa8f0ea593fa0dc65e4da20a0939",
+    "size": 12908,
+    "status": "200",
+    "url": "https://raw.githubusercontent.com/nushell/nushell/9d9b5bd62f818f160df11c0e6cea6482fb7459d0/README.md"
+  },
+  "nu.release": {
+    "match": true,
+    "observed_utc": "2026-12-31T16:56:07.384943+00:00",
+    "resolved": "https://github.com/nushell/nushell/releases/tag/0.118.0",
+    "sha256": "bbd8ecc3b24971e2a6ddeabf2c4df5f2431a5490663132bed96968ad71fad728",
+    "size": 222326,
+    "status": "200",
+    "url": "https://github.com/nushell/nushell/releases/latest"
+  },
+  "polars.docs": {
+    "blob": "b868bcab455d882692515ea01d67726a73e84568",
+    "match": true,
+    "observed_utc": "2026-12-31T16:56:06.457058+00:00",
+    "resolved": "https://raw.githubusercontent.com/pola-rs/polars/08b2814ce6386c0efe0fea512912353f42a8b7b6/README.md",
+    "sha256": "8bab4356a6dbd707e456dae150901f26c376bd38ce5094c8237b881173ac5007",
+    "size": 7095,
+    "status": "200",
+    "url": "https://raw.githubusercontent.com/pola-rs/polars/08b2814ce6386c0efe0fea512912353f42a8b7b6/README.md"
+  },
+  "polars.release": {
+    "match": true,
+    "observed_utc": "2026-12-31T16:56:07.213228+00:00",
+    "resolved": "https://github.com/pola-rs/polars/releases/tag/py-2.2.0",
+    "sha256": "d79d85875bd5b01db3b82b4fb54fa5ad3474a2b86cb9982f7a49628fc13274e2",
+    "size": 366239,
+    "status": "200",
+    "url": "https://github.com/pola-rs/polars/releases/latest"
+  },
+  "qj.docs": {
+    "blob": "059540256ff6b97fd6dc82ba81512223b407d885",
+    "match": true,
+    "observed_utc": "2026-12-31T16:55:53.360046+00:00",
+    "resolved": "https://raw.githubusercontent.com/6/qj/67569d66af8cb337b6c33e65060cd0a55385eac2/README.md",
+    "sha256": "eefd07160092a35156896eb2104d39263be7c01b7d3b37aff26aedddaf79b3a4",
+    "size": 5800,
+    "status": "200",
+    "url": "https://raw.githubusercontent.com/6/qj/67569d66af8cb337b6c33e65060cd0a55385eac2/README.md"
+  },
+  "qj.release": {
+    "match": true,
+    "observed_utc": "2026-12-31T16:55:53.108594+00:00",
+    "resolved": "https://github.com/6/qj/releases/tag/v0.3.0",
+    "sha256": "e0f60be121fcc6e21b3e63ce4781c306bdf8cab67f312e37cb6c3c995e77b4c1",
+    "size": 149107,
+    "status": "200",
+    "url": "https://github.com/6/qj/releases/latest"
+  },
+  "qq.docs": {
+    "blob": "2a6673a9a34f1baf86653499fb16cc1eb9297b05",
+    "match": true,
+    "observed_utc": "2026-12-31T16:55:59.168557+00:00",
+    "resolved": "https://raw.githubusercontent.com/JFryy/qq/76cb81f8ab5f38f5dd956082369a5abe416d53d5/README.md",
+    "sha256": "9163262e5191a27cb93c5563e96b7d3d240f839cf638796dbe022ba46e3ba053",
+    "size": 10233,
+    "status": "200",
+    "url": "https://raw.githubusercontent.com/JFryy/qq/76cb81f8ab5f38f5dd956082369a5abe416d53d5/README.md"
+  },
+  "qq.release": {
+    "match": true,
+    "observed_utc": "2026-12-31T16:55:59.412877+00:00",
+    "resolved": "https://github.com/JFryy/qq/releases/tag/v0.6.0",
+    "sha256": "9f4597f6e6c8cdcb27e2d495291ac219ba02bf4cd1deae8531cd1c8d4464ae08",
+    "size": 156590,
+    "status": "200",
+    "url": "https://github.com/JFryy/qq/releases/latest"
+  },
+  "qsv.docs": {
+    "blob": "a9b471ad6088fe0e583d56276ab039afe45cdf73",
+    "match": true,
+    "observed_utc": "2026-12-31T16:56:03.371188+00:00",
+    "resolved": "https://raw.githubusercontent.com/dathere/qsv/00998d00c5793f3cc394c6d06f2ee77624e457a1/README.md",
+    "sha256": "179f2181d9bb9445c00504b6f949c1bfd50f028498e1f86b44aa039de6f6c360",
+    "size": 85293,
+    "status": "200",
+    "url": "https://raw.githubusercontent.com/dathere/qsv/00998d00c5793f3cc394c6d06f2ee77624e457a1/README.md"
+  },
+  "qsv.release": {
+    "match": true,
+    "observed_utc": "2026-12-31T16:56:01.445312+00:00",
+    "resolved": "https://github.com/dathere/qsv/releases/tag/30.0.0",
+    "sha256": "e6536a98d71d9058b2631eeb8a848941404c0eb11499f7be8c5cf5aa756c498a",
+    "size": 158914,
+    "status": "200",
+    "url": "https://github.com/dathere/qsv/releases/latest"
+  },
+  "rjaq.docs": {
+    "blob": "c862ca25b75ba91a899b7d694917dff329ebee33",
+    "match": true,
+    "observed_utc": "2026-12-31T16:56:06.392196+00:00",
+    "resolved": "https://raw.githubusercontent.com/Constantine3/rjaq/6b93175074145b2d890e7037ca9c07d5dcbbdc05/README.md",
+    "sha256": "bb80d2c266fc9483cf8d781cf4ceefa6e6bf2b984a84835c63b539db31772093",
+    "size": 4944,
+    "status": "200",
+    "url": "https://raw.githubusercontent.com/Constantine3/rjaq/6b93175074145b2d890e7037ca9c07d5dcbbdc05/README.md"
+  },
+  "rjaq.release": {
+    "match": true,
+    "observed_utc": "2026-12-31T16:56:06.341641+00:00",
+    "resolved": "https://github.com/Constantine3/rjaq/releases/tag/v0.19.0",
+    "sha256": "1b633481494da7d99d7fa51f1d636d78f8ce8a4fb1160542d6742c13472a3b4e",
+    "size": 163079,
+    "status": "200",
+    "url": "https://github.com/Constantine3/rjaq/releases/latest"
+  },
+  "sjq.docs": {
+    "blob": "aded691fb595302a9397996a17bb1850dca3c436",
+    "match": true,
+    "observed_utc": "2026-12-31T16:55:54.624558+00:00",
+    "resolved": "https://raw.githubusercontent.com/simdjson/sjq/107f89c40a0b0439dc61b02fdbe211bd62bdc204/README.md",
+    "sha256": "8286bdf3c0c087794b2cee72f2c040f4db30dbd6de16a0882ef4784a9205397d",
+    "size": 5949,
+    "status": "200",
+    "url": "https://raw.githubusercontent.com/simdjson/sjq/107f89c40a0b0439dc61b02fdbe211bd62bdc204/README.md"
+  },
+  "sjq.release": {
+    "match": true,
+    "observed_utc": "2026-12-31T16:55:54.859205+00:00",
+    "resolved": "https://github.com/simdjson/sjq/releases/tag/v0.4.1",
+    "sha256": "88e1d7bf0415f0c7a5f05e154eb58cf30d182a385f7fb3b50755ffe177c62047",
+    "size": 144885,
+    "status": "200",
+    "url": "https://github.com/simdjson/sjq/releases/latest"
+  },
+  "sq.docs": {
+    "blob": "3e3fb41cfd165193816ca1b25937ac982d91bcf8",
+    "match": true,
+    "observed_utc": "2026-12-31T16:56:05.897778+00:00",
+    "resolved": "https://raw.githubusercontent.com/neilotoole/sq/33b617f03b86a56ca62fa4171702ea2ac2a13cc0/README.md",
+    "sha256": "0cbd6404b38719df080760653f8cbfdec4ffd7021152238abc2c8cce653630f7",
+    "size": 15243,
+    "status": "200",
+    "url": "https://raw.githubusercontent.com/neilotoole/sq/33b617f03b86a56ca62fa4171702ea2ac2a13cc0/README.md"
+  },
+  "sq.release": {
+    "match": true,
+    "observed_utc": "2026-12-31T16:56:05.747333+00:00",
+    "resolved": "https://github.com/neilotoole/sq/releases/tag/v0.61.0",
+    "sha256": "28a1dcb47cb03c59c3e1cdebc5c58ba6eedd13bc2669a924175858341c8c44a7",
+    "size": 163414,
+    "status": "200",
+    "url": "https://github.com/neilotoole/sq/releases/latest"
+  },
+  "super.docs": {
+    "blob": "ec96cc729a47ec673374638e4bb1201370cd393e",
+    "match": true,
+    "observed_utc": "2026-12-31T16:56:04.094397+00:00",
+    "resolved": "https://raw.githubusercontent.com/superdb/super/b57661b49662d9ccc352f0d2940d082e905451ed/README.md",
+    "sha256": "430c81b4848de0a76b055dee802051cb8906962f250bec5f7bcc64fadbf07797",
+    "size": 4567,
+    "status": "200",
+    "url": "https://raw.githubusercontent.com/superdb/super/b57661b49662d9ccc352f0d2940d082e905451ed/README.md"
+  },
+  "super.release": {
+    "match": true,
+    "observed_utc": "2026-12-31T16:56:04.620604+00:00",
+    "resolved": "https://github.com/superdb/super/releases/tag/v0.6.0",
+    "sha256": "e26a8f656828ceb474b9f08ac6fc6bd7aca5e3360413e160e85611b4b488f284",
+    "size": 172592,
+    "status": "200",
+    "url": "https://github.com/superdb/super/releases/latest"
+  },
+  "tq.docs": {
+    "blob": "1929643c1bdf6b0b2f27d38663062027a6c20e17",
+    "match": true,
+    "observed_utc": "2026-12-31T16:56:00.949444+00:00",
+    "resolved": "https://raw.githubusercontent.com/commandzero/tq/214b39945989edcfc3b693b21c27bf6c5fd1f366/README.md",
+    "sha256": "cb823551ead8820b18644fdaa7f8c52b0647dc02993e5ba16c1179ac133af7fa",
+    "size": 12967,
+    "status": "200",
+    "url": "https://raw.githubusercontent.com/commandzero/tq/214b39945989edcfc3b693b21c27bf6c5fd1f366/README.md"
+  },
+  "tq.release": {
+    "match": true,
+    "observed_utc": "2026-12-31T16:56:00.991767+00:00",
+    "resolved": "https://github.com/commandzero/tq/releases/tag/v0.5.0",
+    "sha256": "ebe81b36f5a3368e4b2640f00effdf16649465b40b42a634fc322d79cd630520",
+    "size": 175630,
+    "status": "200",
+    "url": "https://github.com/commandzero/tq/releases/latest"
+  },
+  "trdsql.docs": {
+    "blob": "ca05b2406c2924c4f99d8398bda86d04ab8ece7d",
+    "match": true,
+    "observed_utc": "2026-12-31T16:56:02.878126+00:00",
+    "resolved": "https://raw.githubusercontent.com/noborus/trdsql/d02cd91adc553408935605f09217b5ade48f766d/README.md",
+    "sha256": "775963f0badd9b200198d15c427a943b5b8c3e9b54396089445c2a15aad9fb5c",
+    "size": 27569,
+    "status": "200",
+    "url": "https://raw.githubusercontent.com/noborus/trdsql/d02cd91adc553408935605f09217b5ade48f766d/README.md"
+  },
+  "trdsql.release": {
+    "match": true,
+    "observed_utc": "2026-12-31T16:56:02.591053+00:00",
+    "resolved": "https://github.com/noborus/trdsql/releases/tag/v1.2.3",
+    "sha256": "edde0df9e80fe7144f57baadc23309876b8fa9edb6d4fc315572e5f7395d691e",
+    "size": 155355,
+    "status": "200",
+    "url": "https://github.com/noborus/trdsql/releases/latest"
+  },
+  "yq.docs": {
+    "blob": "711fa6ac8222475fbfce1b04eb61dc6d05828a20",
+    "match": true,
+    "observed_utc": "2026-12-31T16:55:56.022296+00:00",
+    "resolved": "https://raw.githubusercontent.com/mikefarah/yq/c445872bc57a912fb752f753abb620fd249f8f09/README.md",
+    "sha256": "bd661da640a3ce79e3121bd47b4314298dc99342af829dbaa3b726a23ea4c5e6",
+    "size": 19214,
+    "status": "200",
+    "url": "https://raw.githubusercontent.com/mikefarah/yq/c445872bc57a912fb752f753abb620fd249f8f09/README.md"
+  },
+  "yq.release": {
+    "match": true,
+    "observed_utc": "2026-12-31T16:55:56.072573+00:00",
+    "resolved": "https://github.com/mikefarah/yq/releases/tag/v4.55.1",
+    "sha256": "6b4bf821f6c22841bbf4c75ddddc80c3ab2f4f22a07c05ee416f7cea2f041f71",
+    "size": 160632,
+    "status": "200",
+    "url": "https://github.com/mikefarah/yq/releases/latest"
+  },
+  "zq.docs": {
+    "blob": "7daf7e4c470a025f332a1bbed75f0fcfd8b59787",
+    "match": true,
+    "observed_utc": "2026-12-31T16:55:54.950797+00:00",
+    "resolved": "https://raw.githubusercontent.com/Enriquefft/zq/979276c6618148ecebce071527d2daf63f1af2f3/README.md",
+    "sha256": "fdd95a7412cc1ce430f223f4baa1205f0f15dd83a1c8f048f2dd16ed381b25c5",
+    "size": 4224,
+    "status": "200",
+    "url": "https://raw.githubusercontent.com/Enriquefft/zq/979276c6618148ecebce071527d2daf63f1af2f3/README.md"
+  },
+  "zq.release": {
+    "match": true,
+    "observed_utc": "2026-12-31T16:55:55.249677+00:00",
+    "resolved": "https://github.com/Enriquefft/zq/releases/tag/v0.2.3",
+    "sha256": "d95709666bd24afb54dbe1c8db43b6cde791f410b6b91d209e54e031aa9f7b9e",
+    "size": 145092,
+    "status": "200",
+    "url": "https://github.com/Enriquefft/zq/releases/latest"
+  }
+}

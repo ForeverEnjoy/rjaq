@@ -1,0 +1,39 @@
+profile	en	zh-CN
+rjaq	Use the released CLI as the independent byte and error reference.	用已发布程序独立核对输出字节和错误。
+jq	Check the last decoded key and preserve the output prefix even where diagnostic text differs.	按解码后的最后一个键取值，诊断文字有别时仍核对首错前缀。
+jaq	Keep the loader pinned and compare both failure boundaries.	固定加载器，比较两种错误的终止位置。
+gojq	Test field order on whole objects separately from successful scalar projections.	整行对象的字段顺序和标量投影分别测试。
+qj	Check automatic execution on both regular files and pipes.	在普通文件和管道上都核对自动执行。
+sjq	Keep full validation of discarded fields. Both malformed inputs passed this command.	完整校验丢弃字段，此命令接受了两种坏输入。
+zq	Check the prefix on pipes too. The later value 17 was also printed.	也检查管道的首错前缀，后续值 17 也被输出。
+qj-4	Separate the four-thread request from automatic scheduling.	显式请求四线程与自动调度分开记录。
+sjq-4	Check missing descendants of later duplicate keys even with an explicit worker count.	显式指定线程数时也检查后一个同名祖先缺少后代的情形。
+sjq-check	Full validation restored the failure prefix. Keep duplicate-key tests independent.	完整校验恢复了首错前缀，重复键仍要单独测试。
+qq	Keep large-row scanner failures visible.	保留长记录触发行扫描上限的失败。
+tq	Keep the native JSONL mode separate from identical arguments.	原生 JSONL 模式与同参数命令分开记录。
+fq	Require a nonzero status for malformed rows even with an array decoder.	按数组解码时，坏行也应产生非零退出状态。
+yq	Verify JSON output and the compact scalar stream separately from YAML.	用 JSON 输出核对紧凑标量流，与 YAML 分开。
+fx	Encode each scalar and convert an absent descendant to null.	逐值编码，缺失后代转换为 null。
+jello	Keep the missing nested attribute error as a separate case.	缺失嵌套属性引发的错误单列。
+mlr	Watch JSON spacing on whole rows and error text in numeric streams.	检查整行 JSON 的空格和数值流中的错误文字。
+polars	Keep the streaming frame query separate. A failed parse lost the valid prefix.	流式数据框查询单列，解析失败时丢失有效前缀。
+duckdb	Treat SQL as a native equivalent. These reads accepted the malformed arrays.	SQL 作为原生等价写法单列，该读取方式接受了损坏的数组。
+qsv	Record the CSV header and pipe errors without postprocessing.	原样记录 CSV 表头和管道错误。
+dsq	Reject object arrays and flattened keys as substitutes for scalar lines.	对象数组和展开后的键无法代替逐行标量。
+sq	Check the flattened SQL column and input redirection explicitly.	单独检查展开后的 SQL 列和输入重定向。
+trdsql	Keep scalar extraction. The whole-row form converted numbers to strings.	保留标量提取结果，整行输出会把数值转为字符串。
+logq	A missing descendant yielded an empty CSV field. Retain null checks.	缺失后代得到空 CSV 字段，需要保留 null 对照。
+jsift	Check validation as well as selection. Later valid rows survived an invalid record.	筛选之外还需检查验证，遇到坏行后仍输出后续有效行。
+super	Keep duplicate-key rejection distinct from last-key-wins behavior.	拒绝重复键与后键覆盖前键分别记录。
+jg	Verify replacement of an earlier ancestor even where normal paths match.	常规路径匹配时也要验证前一个祖先被替换。
+jdx	Check the selected scalar. The wildcard form returned input objects.	核对选中的标量，通配写法返回了输入对象。
+jql	Use concatenated key selectors. The empty selector failed as a whole-row control.	用连续键选择器，整行对照的空选择器报错。
+jp	A single null on the ancestor probe cannot establish stream support.	祖先样例得到单个 null 无法证明支持记录流。
+jj	Keep array framing distinct from one value per line.	外层数组与逐行单值输出分别记录。
+dasel	Preserve blank lines when checking redirected output.	核对重定向输出时保留空行。
+nu	Print each compact value explicitly and test absent columns separately.	逐个打印紧凑值，缺列情况单独测试。
+jonq	Retain the file separator limit and the stdin parser failures.	保留文件分隔符上限和标准输入解析错误。
+flatjsonl	Do not discard progress messages or pipe errors.	保留进度消息和管道错误。
+ndjson-cli	Use a scalar expression with explicit null for missing properties.	用标量表达式，显式将缺失属性映射为 null。
+jsonfilter	Check multiplicity. Both occurrences of the duplicate leaf were printed.	核对输出次数，同名叶键的两个值都被打印。
+jora	Keep repeated values and the final newline in the comparison.	比较时保留重复值和末尾换行。

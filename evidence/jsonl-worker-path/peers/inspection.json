@@ -1,0 +1,44 @@
+{
+  "qjp": {
+    "project": "plainas/qjp",
+    "releases": {
+      "url": "https://github.com/plainas/qjp/releases/latest",
+      "resolved": "https://github.com/plainas/qjp/releases/tag/v0.2.1",
+      "status": "200",
+      "observed": "2026-12-31T17:02:07.821930+00:00",
+      "sha256": "d29a09fbe7f533dbfcdc3083700e41ffd613104acb186d3933537ac447b3d4b1"
+    },
+    "docs": {
+      "url": "https://raw.githubusercontent.com/plainas/qjp/7f76a21a7811506c3923da3e1c1505ea385c843b/README.md",
+      "resolved": "https://raw.githubusercontent.com/plainas/qjp/7f76a21a7811506c3923da3e1c1505ea385c843b/README.md",
+      "status": "200",
+      "observed": "2026-12-31T17:03:11.688718+00:00",
+      "sha256": "196a633f104e2dbb96f60b18bf12687aa3e88b181dca7b64f36c560715625220"
+    },
+    "build": "7f76a21a7811506c3923da3e1c1505ea385c843b",
+    "tag": "v0.2.1",
+    "reason": "Interactive JSON picker. Selection depends on the user.",
+    "zh_cn": "需要用户交互选择的 JSON 菜单。"
+  },
+  "jqless": {
+    "project": "samsullivan/jqless",
+    "releases": {
+      "url": "https://github.com/samsullivan/jqless/releases/latest",
+      "resolved": "https://github.com/samsullivan/jqless/releases/tag/v0.2.0",
+      "status": "200",
+      "observed": "2026-12-31T17:02:09.647508+00:00",
+      "sha256": "cf6ca6669d473e7fbd784ec2b4d9fc520653a6c3f9615565db064fcd2ad4ea4b"
+    },
+    "docs": {
+      "url": "https://raw.githubusercontent.com/samsullivan/jqless/409a22b7057f4b2663cbfd3d84c92e942dedcc3e/README.md",
+      "resolved": "https://raw.githubusercontent.com/samsullivan/jqless/409a22b7057f4b2663cbfd3d84c92e942dedcc3e/README.md",
+      "status": "200",
+      "observed": "2026-12-31T17:03:12.274987+00:00",
+      "sha256": "17fe369de3fc119413be99d94622e0e7f2e622dabbe2a8072cc6acb6080c1031"
+    },
+    "build": "409a22b7057f4b2663cbfd3d84c92e942dedcc3e",
+    "tag": "v0.2.0",
+    "reason": "Interactive JSON pager. A human enters the query.",
+    "zh_cn": "交互式 JSON 分页器，查询由用户输入。"
+  }
+}

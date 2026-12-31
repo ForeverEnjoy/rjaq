@@ -1,0 +1,114 @@
+{
+  "original": {
+    "before": {
+      "sha": "52649c33dd605b46facbff75216fd7153f1e00cd",
+      "tree": "ffe5fb1cb5e6516f8f1cd88a62b4bcb707d73992",
+      "native": 478,
+      "release": 98,
+      "cli": "a75efc58121da98253058a881b56e099605fa2702c97e4f39ec0a6724edd6539",
+      "harness": "a0c80e3c346751dc61faef232ea30f77e3468968d920a941e652266fa15e98c4",
+      "core": [
+        "Setup and proof-checked build",
+        "Native tests and harness verification",
+        "Standalone CLI tests",
+        "Scale and memory",
+        "Differential tests",
+        "Planner tests",
+        "Forward upgrade",
+        "Same-build upgrade",
+        "Pinned upstream verification",
+        "Semantic rules and CLI replay",
+        "Reproducible paper PDFs"
+      ],
+      "upstream": {
+        "cases": 1528,
+        "tests": 1078,
+        "manual": 579
+      },
+      "stable": "3360 regex and 230 date/time cases"
+    },
+    "after": {
+      "sha": "9a60cc6b9a23eb40f24bb6e9892d069aed968470",
+      "tree": "54050b5b6b547638a8ebb71a6e333707feeb7d5a",
+      "native": 480,
+      "release": 98,
+      "cli": "ad4ef0ca7b117fd54e1d039d5897c3ebe7e743bdda2e9b37560b132338cc1694",
+      "harness": "d5ad1e6fd288caae6327c74b9c657aa3c1297f598a296e5280507ceb9c93e244",
+      "core": [
+        "Setup and proof-checked build",
+        "Native tests and harness verification",
+        "Standalone CLI tests",
+        "Scale and memory",
+        "Differential tests",
+        "Planner tests",
+        "Forward upgrade",
+        "Same-build upgrade",
+        "Pinned upstream verification",
+        "Semantic rules and CLI replay",
+        "Reproducible paper PDFs"
+      ],
+      "upstream": {
+        "cases": 1528,
+        "tests": 1078,
+        "manual": 579
+      },
+      "stable": "3360 regex and 230 date/time cases"
+    }
+  },
+  "repeat": {
+    "before": {
+      "sha": "213d41041b0c194e032e3bd174964e410cfc6833",
+      "tree": "2d27aeff79c210b4819807d9ccccc076ca145b3c",
+      "native": 481,
+      "release": 98,
+      "cli": "cb69de53629ec1f6380aa549dab9377060c8fa531b23b157ce0a96d64d196749",
+      "harness": "59b22037e422af5fee0fdc382a0f45b3843186e2041ed068f71511b9eacf7819",
+      "core": [
+        "Setup and proof-checked build",
+        "Native tests and harness verification",
+        "Standalone CLI tests",
+        "Scale and memory",
+        "Differential tests",
+        "Planner tests",
+        "Forward upgrade",
+        "Same-build upgrade",
+        "Pinned upstream verification",
+        "Semantic rules and CLI replay",
+        "Reproducible paper PDFs"
+      ],
+      "upstream": {
+        "cases": 1528,
+        "tests": 1078,
+        "manual": 579
+      },
+      "stable": "3360 regex and 230 date/time cases"
+    },
+    "after": {
+      "sha": "16521906c8574a1200add0591b32c77f10ba2c1c",
+      "tree": "4ae899ff1c13bc4e01f292669e04d090757f3144",
+      "native": 483,
+      "release": 98,
+      "cli": "523aa07b47d154ae290fb452ae7c3a385388b90a62f0e05de1ac40e31b26d929",
+      "harness": "e6f3069d346b6ddade7cb1b72c0ec76fb61be227c11fd3f59e5603d685a29685",
+      "core": [
+        "Setup and proof-checked build",
+        "Native tests and harness verification",
+        "Standalone CLI tests",
+        "Scale and memory",
+        "Differential tests",
+        "Planner tests",
+        "Forward upgrade",
+        "Same-build upgrade",
+        "Pinned upstream verification",
+        "Semantic rules and CLI replay",
+        "Reproducible paper PDFs"
+      ],
+      "upstream": {
+        "cases": 1528,
+        "tests": 1078,
+        "manual": 579
+      },
+      "stable": "3360 regex and 230 date/time cases"
+    }
+  }
+}

@@ -1,0 +1,1378 @@
+diff --git a/docs/roadmap.i18n.json b/docs/roadmap.i18n.json
+index 82c1bb3a5e4f72639fcc6ec54b2605e7e9a82e93..77eda1443c2ef2ca0e5f6ce7b629f8d4711a957f 100644
+--- a/docs/roadmap.i18n.json
++++ b/docs/roadmap.i18n.json
+@@ -19,2 +19,2 @@
+-    "en": "785d3f17c646c44e2b94841bca5592f52efc523ea22536a66754925f9eb29777",
+-    "zh-CN": "571061d1f75cf82b9e77a2d9fb4653df4be3ebbcc0d978c715ae5e37c1896ed9"
++    "en": "68df5a184df83cd54338fe535fcdc9a43f389675d4ca71f1c777b27c607f0357",
++    "zh-CN": "6e3451c728c38fc8eb3b9de759b6a429261ca1c6f4f10e82c365d0627a71ad49"
+diff --git a/docs/roadmap.md b/docs/roadmap.md
+index 8484a638b15b3bc06d7325935fbcb6b7c77da0b5..1a0e0baaed39836937240f36ae0672b7b0f6c173 100644
+--- a/docs/roadmap.md
++++ b/docs/roadmap.md
+@@ -10,2 +10,2 @@ English | [简体中文](roadmap.zh-CN.md)
+-The production proofs cover `.`, `empty`, ordered concatenation and pipes.
+-[Semantic coverage](semantics.md) is 4/13 (30.77%). The denominator covers 10 language rules and 3 execution strategies.
++The production proofs cover `.`, `empty`, ordered concatenation, pipes and serial execution over finite JSON input.
++[Semantic coverage](semantics.md) is 5/13 (38.46%). The denominator covers 10 language rules and 3 execution strategies.
+diff --git a/docs/roadmap.zh-CN.md b/docs/roadmap.zh-CN.md
+index 1334c9a50eb94448672651b1620194a294b684a6..192fbb1c33bf75f90d38578ad6c5a73de35cc6d1 100644
+--- a/docs/roadmap.zh-CN.md
++++ b/docs/roadmap.zh-CN.md
+@@ -10,2 +10,2 @@
+-生产求值器的证明覆盖 `.`、`empty`、按序拼接和管道。
+-[语义覆盖率](semantics.zh-CN.md)为 4/13（30.77%），分母含 10 条语言规则和 3 种执行策略。
++生产证明覆盖 `.`、`empty`、按序拼接、管道和有限 JSON 输入的串行执行。
++[语义覆盖率](semantics.zh-CN.md)为 5/13（38.46%），分母含 10 条语言规则和 3 种执行策略。
+diff --git a/docs/semantics.i18n.json b/docs/semantics.i18n.json
+index 3fee9058eeccf52c49cc021927a6c42cbb6795a9..7c871f7319a7b35a60dbdf70c7631ed706befbe5 100644
+--- a/docs/semantics.i18n.json
++++ b/docs/semantics.i18n.json
+@@ -43,2 +43,2 @@
+-    "en": "8b19bc8bfae309fc22f0e6c6cf3a799aba3f1276a11925bd69347a1e96309735",
+-    "zh-CN": "738b6623d82dbbe9e62e9e5c9d69c188e7507aa60b4d96032d49724c9cdd0a88"
++    "en": "ddd07cc477cc7831638ac5f94b584f247482bc6937a6b05eb97cb092d863598e",
++    "zh-CN": "6b5a2cb400ffad15f785a95d0ea1253aad04073f87c4ca02af7a19e3eff5a6e3"
+@@ -53,0 +54,8 @@
++  {
++    "path": [
++      "Checking jq semantics with AnTT [1]",
++      "Serial execution and continuation [1]"
++    ],
++    "en": "e9d281afff63a87545bf0dd2a9cc0e3cc5812bac2f5b9474d56411f1b6187c77",
++    "zh-CN": "2cb69ba4422579c3b47c7f4d4b51fc8696c661f0bd6439ab60ed5bc8b578c162"
++  },
+@@ -59,2 +67,2 @@
+-    "en": "d178aca66e2c8835717dca1220c5cde312d5f406fd03166d5ceb85903a611853",
+-    "zh-CN": "131e3482ef6224cdaccd7c02f2299835c2b773ccfc401cf7932fb81d56a69f47"
++    "en": "2e4a66aa7b221b4e5873c74eb5a1f2cad4d16cbf04c55e08287058a6b44de3ca",
++    "zh-CN": "d3966b346f955fa0cafec4feb488784c76c63d6474a6485956d8edc28fe01bac"
+diff --git a/docs/semantics.md b/docs/semantics.md
+index cb7812c1f2ac1fce586856e2c7fd23e57f6a58ae..67efe08765f4ca19d67ea55b14afd23ef0b854d8 100644
+--- a/docs/semantics.md
++++ b/docs/semantics.md
+@@ -75 +75 @@ A proof for ordinary evaluation gives no credit for updates, a planner shortcut
+-Semantic coverage is 4/13 (30.77%). The [AnTT model](../proofs/Semantics.antt) defines finite JSON trees
++Semantic coverage is 5/13 (38.46%). The [AnTT model](../proofs/Semantics.antt) defines finite JSON trees
+@@ -131,0 +132,38 @@ and effects outside the consumer state.
++## Serial execution and continuation
++
++For `rjaq.stream` we consider one finite JSON source on the regular `records` path
++without `--slurp`, `--null-input` or planner shortcuts.
++Each input event supplies one record or an input diagnostic. The [reference](../proofs/Semantics.antt)
++expands each record to its ordered, finite result stream and a failed read to a single fault.
++Observation stops at the first fault. The output consists of all preceding values, including
++those from a failing record. A record with no results leaves the last status unchanged.
++Under `-e` the initial status is 4, a final false or null gives 1 and any other last value gives 0.
++
++[`Program::execute_stream`](../src/main.rt) passes `Runtime::next_input` and a visitor calling
++`Program::apply` to `serial_records`. Its [loop invariant](../proofs/Invariants.antt) records
++each successful read and visit of that same value. The [contract](../specs/Lib.antt) adds
++a final read at EOF or failure, including the final visit if evaluation failed.
++The [proof](../proofs/Lib.antt) indexes the source position and output boundaries by call.
++This allows successive calls to have identical logical closure states, as with a shared
++`RefCell`. Given a positioned source and successful writes realizing each record-local
++filter, `serial-resume` composes the `Run Record` observations. `record-prefix` recovers
++the emitted prefix and original error. Filters that read additional input are out of scope.
++
++The checked `hidden-eof` instance keeps both states at unit. On `true`, `false` and EOF,
++`(., .) | .` produces `true true false false` and changes the status from 4 to 0 to 1.
++`hidden-failure` retains a value emitted by the second visit before its error.
++The CLI tests check bytes, status and diagnostic coordinates on stdin and a file.
++`fresh-suffix` accounts for the separate status 4 used when starting the suffix and the
++merge by `file_exit_status`.
++
++For `.v, .v[]` on `{"v":[6,1]}`, `{"v":4}` and `[1,]`, the CLI emits `[6,1]`, `6`, `1` and `4` before
++the evaluation error. Swapping the last two inputs leaves just the first three outputs and
++reports invalid input on line 2 at byte 3. Both commands exit 5. File and stdin regressions
++check exact bytes, diagnostic context and exit status.
++
++The theorem concerns the returning loop. It assumes the callbacks' behavior and excludes
++parsing, formatting, external effects, unhandled jumps, explicit halts and nontermination.
++[Planner eligibility](https://github.com/Constantine3/rjaq/issues/823) and
++[worker ordering and handoff](https://github.com/Constantine3/rjaq/issues/824) remain separate.
++Correct placement of the reader at the first uncommitted record is a premise.
++
+@@ -152 +190 @@ A new rule needs a precise scope, a reference and an issue before it joins the d
+-[Negative controls](../tests/semantic_mutations.py) compile six faults in a temporary copy.
++[Negative controls](../tests/semantic_mutations.py) compile seven faults in a temporary copy.
+@@ -155,0 +194,4 @@ Dropping a result or a signal must each fail the pipe dispatch proof.
++For `(., .) | .` on inputs `1`, `2` and `3`, the replay mutant reads the second record and applies
++the first again. Both executions exit 0 with six lines. The bytes distinguish `1 1 2 2 3 3`
++from `1 1 1 1 3 3`. The mutant must fail `serial_records-records-preserved`.
++Only this rejected variant runs as an unverified temporary binary for the negative comparison.
+diff --git a/docs/semantics.zh-CN.md b/docs/semantics.zh-CN.md
+index bebd33a828f454adfe87b63c56b7a7c2fb186bfb..8873e661185117a74578e88c007bd52ce104cf43 100644
+--- a/docs/semantics.zh-CN.md
++++ b/docs/semantics.zh-CN.md
+@@ -69 +69 @@ printf 'null\n' | rjaq -c '[empty, .]'
+-语义覆盖率为 4/13（30.77%）。[AnTT 模型](../proofs/Semantics.antt)定义有限 JSON 树、绑定栈及有序结果。
++语义覆盖率为 5/13（38.46%）。[AnTT 模型](../proofs/Semantics.antt)定义有限 JSON 树、绑定栈及有序结果。
+@@ -116,0 +117,30 @@ printf 'null\n' | rjaq -c '[empty, .]'
++## 串行执行与接续
++
++`rjaq.stream` 限于一个有限 JSON 输入源，执行路径为常规的 `records`。
++不使用 `--slurp`、`--null-input` 或规划器快捷路径。
++每次读取产生一条记录或一个输入诊断。[参考模型](../proofs/Semantics.antt)将每条记录展开为有限的有序结果流，
++将读取错误展开为单个错误事件。观察在首错处停止。此前的所有值都要输出，包括出错记录已产生的值。
++没有结果的记录不改变上次状态。使用 `-e` 时，初值为 4，最后一个值为 false 或 null 时状态为 1，其余为 0。
++
++[`Program::execute_stream`](../src/main.rt) 将 `Runtime::next_input` 和调用 `Program::apply` 的回调交给
++`serial_records`。[循环不变量](../proofs/Invariants.antt)逐次记录成功读取以及对同一个值的求值。
++[合约](../specs/Lib.antt)还记录到达文件末尾或出错时的最后一次读取，若求值出错，也记录最后一次求值。
++[证明](../proofs/Lib.antt)按调用次序关联输入位置和输出边界。即使共享的 `RefCell` 让闭包的逻辑状态
++始终相同，连续调用也可以产生不同观察。给定正确定位的读取器、逐条求值的过滤器及符合其语义的成功写出，
++`serial-resume` 组合 `Run Record` 观察，`record-prefix` 还原输出前缀和原始错误。额外读取输入的过滤器不在范围内。
++
++受检查的 `hidden-eof` 实例将两个回调的逻辑状态都固定为单位值。依次读入 `true`、`false` 并到达文件末尾时，
++`(., .) | .` 输出 `true true false false`，状态依次为 4、0 和 1。
++`hidden-failure` 保留第二次求值出错前发出的值。命令行测试对标准输入与文件核对字节、状态和诊断位置。
++`fresh-suffix` 说明如何处理单独启动后缀时的初始状态 4，
++以及 `file_exit_status` 合并前后两段状态的规则。
++
++对 `{"v":[6,1]}`、`{"v":4}` 和 `[1,]` 执行 `.v, .v[]`，命令行在求值出错前输出 `[6,1]`、`6`、`1` 和 `4`。
++交换后两条输入后只输出前三个值，并在第 2 行字节位置 3 报告输入无效。两次均以状态码 5 退出。
++文件和标准输入的回归都逐字节核对输出、诊断上下文和退出状态。
++
++定理针对返回结果的循环，以回调符合约定为前提，不覆盖解析、格式化、外部副作用、未处理的跳转、显式停止和不终止的计算。
++[规划器的适用性判断](https://github.com/Constantine3/rjaq/issues/823)以及
++[工作线程的提交顺序和交接位置](https://github.com/Constantine3/rjaq/issues/824)仍需单独验证。
++读取器已定位到第一条未提交记录是本证明的前提。
++
+@@ -134 +164 @@ python3 tests/semantic_replay.py ./bazel-bin/rjaq
+-[反例检查](../tests/semantic_mutations.py)在临时副本中编译六种错误实现。
++[反例检查](../tests/semantic_mutations.py)在临时副本中编译七种错误实现。
+@@ -136,0 +167,3 @@ python3 tests/semantic_replay.py ./bazel-bin/rjaq
++对输入 `1`、`2`、`3` 执行 `(., .) | .`，重放变异读取第二条记录后对第一条再次求值。
++两次执行都输出六行且以状态码 0 退出，逐字节比较能区分 `1 1 2 2 3 3` 和 `1 1 1 1 3 3`。
++变异必须在 `serial_records-records-preserved` 上失败。仅为这项负向对照运行被拒绝的未验证临时二进制文件。
+diff --git a/paper/claims.json b/paper/claims.json
+index c1367d57572cd9e179ef7e49acfc9177e0bc2060..2a4bc1a48e0446583da1007159251b4658b0e99e 100644
+--- a/paper/claims.json
++++ b/paper/claims.json
+@@ -85,0 +86,16 @@
++      },
++      "rjaq.stream": {
++        "reference": "Refinement of §4, serial input",
++        "file": "src/main.rt",
++        "function": "serial_records",
++        "clause": "stream",
++        "model": {
++          "file": "proofs/Semantics.antt",
++          "name": "serial"
++        },
++        "test": "tests::serial_records_preserve_prefix_and_first_failure",
++        "counterexample": "rjaq.stream",
++        "cases": 8,
++        "controls": [
++          "replayed-record"
++        ]
+@@ -479,3 +495,3 @@
+-    "proofs/Invariants.antt": "61868dfd5ae1d71c90bb32a5cf64c515b7c3d7d2fe699dda8b4b4f1c4ddce000",
+-    "proofs/Lib.antt": "179646176d7df7a0d1a69a83c48b90b13b324d51f88e9e8bb9b0b942c5436855",
+-    "proofs/Semantics.antt": "613b9835089e2c6d5fcb8201ea2b38defd6fb7adc64f124ee9fad97d49f4d314",
++    "proofs/Invariants.antt": "7b4f189fb4bb8ebf4d15ad201c0227b124f0146ef0305014b2726bdaece26763",
++    "proofs/Lib.antt": "8703eaabc864a14266f59b098967557dfe1db99a9aceddc0b7c6ad7eba01fda1",
++    "proofs/Semantics.antt": "92616ff7f400231e22b071562882eed73db319b6c6ed1d4546f69ca5bde8c69c",
+@@ -483,2 +499,3 @@
+-    "scripts/semantic-rules.json": "763793708120c99fbe1088427e3179a8172e351ef189fc2679dd9a2af761de18",
+-    "scripts/semantic_coverage.py": "a82823b0b22339d0fabd4e45eaff88fa2b24a5c4380c8213e23bde0d52dc526f",
++    "scripts/semantic-rules.json": "b85819b47967866972bcaa70d0f2dd3c18d55d0a43b5febdcfd80303b7fcd8ae",
++    "scripts/semantic_coverage.py": "d3afeaeebaeba16367f1127695ffe8a5c173a86ce7c244e526d59bd1f7386b46",
++    "specs/Lib.antt": "ecbfdc4dd690f1a450c08c077ec7300d90dfc0467bcc68261362f46995f22053",
+@@ -487,0 +505 @@
++    "src/main.rt": "85f1d1b95b22ed1efe9038b95e78a37466d58fb81c8eb03416196dbdd808724e",
+@@ -489,2 +507,2 @@
+-    "tests/semantic_mutations.py": "bea01dcc1030d3057a397e63527be9dfc88e8d4875c003d3705019657e660285",
+-    "tests/semantic_replay.py": "64ec3b72d2cf5c68ab767c535c9cee931677dd3e367469b380f149e6f670c6cd"
++    "tests/semantic_mutations.py": "49284a66d18b6a5307b512fe7f217c4a3d93ddd5cafb5a6a9657c4457bf75a66",
++    "tests/semantic_replay.py": "9eeb9b599e4db7317e4b10a86a8025061cdafb74502efde1971383285d72dc0c"
+diff --git a/paper/paper.i18n.json b/paper/paper.i18n.json
+index 58de15900f3f07ef793159a5fa51dbccaa31bfd7..ee5944f4cdf2f2fde0411e3df45a802f3e778050 100644
+--- a/paper/paper.i18n.json
++++ b/paper/paper.i18n.json
+@@ -11,2 +11,2 @@
+-    "en": "fb3df282ff8e10792ffdfe089477dc0101ac742db92e42792fde926c6e3dc692",
+-    "zh-CN": "4c7ee561e39751bd4abeed985ff568606ac65d552d0ee5cf6ae2ac481aef1e09"
++    "en": "f9503d78353c11923d03e68a72513235842b2d81b0c3ea2af84d4c5fa495b29c",
++    "zh-CN": "bbcc4d15cb033c97a4124a51ee6b36b5637fe3bd700a7ee34cabed88b9b6c8b7"
+@@ -19,2 +19,2 @@
+-    "en": "4574263c325c2dc33cf214f8bf30e98376d55fd65c9f15ccd2f25d238e3df629",
+-    "zh-CN": "d3cf9b5b67383f4050f0904163012606ec333c7077cb2850e98e65cce6cfb682"
++    "en": "c19708375ae48fcb3833fbb1b548cd6a2f53856dd368bfe8487c498616e322fe",
++    "zh-CN": "b8d556a0a2c48fe6d14246956c3877d97dc105421dfcae6c5dfb9fe017fba98d"
+@@ -53,2 +53,11 @@
+-    "en": "bc8e9064030677477df6690bce2fa529270b969451637f8420e56736cbbf5df0",
+-    "zh-CN": "57ea213a1609241c654a9286e704944a940d0e0e65efdafbf7b42688aea92d49"
++    "en": "2577e79fe5d8c311c5a7a3fd641ff17796e80e4a722440e89471856c6ddbaf4c",
++    "zh-CN": "46bb028ca8ca53a045ae29b05698ce54ab9ef6ffc90b17e1e4cb1ccec0ea47f3"
++  },
++  {
++    "path": [
++      "Checking jq semantics with AnTT and measuring ordered parallelism in rjaq [1]",
++      "Proof obligations in the evaluator [1]",
++      "Serial execution and continuation [1]"
++    ],
++    "en": "07497afcd9360e0b0c49312dcfd776e2a300882f1e799a486eb626b6d6de5cb1",
++    "zh-CN": "09223c0c7d1a0590d84bafbfe8e7e631dfc3425efc1ae90bb18a570a225ba5ce"
+@@ -86,2 +95,2 @@
+-    "en": "5077091dd06cd297129854418f07546dc2d896668ddb425185b1ad0800455866",
+-    "zh-CN": "67c2a103fe945d505388d572be5023d01bd74a51cbaa390d5b637b63eecca7e8"
++    "en": "5933f12e84d8c867de6c5b061ae4e3066caa2047588446308230056ca9781c19",
++    "zh-CN": "eea3538977c07aa6b5f8492d0b793987930f2c3c2942575efaa330c569434fe2"
+diff --git a/paper/paper.md b/paper/paper.md
+index a941c32f40cadef888d445a496f2c4d3c604e06d..bdce143b3197b80769c5dcd8cd3dc6a8492f403f 100644
+--- a/paper/paper.md
++++ b/paper/paper.md
+@@ -9,0 +10,2 @@ callbacks and show how a check of output values alone can miss a lost error.
++For a finite source, we show when serial execution can resume at the first uncommitted
++record while preserving all output through the first error.
+@@ -37 +39 @@ limits as an independent check. We start with an already resolved filter. Our ev
+-concerns rjaq. The proof argument addresses Q1 at individual evaluator boundaries.
++concerns rjaq. The proof argument addresses Q1 at evaluator boundaries and across records.
+@@ -117 +119 @@ Ordinary evaluation dispatches values and returns unhandled signals directly.
+-**Rules with complete proof bindings account for 4/13 (30.77%).** Each requires `core` verification. Partial bindings are excluded.
++**Rules with complete proof bindings account for 5/13 (38.46%).** Each requires `core` verification. Partial bindings are excluded.
+@@ -126,0 +129 @@ Ordinary evaluation dispatches values and returns unhandled signals directly.
++| `rjaq.stream` | `serial_records` | `stream` | 8 | 1 |
+@@ -148,0 +152,35 @@ Each must fail at the intended proof obligation.
++### Serial execution and continuation
++
++The `rjaq.stream` refinement extends the stream model in §4 of [[1]](https://arxiv.org/pdf/2403.20132v2)
++to one finite JSON source on the `records` path without `--slurp`, `--null-input` or shortcuts.
++In (4), $M(x)$ expands an input event $x$ to a record’s finite result stream or, for a read failure $e$, to
++$[\operatorname{fault}(e)]$. Observation stops at the first fault.
++
++```math
++\begin{aligned}
++\operatorname{serial}([])&=[] \\
++\operatorname{serial}(x::s)&=M(x)\mathbin{+\!+}\operatorname{serial}(s)
++\end{aligned}
++\tag{4}
++```
++
++The [production loop](../src/main.rt) `serial_records` calls `next_input` and `apply`.
++The [contract](../specs/Lib.antt) pairs each read with a visit of that value up to EOF
++or first failure. Source position and output boundaries are assumptions per occurrence.
++Given record-local $M$ and successful writes, `serial-resume` composes the `Run Record`
++prefix and suffix. A failing visit retains its earlier output. An empty suffix preserves
++the last status. In `hidden-eof` both callbacks keep the same unit state. On `true`, `false`
++and EOF, `(., .) | .` emits `true true false false` and ends with status 1.
++
++For `.v, .v[]` on `{"v":[6,1]}`, `{"v":4}` and `[1,]`, the CLI emits `[6,1]`, `6`, `1`
++and `4` before the evaluation error. Reversing the last two inputs gives an input
++error on line 2 at byte 3, with no `4`. Both exits have status 5.
++
++A mutant reads the second record and applies the first again. It fails the loop
++preservation obligation `serial_records-records-preserved`. For `(., .) | .`
++on `1`, `2` and `3`, both runs print six lines and exit 0. Byte comparisons on stdin
++and a regular file distinguish `1 1 2 2 3 3` from `1 1 1 1 3 3`.
++[Plan eligibility](https://github.com/Constantine3/rjaq/issues/823) and
++[worker ordering and handoff](https://github.com/Constantine3/rjaq/issues/824)
++remain separate obligations.
++
+@@ -232,2 +270,4 @@ consumer’s state and stop decision lets us check this behavior at selected eva
+-boundaries. For the measured JSON Lines workloads, earlier completion can come at the
+-cost of a later first result and higher peak memory.
++boundaries. Across records, a correctly positioned reader and record-local evaluation
++preserve the ordered prefix and first error when writes succeed. For the measured JSON
++Lines workloads, earlier completion can come at the cost of a later first result and
++higher peak memory.
+@@ -239,2 +279,2 @@ resumed record must follow the last committed record without a gap or a duplicat
+-A proof would need an invariant relating worker offsets, buffered results and the
+-committed prefix. A timing experiment cannot provide that invariant.
++Discharging the reader-position assumption requires an invariant relating worker
++offsets, buffered results and the committed prefix. A timing experiment cannot provide that invariant.
+diff --git a/paper/paper.zh-CN.md b/paper/paper.zh-CN.md
+index cd5c83dbd24dad477cd7739863a062eb782ab866..02c1e67ab0e24a54151c433d6cd425bd309342bf 100644
+--- a/paper/paper.zh-CN.md
++++ b/paper/paper.zh-CN.md
+@@ -8,0 +9 @@
++对于有限输入源，我们给出从第一条未提交记录接续串行执行并保留首错前全部输出所需的条件。
+@@ -32 +33 @@ printf '0\n' | rjaq -c '(7, error("left"), 8) | empty'
+-证明在特定求值函数的边界上回答 Q1，实验使用归档的开发构建回答 Q2。调度器的等价性仍需单独证明。
++证明在特定求值函数边界及多条记录之间回答 Q1，实验使用归档的开发构建回答 Q2。调度器的等价性仍需单独证明。
+@@ -99 +100 @@ printf '0\n' | rjaq -c '(7, error("left"), 8) | empty'
+-**具备完整证明绑定的规则占 4/13 (30.77%)。** 每项都需要 `core` 验证，部分绑定不计入分子。
++**具备完整证明绑定的规则占 5/13 (38.46%)。** 每项都需要 `core` 验证，部分绑定不计入分子。
+@@ -108,0 +110 @@ printf '0\n' | rjaq -c '(7, error("left"), 8) | empty'
++| `rjaq.stream` | `serial_records` | `stream` | 8 | 1 |
+@@ -128,0 +131,30 @@ stop       emit(1) fault(19) fault(17)
++### 串行执行与接续
++
++`rjaq.stream` 是对规范 [[1]](https://arxiv.org/pdf/2403.20132v2) 第 4 节的精化。
++它将流模型用于单个有限 JSON 源，限于 `records` 路径，不使用 `--slurp`、`--null-input` 或快捷路径。
++在式（4）中，函数 $M(x)$ 将输入事件 $x$ 展开为相应记录的有限结果流。若遇读取错误 $e$ 则展开为 $[\operatorname{fault}(e)]$。
++观察在首个错误处停止。
++
++```math
++\begin{aligned}
++\operatorname{serial}([])&=[] \\
++\operatorname{serial}(x::s)&=M(x)\mathbin{+\!+}\operatorname{serial}(s)
++\end{aligned}
++\tag{4}
++```
++
++[生产循环](../src/main.rt) `serial_records` 调用 `next_input` 和 `apply`。
++[合约](../specs/Lib.antt)将每次成功读取与该值的求值配对，直到文件末尾或首次失败。
++输入位置和输出边界逐次给定。假设 $M$ 逐条求值且写出成功，`serial-resume` 组合前后两段 `Run Record` 推导。
++出错时保留已发出的值，无输出的后缀保留上一次状态。`hidden-eof` 的两个回调始终保持单位状态。
++依次读入 `true`、`false` 并到达文件末尾时，`(., .) | .` 输出 `true true false false`，最终状态为 1。
++
++对 `{"v":[6,1]}`、`{"v":4}`、`[1,]` 执行 `.v, .v[]`，命令行在求值出错前输出 `[6,1]`、`6`、`1` 和 `4`。
++交换后两条输入后，命令行在第 2 行字节位置 3 报告输入错误，没有输出 `4`。两次退出状态均为 5。
++
++变异实现读取第二条记录后再次对第一条求值，无法通过循环不变量保持义务 `serial_records-records-preserved`。
++对 `1`、`2`、`3` 执行 `(., .) | .`，两种实现都输出六行且以状态码 0 退出。
++标准输入和普通文件上的逐字节比较都能区分 `1 1 2 2 3 3` 和 `1 1 1 1 3 3`。
++[规划判定](https://github.com/Constantine3/rjaq/issues/823)和
++[工作线程的提交顺序与交接位置](https://github.com/Constantine3/rjaq/issues/824)仍需单独验证。
++
+@@ -199 +231,2 @@ stop       emit(1) fault(19) fault(17)
+-我们就能在选定的求值函数边界上验证这种行为。对本次测量的 JSON Lines 负载，
++我们就能在选定的求值函数边界上验证这种行为。处理多条记录时，若读取器位置正确、求值仅依赖当前记录且写出成功，
++就能保留有序前缀和首个错误。对本次测量的 JSON Lines 负载，
+@@ -204 +237 @@ stop       emit(1) fault(19) fault(17)
+-不能遗漏或重复。证明需要建立联系工作线程偏移量、已缓冲结果与已提交前缀的不变量。
++不能遗漏或重复。要证明读取器位置满足前提，需要建立联系工作线程偏移量、已缓冲结果与已提交前缀的不变量。
+diff --git a/proofs/Invariants.antt b/proofs/Invariants.antt
+index 54e55965902c88da3ffd2795010da9e92052b177..fc4226697367e1211d6f5454dc8b3d18083d50aa 100644
+--- a/proofs/Invariants.antt
++++ b/proofs/Invariants.antt
+@@ -3,0 +4,3 @@ mod invariants ⦃this_target : ThisTarget⦄ where
++from Rattle.rjaq.crate.given use serial_records-given
++from Rattle.rjaq.specs use Prefix
++
+@@ -66,0 +70,11 @@ parser-after_space = record {
++
++-- Every successful iteration adds one read/visit pair in order. The
++-- callback states may be identical across arbitrarily many such pairs.
++abbrev pub serial_records {𝓁} : (g : _) → serial_records-given {𝓁, _} g
++serial_records g = record {
++  records = λ now.
++    (done : List g.T.Value) × Prefix
++      (λ r x s. g.R-FnMut.post r tt x s)
++      (λ h v y k. g.F-FnMut.post h (record { now = v }) y k)
++      done now.args.read.old now.args.apply.old now.read.old now.apply.old;
++}
+diff --git a/proofs/Lib.antt b/proofs/Lib.antt
+index b683399366194f539809f1de1ab22d812a3d7273..571cd4c976059a7fe962a3cb1abaaaac80f57f8f 100644
+--- a/proofs/Lib.antt
++++ b/proofs/Lib.antt
+@@ -27 +27 @@ from Prim.Native.Nat use ℕ, ◌≤◌
+-from std.Bool use true
++from std.Bool use Bool, true, false
+@@ -84,0 +85,5 @@ from Rattle.rjaq.crate.needs use eval-pipe_step-returns-clause-dispatch-goal
++from Rattle.rjaq.specs use Delivers as Replies, first as firstError, output as values, status as statusOf, events
++from Rattle.rjaq.specs use Stop, eof, read-error, visit-error, answer, Positioned, Observed, Refines, Prefix, Last, Trace
++from Rattle.rjaq.crate.proofs.Semantics use serial as serialTrace, serial-append
++from Rattle.rjaq.crate.needs use serial_records-returns-clause-stream-goal, serial_records-records-preserved-goal
++from std.Path use ap, ◌∙◌
+@@ -772,0 +778,319 @@ eval-pipe_step-returns-clause-dispatch g it =
++
++-- Embed the CLI's successful writes and original diagnostics in the IR.
++-- Unhandled jumps are outside the serial subset.
++mod _ {A E : Type 0} where
++  emissions : List (Result A E) → Stream (Result A E)
++  emissions [] = []
++  emissions (Ok v ∷ xs) = emit (Ok v) ∷ emissions xs
++  emissions (Err e ∷ xs) = fault (Err e) ∷ emissions xs
++
++  signal : Result ⊤ E → Result ⊤ (Outcome (Result A E))
++  signal (Ok tt) = Ok tt
++  signal (Err e) = Err (fault (Err e))
++
++  signal-exact : (r s : Result ⊤ E) → signal r ≡ signal s → r ≡ s
++  unfolding signal
++  signal-exact (Ok _) (Ok _) p = refl
++  signal-exact (Ok tt) (Err e) p = grind_qf
++  signal-exact (Err e) (Ok tt) p = grind_qf
++  signal-exact (Err e) (Err d) p = grind_qf
++
++  -- A trace records values and the first unhandled fault. Project only
++  -- the writes to compute stdout and the last emitted status.
++  written : Stream (Result A E) → List A
++  written [] = []
++  written (emit (Ok v) ∷ xs) = v ∷ written xs
++  written (emit (Err _) ∷ xs) = written xs
++  written (fault _ ∷ xs) = written xs
++  written (jump _ ∷ xs) = written xs
++
++  written-append : (xs ys : Stream (Result A E)) →
++      written (xs ++ ys) ≡ written xs ++ written ys
++  unfolding written
++  written-append [] ys = refl
++  written-append (emit (Ok v) ∷ xs) ys = rw (written-append xs ys) refl
++  written-append (emit (Err _) ∷ xs) ys = written-append xs ys
++  written-append (fault _ ∷ xs) ys = written-append xs ys
++  written-append (jump _ ∷ xs) ys = written-append xs ys
++
++mod _ {A : Type 0} where
++  last-emitted : (A → ℕ) → ℕ → List A → ℕ
++  last-emitted score prior [] = prior
++  last-emitted score prior (v ∷ xs) = last-emitted score (score v) xs
++
++  last-append : (score : A → ℕ) → (prior : ℕ) → (xs ys : List A) →
++      last-emitted score prior (xs ++ ys) ≡ last-emitted score (last-emitted score prior xs) ys
++  unfolding last-emitted
++  last-append score prior [] ys = refl
++  last-append score prior (v ∷ xs) ys = last-append score (score v) xs ys
++
++mod _ {A E : Type 0} where
++  exact-signal : (xs : List (Result A E)) → Verdict (emissions xs) ≡ signal (firstError xs)
++  unfolding emissions signal
++  exact-signal [] = refl
++  exact-signal (Ok _ ∷ xs) = exact-signal xs
++  exact-signal (Err _ ∷ xs) = refl
++
++  exact-writes : (xs : List (Result A E)) → written (observe (emissions xs)) ≡ values xs
++  unfolding emissions written
++  exact-writes [] = refl
++  exact-writes (Ok _ ∷ xs) = rw (exact-writes xs) refl
++  exact-writes (Err _ ∷ xs) = refl
++
++  exact-status : (score : A → ℕ) → (prior : ℕ) → (xs : List (Result A E)) →
++      last-emitted score prior (values xs) ≡ statusOf score prior xs
++  unfolding last-emitted
++  exact-status score prior [] = refl
++  exact-status score prior (Ok v ∷ xs) = exact-status score (score v) xs
++  exact-status score prior (Err _ ∷ xs) = refl
++
++  abbrev SerialRun : (A → ℕ) → Stream (Result A E) → (List A × ℕ) →
++      Result ⊤ E → (List A × ℕ) → Type 0
++  SerialRun score xs before result after =
++      (seen : Stream (Result A E)) × Run Record xs [] (signal result) seen ×
++      after.0 ≡ before.0 ++ written seen × after.1 ≡ last-emitted score before.1 (written seen)
++
++  record-local : (score : A → ℕ) → (xs : List (Result A E)) →
++      {before after : List A × ℕ} {result : Result ⊤ E} →
++      Replies score xs before result after → SerialRun score (emissions xs) before result after
++  record-local score xs {before} (answer, out, code) =
++      (observe (emissions xs),
++       rw (answer, sym (exact-signal xs)) (record-run (emissions xs) []),
++       rw (exact-writes xs) out,
++       rw (exact-writes xs, exact-status score before.1 xs) code)
++
++  serial-result : (score : A → ℕ) → (xs : List (Result A E)) →
++      {before after : List A × ℕ} {result : Result ⊤ E} →
++      SerialRun score (emissions xs) before result after → Replies score xs before result after
++  serial-result score xs {before} {after} {result} (seen, run, out, code) =
++      let (answer, trace) = record-prefix (emissions xs) run in
++      let same = ap written trace ∙ exact-writes xs in
++      (signal-exact result (firstError xs) (answer ∙ exact-signal xs),
++       rw (sym same) out,
++       rw (sym (exact-status score before.1 xs), sym same) code)
++
++  -- Prefix the second recording with exactly the events of the first one.
++  follow : (score : A → ℕ) → (xs ys : Stream (Result A E)) →
++      {before middle after : List A × ℕ} {result : Result ⊤ E} →
++      SerialRun score xs before (Ok tt) middle → SerialRun score ys middle result after →
++      SerialRun score (xs ++ ys) before result after
++  unfolding signal
++  follow score xs ys {before} (left, run, out, code) (right, next, more, final) =
++      let (answer, trace) = record-prefix ys next in
++      let resume : Run Record ys left _ (left ++ right) =
++            rw (answer, trace) (record-run ys left) in
++      (left ++ right, run-append-pass Record xs ys run resume,
++       rw (written-append left right, sym (append_assoc before.0 (written left) (written right)), sym out) more,
++       rw (written-append left right, last-append score before.1 (written left) (written right), sym code) final)
++
++  failed : (score : A → ℕ) → (xs ys : Stream (Result A E)) →
++      {before after : List A × ℕ} {e : E} →
++      SerialRun score xs before (Err e) after → SerialRun score (xs ++ ys) before (Err e) after
++  unfolding signal
++  failed score xs ys (seen, run, out, code) =
++      (seen, run-append-stop Record xs ys run, out, code)
++
++  idle : (score : A → ℕ) (before : List A × ℕ) → SerialRun score [] before (Ok tt) before
++  unfolding signal written last-emitted
++  idle score before = ([], record { lower = (refl, refl) }, sym (append-nil before.0), refl)
++
++  emissions-append : (xs ys : List (Result A E)) →
++      emissions (xs ++ ys) ≡ emissions xs ++ emissions ys
++  unfolding emissions
++  emissions-append [] ys = refl
++  emissions-append (Ok _ ∷ xs) ys = rw (emissions-append xs ys) refl
++  emissions-append (Err _ ∷ xs) ys = rw (emissions-append xs ys) refl
++
++-- The reader's suffix is a hypothesis. A successful committed prefix
++-- followed by that suffix has the same complete observation, including
++-- the last status and the first failure (even mid-record).
++mod _ {A T E : Type 0} (meaning : T → List (Result A E)) where
++  expand : Result T E → Stream (Result A E)
++  expand (Ok v) = emissions (meaning v)
++  expand (Err e) = fault (Err e) ∷ []
++
++  serial-events : (xs : List (Result T E)) →
++      serialTrace expand xs ≡ emissions (events meaning xs)
++  unfolding expand emissions
++  serial-events [] = refl
++  serial-events (Ok v ∷ xs) =
++      rw (serial-events xs, emissions-append (meaning v) (events meaning xs)) refl
++  serial-events (Err e ∷ xs) = rw (serial-events xs) refl
++
++  serial-resume : (score : A → ℕ) (done rest : List (Result T E)) →
++      {before middle after : List A × ℕ} {result : Result ⊤ E} →
++      SerialRun score (serialTrace expand done) before (Ok tt) middle →
++      SerialRun score (serialTrace expand rest) middle result after →
++      SerialRun score (serialTrace expand (done ++ rest)) before result after
++  serial-resume score done rest prefix suffix =
++      rw (serial-append expand done rest)
++          (follow score (serialTrace expand done) (serialTrace expand rest) prefix suffix)
++
++-- execute_stream initializes a fresh suffix to 4. file_exit_status keeps
++-- the previous status precisely in that case. A successful suffix with
++-- no writes must therefore have the same effect as an inline continuation.
++mod _ {A T E : Type 0} (meaning : T → List (Result A E))
++    (score : A → ℕ) (emitted : (v : A) → score v ≢ 4) where
++  nonempty : (v : A) (xs : List A) → last-emitted score (score v) xs ≢ 4
++  unfolding last-emitted
++  nonempty v [] = emitted v
++  nonempty v (x ∷ xs) = nonempty x xs
++
++  merge-status : (prior combined : ℕ) (xs : List A) →
++      (last-emitted score 4 xs ≡ 4 → combined ≡ prior) →
++      (last-emitted score 4 xs ≢ 4 → combined ≡ last-emitted score 4 xs) →
++      combined ≡ last-emitted score prior xs
++  unfolding last-emitted
++  merge-status prior combined [] empty any = empty refl
++  merge-status prior combined (x ∷ xs) empty any = any (nonempty x xs)
++
++  fresh-suffix : (done rest : List (Result T E)) →
++      {before middle tail : List A × ℕ} {combined : ℕ} →
++      SerialRun score (serialTrace (expand meaning) done) before (Ok tt) middle →
++      SerialRun score (serialTrace (expand meaning) rest) ([], 4) (Ok tt) tail →
++      (tail.1 ≡ 4 → combined ≡ middle.1) → (tail.1 ≢ 4 → combined ≡ tail.1) →
++      SerialRun score (serialTrace (expand meaning) (done ++ rest)) before (Ok tt)
++        (middle.0 ++ tail.0, combined)
++  fresh-suffix done rest {before} {middle} {tail} {combined} head (seen, run, out, code) empty any =
++      let exact : tail.1 ≡ last-emitted score 4 tail.0 = rw out code in
++      serial-resume meaning score done rest head
++        (seen, run, rw out refl, rw (sym out)
++            (merge-status middle.1 combined tail.0 (rw (sym exact) empty) (rw (sym exact) any)))
++
++-- Consume the same finite prefix once for input and output. Neither
++-- premise is indexed by the logical value of a callback.
++mod _ {A T E : Type 0} (meaning : T → List (Result A E)) (score : A → ℕ) where
++  serial-observed : (done : List T) (stop : Stop T E) (rows : List (Result T E)) →
++      {before after : List A × ℕ} →
++      Positioned done stop rows → Observed meaning score done stop before after →
++      SerialRun score (serialTrace (expand meaning) rows) before (answer stop) after
++  unfolding expand emissions
++  serial-observed [] eof rows {before} placed seen =
++      rw (placed, seen) (idle score before)
++  serial-observed [] (read-error e) rows {before} (rest, placed) seen =
++      rw (placed, seen)
++         (failed score (emissions (Err e ∷ [])) (serialTrace (expand meaning) rest)
++           (record-local score (Err e ∷ []) (refl, sym (append-nil before.0), refl)))
++  serial-observed [] (visit-error v e) rows (rest, placed) seen =
++      rw placed (failed score (emissions (meaning v)) (serialTrace (expand meaning) rest)
++                   (record-local score (meaning v) seen))
++  serial-observed (v ∷ vs) stop rows (rest, placed, later) (mid, here, more) =
++      rw placed (serial-resume meaning score (Ok v ∷ []) rest
++          (rw (append-nil (emissions (meaning v))) (record-local score (meaning v) here))
++          (serial-observed vs stop rest later more))
++
++mod _ {ℓ} {R F T E : Type 0} (read : R → Result (Option T) E → R → Type ℓ)
++    (visit : F → T → Result ⊤ E → F → Type ℓ) where
++  prefix-step : (done : List T) (v : T) → {r u s : R} {h j k : F} →
++      Prefix read visit done r h u j →
++      read u (Ok (some v)) s → visit j v (Ok tt) k →
++      Prefix read visit (done ++ (v ∷ [])) r h s k
++  prefix-step [] v {r} {u} {s} {h} {j} {k} equal got applied =
++      (s, k, rw (sym equal.lower.0) got, rw (sym equal.lower.1) applied,
++       record { lower = (refl, refl) })
++  prefix-step (x ∷ xs) v (u, j, rx, vx, rest) got applied =
++      (u, j, rx, vx, prefix-step xs v rest got applied)
++
++  trace-complete : (done : List T) (s : R) (k : F) (result : Result ⊤ E) → {r u : R} {h j : F} →
++      Prefix read visit done r h u j → (stop : Stop T E) → Last read visit stop u j s k → result ≡ answer stop →
++      Trace read visit r h result s k
++  trace-complete done s k result {r} {u} {h} {j} prefix stop final returned =
++      (done, stop, u, j, prefix, final, returned,
++       λ A meaning score rows before after placed seen.
++         serial-result score (events meaning rows)
++           (rw (returned, sym (serial-events meaning rows))
++               (serial-observed meaning score done stop rows placed seen)))
++
++-- Both postconditions retain only the shared capture. A proof relating
++-- remaining input or accumulated output to this state would have to use
++-- the same boundary before and after every call.
++abbrev hidden-read : ⊤ → Result (Option Bool) ℕ → ⊤ → Type 0
++hidden-read r _ s = s ≡ r
++
++abbrev hidden-visit : ⊤ → Bool → Result ⊤ ℕ → ⊤ → Type 0
++hidden-visit h _ _ k = k ≡ h
++
++abbrev duplicate : Bool → List (Result Bool ℕ)
++duplicate v = Ok v ∷ Ok v ∷ []
++
++abbrev truth-score : Bool → ℕ
++truth-score true = 0
++truth-score false = 1
++
++one-hidden : Prefix hidden-read hidden-visit (true ∷ []) tt tt tt tt
++one-hidden = prefix-step hidden-read hidden-visit [] true
++    (record { lower = (refl, refl) }) refl refl
++
++-- (., .) | . on true, false, EOF. The same production bridge must
++-- deliver both pairs, in order, and update -e from 4 to 0 to 1.
++hidden-eof :
++    (trace : Trace hidden-read hidden-visit tt tt (Ok tt) tt tt) ×
++    trace.0 ≡ true ∷ false ∷ [] × trace.1 ≡ eof ×
++    ((v : Bool) → emissions (duplicate v) ≡
++        jaq_pipe (jaq_comma (jaq_identity (Ok v)) (jaq_identity (Ok v))) jaq_identity) ×
++    Replies truth-score (events duplicate (Ok true ∷ Ok false ∷ []))
++        ([], 4) (Ok tt) (true ∷ true ∷ false ∷ false ∷ [], 1)
++unfolding trace-complete emissions
++hidden-eof =
++    let prefix = prefix-step hidden-read hidden-visit (true ∷ []) false one-hidden refl refl in
++    let trace = trace-complete hidden-read hidden-visit (true ∷ false ∷ []) tt tt (Ok tt)
++          prefix eof (refl, record { lower = refl }) refl in
++    let placed : Positioned trace.0 trace.1 (Ok true ∷ Ok false ∷ []) =
++          (Ok false ∷ [], refl, ([], refl, refl)) in
++    let seen : Observed duplicate truth-score trace.0 trace.1 ([], 4)
++          (true ∷ true ∷ false ∷ false ∷ [], 1) =
++          ((true ∷ true ∷ [], 0), (refl, refl, refl),
++           ((true ∷ true ∷ false ∷ false ∷ [], 1), (refl, refl, refl), refl)) in
++    (trace, refl, refl, (λ v. refl),
++     trace.7 Bool duplicate truth-score (Ok true ∷ Ok false ∷ [])
++       ([], 4) (true ∷ true ∷ false ∷ false ∷ [], 1) placed seen)
++
++-- The second visit emits once before failing. No further read or visit
++-- contributes, even when another failure is present in the unread tail.
++abbrev partial : Bool → List (Result Bool ℕ)
++partial true = duplicate true
++partial false = Ok false ∷ Err 37 ∷ []
++
++hidden-failure :
++    (trace : Trace hidden-read hidden-visit tt tt (Err 37) tt tt) ×
++    trace.0 ≡ true ∷ [] × trace.1 ≡ visit-error false 37 ×
++    Replies truth-score (events partial (Ok true ∷ Ok false ∷ Ok true ∷ Err 53 ∷ []))
++        ([], 4) (Err 37) (true ∷ true ∷ false ∷ [], 1)
++unfolding trace-complete
++hidden-failure =
++    let trace = trace-complete hidden-read hidden-visit (true ∷ []) tt tt (Err 37)
++          one-hidden (visit-error false 37) (refl, refl) refl in
++    let rows : List (Result Bool ℕ) = Ok true ∷ Ok false ∷ Ok true ∷ Err 53 ∷ [] in
++    let placed : Positioned trace.0 trace.1 rows =
++          (Ok false ∷ Ok true ∷ Err 53 ∷ [], refl, (Ok true ∷ Err 53 ∷ [], refl)) in
++    let seen : Observed partial truth-score trace.0 trace.1 ([], 4) (true ∷ true ∷ false ∷ [], 1) =
++          ((true ∷ true ∷ [], 0), (refl, refl, refl), (refl, refl, refl)) in
++    (trace, refl, refl, trace.7 Bool partial truth-score rows
++       ([], 4) (true ∷ true ∷ false ∷ [], 1) placed seen)
++
++pub serial_records-records-preserved {𝓁} : serial_records-records-preserved-goal {𝓁}
++serial_records-records-preserved g it =
++    let (done, prefix) = it.records.invariant in
++    let v = it.in-Some.field-0 in
++    (done ++ (v ∷ []), prefix-step (λ r x s. g.R-FnMut.post r tt x s)
++        (λ h v y k. g.F-FnMut.post h (record { now = v }) y k)
++        done v prefix (grind_qf) (grind_qf))
++
++pub serial_records-returns-clause-stream {𝓁} : serial_records-returns-clause-stream-goal {𝓁}
++serial_records-returns-clause-stream g it =
++    let (done, prefix) = it.records.invariant in
++    let complete = trace-complete (λ r x s. g.R-FnMut.post r tt x s)
++        (λ h v y k. g.F-FnMut.post h (record { now = v }) y k) done
++        it.args.read.new it.args.apply.new it.after-records.value prefix in
++    elim it.after-records.branch [
++    | inl way ↦
++        complete (visit-error way.in-Some.field-0 way.in-Err.field-0)
++           (grind_qf, grind_qf) way.value-is
++    | inr end ↦ elim end [
++      | inl finish ↦
++          complete eof (grind_qf, record { lower = grind_qf }) finish.value-is
++      | inr bad ↦
++          complete (read-error bad.in-Err-read.field-0)
++             (grind_qf, record { lower = grind_qf }) bad.value-is
++    ]
++    ]
+diff --git a/proofs/Semantics.antt b/proofs/Semantics.antt
+index 79465f74e161fd8c8df5fff274f85d1d282b0ff0..53f92817ed2334af5898078bd136618caef886e0 100644
+--- a/proofs/Semantics.antt
++++ b/proofs/Semantics.antt
+@@ -218,0 +219,12 @@ mod _ {Number Text : Type 0} where
++
++-- A finite serial source consists of input events. A read failure denotes
++-- its own singleton fault. The observer, not this expansion, stops at it.
++abbrev pub serial : {I A : Type 0} → (I → Stream A) → List I → Stream A
++serial expand [] = []
++serial expand (x ∷ xs) = expand x ++ serial expand xs
++
++pub serial-append : {I A : Type 0} → (expand : I → Stream A) → (xs ys : List I) →
++    serial expand (xs ++ ys) ≡ serial expand xs ++ serial expand ys
++serial-append expand [] ys = refl
++serial-append expand (x ∷ xs) ys =
++    rw (serial-append expand xs ys, append_assoc (expand x) (serial expand xs) (serial expand ys)) refl
+diff --git a/scripts/contract-baseline.tsv b/scripts/contract-baseline.tsv
+index 2a7bd389bf8032cd5c33806b0793515e97fb6e8e..0d6ffce88b3332ad318915f1ddd5e685cbdb2dff 100644
+--- a/scripts/contract-baseline.tsv
++++ b/scripts/contract-baseline.tsv
+@@ -183,0 +184 @@ src/main.rt	output_error	0	3	0	ce633718c6f00810cccae1e721e835ce6337ec6fd4defaff8
++src/main.rt	serial_records	0	1	0	57642eee413586bd2927fdfef1d9b29446e6d93588bbe7d73aba7c38d2dd111e
+diff --git a/scripts/paper.typ b/scripts/paper.typ
+index 33a801f790bd6d979e3895486e7230b01b936f13..3859be884b87df59a8ca0f12723bcd02329b9942 100644
+--- a/scripts/paper.typ
++++ b/scripts/paper.typ
+@@ -65 +65 @@
+-  assert.eq(counter(page).final().first(), 4, message: "Review preprint pagination")
++  assert.eq(counter(page).final().first(), 5, message: "Review preprint pagination")
+diff --git a/scripts/semantic-rules.json b/scripts/semantic-rules.json
+index bfc439c6421e9ca5fddfad753984e6210ba0f409..88c30405c6c6360fdbfa7527c6f7ab0a1c487aeb 100644
+--- a/scripts/semantic-rules.json
++++ b/scripts/semantic-rules.json
+@@ -91 +91,12 @@
+-      "reference": "Refinement of §4, serial input"
++      "reference": "Refinement of §4, serial input",
++      "proof": {
++        "file": "src/main.rt",
++        "function": "serial_records",
++        "clause": "stream",
++        "model": {
++          "file": "proofs/Semantics.antt",
++          "name": "serial"
++        },
++        "test": "tests::serial_records_preserve_prefix_and_first_failure",
++        "counterexample": "rjaq.stream"
++      }
+diff --git a/scripts/semantic_coverage.py b/scripts/semantic_coverage.py
+index 494da1445d0732826e1b5b6f5172cec0b624306d..4da3a1188005601417fc1e6cac6d0de12efbf5b6 100644
+--- a/scripts/semantic_coverage.py
++++ b/scripts/semantic_coverage.py
+@@ -18,0 +19 @@ BRIDGE = "proofs/Lib.antt"
++SPECS = "specs/Lib.antt"
+@@ -25,0 +27 @@ CONTROLS = {
++    "rjaq.stream": ("replayed-record",),
+@@ -27 +29 @@ CONTROLS = {
+-INPUTS = (RULES, MODEL, BRIDGE, REPLAY, MUTATIONS, "scripts/semantic_coverage.py")
++INPUTS = (RULES, MODEL, BRIDGE, SPECS, REPLAY, MUTATIONS, "scripts/semantic_coverage.py")
+@@ -265 +267,121 @@ def check_composition(key, binding, declarations, test, clause, equation, proof,
+-def proof_binding(key, binding, declarations, native, model, bridge, examples):
++def check_stream(binding, declarations, test, clause, equation, proof, examples, bridge, specs, native):
++    guarantee = """
++        {
++            specs.Trace (λ r x s. R-FnMut.post r tt x s)
++                (λ h v y k. F-FnMut.post h (record { now = v }) y k)
++                read.old apply.old result read.new apply.new
++        }
++    """
++    require(binding["file"] == "src/main.rt" and binding["function"] == "serial_records"
++            and binding["clause"] == "stream" and binding["model"]["name"] == "serial"
++            and clause == rt.tokens(guarantee)[0], "rjaq.stream needs the serial production contract")
++    require(test.module == "rjaq::tests" and test.test == "serial_records_preserve_prefix_and_first_failure"
++            and calls(test.body, "process"), "rjaq.stream needs a native regression through Program")
++    # The contract covers the whole loop. Check the surrounding CLI dispatch
++    # separately, including error propagation and the returned status.
++    _, body = declarations["src/main.rt", "impl Program::execute_stream"]
++    dispatch = tuple(rt.tokens("""
++        let mut run = |sink: &mut dyn Write| {
++            if opts.null_input {
++                self.apply(&self.expr, &runtime, &Value::Null, sink, status, batch)?;
++            } else {
++                serial_records(&mut |()| runtime.next_input(), &mut |value| {
++                    let mut expr = &self.expr;
++                    if let Some((test, tail)) = &predicate {
++                        match test.accepts(value) {
++                            Ok(false) => return Ok(()),
++                            Ok(true) => expr = tail,
++                            Err(_) => {}
++                        }
++                    }
++                    self.apply(expr, &runtime, value, sink, status, batch).map(|_| ())
++                })?;
++            }
++            Ok(status.last)
++        };
++        if batch { run(&mut io::BufWriter::new(out)) } else { run(out) }
++    """))
++    require(body[-len(dispatch)-1:-1] == dispatch, "expected serial_records between next_input and apply")
++    require(equation.splitlines() == [
++        "serial expand [] = []",
++        "serial expand (x ∷ xs) = expand x ++ serial expand xs",
++    ], "expected ordered expansion of all input events")
++    preservation = definition(bridge, "serial_records-records-preserved",
++                              r" .*: serial_records-records-preserved-goal .*")[1]
++    require("prefix-step" in preservation and "done v prefix" in preservation
++            and "it.records.invariant" in proof and "let complete = trace-complete" in proof
++            and all("complete " + stop in proof for stop in ("eof", "(read-error", "(visit-error"))
++            and any("serial-result score (events meaning rows)" in b
++                    and "serial-observed meaning score done stop rows placed seen" in b for b in bridge)
++            and any("SerialRun score (serialTrace (expand meaning) rows)" in b
++                    and "serial-resume meaning score (Ok v ∷ []) rest" in b for b in bridge)
++            and has_local_theorem(bridge,
++                "serial-result : (score : A → ℕ) → (xs : List (Result A E)) → "
++                "{before after : List A × ℕ} {result : Result ⊤ E} → "
++                "SerialRun score (emissions xs) before result after → Replies score xs before result after"),
++            "expected the actual loop, successful prefix, continuation and first failure")
++    # A cursor predicate on the logical closure alone could rule out every
++    # nonempty run. Demand checked successive reads and visits even when
++    # neither callback changes its logical state.
++    shared = native.get(("rjaq::tests", "serial_records_with_shared_state"))
++    require(shared and calls(shared.body, "serial_records") and calls(shared.body, "next_input"),
++            "expected a shared reader regression")
++    witness = next((b for b in bridge if b.startswith("hidden-eof : ")), "")
++    require("hidden-read r _ s = s ≡ r" in bridge and "hidden-visit h _ _ k = k ≡ h" in bridge
++            and witness == (
++                "hidden-eof : (trace : Trace hidden-read hidden-visit tt tt (Ok tt) tt tt) × "
++                "trace.0 ≡ true ∷ false ∷ [] × trace.1 ≡ eof × "
++                "((v : Bool) → emissions (duplicate v) ≡ "
++                "jaq_pipe (jaq_comma (jaq_identity (Ok v)) (jaq_identity (Ok v))) jaq_identity) × "
++                "Replies truth-score (events duplicate (Ok true ∷ Ok false ∷ [])) "
++                "([], 4) (Ok tt) (true ∷ true ∷ false ∷ false ∷ [], 1)")
++            and any(b.startswith("hidden-eof = ") and "trace-complete hidden-read hidden-visit" in b
++                    and "trace.7 Bool duplicate truth-score" in b for b in bridge),
++            "expected a checked two-record instance on unchanged read and visit states")
++    # These two independent lemmas are not dependencies of the EOF witness.
++    # Keep their statements checked even after refreshing the paper digests.
++    require("hidden-failure : (trace : Trace hidden-read hidden-visit tt tt (Err 37) tt tt) × "
++            "trace.0 ≡ true ∷ [] × trace.1 ≡ visit-error false 37 × "
++            "Replies truth-score (events partial (Ok true ∷ Ok false ∷ Ok true ∷ Err 53 ∷ [])) "
++            "([], 4) (Err 37) (true ∷ true ∷ false ∷ [], 1)" in bridge
++            and any(b.startswith("hidden-failure = ") and "trace-complete hidden-read hidden-visit" in b
++                    and "trace.7 Bool partial truth-score" in b for b in bridge),
++            "expected the prefix and first error of a failed visit")
++    require(has_local_theorem(bridge,
++            "fresh-suffix : (done rest : List (Result T E)) → {before middle tail : List A × ℕ} "
++            "{combined : ℕ} → SerialRun score (serialTrace (expand meaning) done) before (Ok tt) middle → "
++            "SerialRun score (serialTrace (expand meaning) rest) ([], 4) (Ok tt) tail → "
++            "(tail.1 ≡ 4 → combined ≡ middle.1) → (tail.1 ≢ 4 → combined ≡ tail.1) → "
++            "SerialRun score (serialTrace (expand meaning) (done ++ rest)) before (Ok tt) "
++            "(middle.0 ++ tail.0, combined)"),
++            "expected status preservation across a fresh suffix")
++    require(("(., .) | .", b"true\nfalse\n", b"true\ntrue\nfalse\nfalse\n", "-ec", 1, b"") in examples
++            and ("if . == 0 then empty else . end", b"2\nfalse\n0\n0\n", b"2\nfalse\n", "-ec", 1, b"")
++            in examples, "expected successive visits and last status across an empty tail")
++    require(("(., .) | .", b"1\n2\n3\n", b"1\n1\n2\n2\n3\n3\n", "-ec", 0, b"") in examples
++            and any(r[0] == ".v, .v[]" and len(r) == 6 and r[4] == 5 and b'"category":"input"' in r[5]
++                    for r in examples)
++            and any(r[0] == ".v, .v[]" and len(r) == 6 and r[4] == 5 and b'"category":"evaluation"' in r[5]
++                    for r in examples), "rjaq.stream needs ordered bytes and both first-failure cases")
++    # These definitions are part of the generated postcondition. Include
++    # every equation in the same parent comparison as the independent model.
++    require("Delivers score xs before result after = result ≡ first xs × "
++            "after.0 ≡ before.0 ++ output xs × after.1 ≡ status score before.1 xs" in specs,
++            "missing observable serial result")
++    stop = [b for b in specs if b.startswith("pub data Stop ")]
++    trace = [b for b in specs if b.startswith("mod _ ") and "abbrev pub Trace :" in b]
++    require(len(stop) == len(trace) == 1
++            and "read r (Ok (Some v)) u × visit h v (Ok tt) j × Prefix vs u j s k" in trace[0]
++            and "read r (Ok (Some v)) s × visit h v (Err e) k" in trace[0]
++            and "Prefix done r h u j × Last stop u j s k × result ≡ answer stop × Refines done stop result"
++            in trace[0]
++            and "Positioned done stop rows → Observed meaning score done stop before after → "
++                "Delivers score (events meaning rows) before result after" in " ".join(specs),
++            "expected ordered read and visit occurrences through EOF or first failure")
++    return (stop[0], trace[0], witness) + tuple(
++        definition(specs, name, r" .*: .+", equations=True)
++        for name in ("events", "first", "output", "status", "Delivers", "answer", "Positioned", "Observed", "Refines")
++    )
++
++
++def proof_binding(key, binding, declarations, native, model, bridge, examples, data):
+@@ -307,2 +429,4 @@ def proof_binding(key, binding, declarations, native, model, bridge, examples):
+-    require(len(aliases) == 1 and re.search(r"(?<![\w-])" + re.escape(aliases[0]) + r"(?![\w-])",
+-                                           proof.split(" = ", 1)[1]),
++    # The loop uses the independent serial equation through trace-complete
++    # and serial-observed. check_stream verifies those links below.
++    require(len(aliases) == 1 and ((key == "rjaq.stream" and aliases[0] == "serialTrace")
++            or re.search(r"(?<![\w-])" + re.escape(aliases[0]) + r"(?![\w-])", proof.split(" = ", 1)[1])),
+@@ -314,0 +439,3 @@ def proof_binding(key, binding, declarations, native, model, bridge, examples):
++    if key == "rjaq.stream":
++        reference += check_stream(binding, declarations, item, matches[0], reference[1],
++                                  proof, examples, bridge, blocks(data[SPECS]), native)
+@@ -364 +491 @@ def inventory(data, sources):
+-        rule.evidence = proof_binding(key, binding, declarations, native, model, bridge, rule.examples)
++        rule.evidence = proof_binding(key, binding, declarations, native, model, bridge, rule.examples, data)
+diff --git a/specs/Lib.antt b/specs/Lib.antt
+new file mode 100644
+index 0000000000000000000000000000000000000000..fd61798963e7fb719c25215d0f9e07c375f06816
+--- /dev/null
++++ b/specs/Lib.antt
+@@ -0,0 +1,83 @@
++-- Contract vocabulary for one finite source. A failed read has no
++-- application, and a failed application may have written values already.
++from RattleGenerated.Prelude use List, [], ◌∷◌, ◌++◌, Result, Ok, Err, ⊤, Option, Some, None, ℕ, ◌≡◌, Lift
++
++abbrev pub events : {T A E : Type 0} → (T → List (Result A E)) →
++    List (Result T E) → List (Result A E)
++events meaning [] = []
++events meaning (Ok v ∷ xs) = meaning v ++ events meaning xs
++events meaning (Err e ∷ xs) = Err e ∷ events meaning xs
++
++abbrev pub first : {A E : Type 0} → List (Result A E) → Result ⊤ E
++first [] = Ok tt
++first (Ok _ ∷ xs) = first xs
++first (Err e ∷ _) = Err e
++
++abbrev pub output : {A E : Type 0} → List (Result A E) → List A
++output [] = []
++output (Ok v ∷ xs) = v ∷ output xs
++output (Err _ ∷ _) = []
++
++abbrev pub status : {A E : Type 0} → (A → ℕ) → ℕ → List (Result A E) → ℕ
++status score prior [] = prior
++status score prior (Ok v ∷ xs) = status score (score v) xs
++status score prior (Err _ ∷ _) = prior
++
++abbrev pub Delivers : {A E : Type 0} → (A → ℕ) → List (Result A E) →
++    (List A × ℕ) → Result ⊤ E → (List A × ℕ) → Type 0
++Delivers score xs before result after =
++    result ≡ first xs × after.0 ≡ before.0 ++ output xs × after.1 ≡ status score before.1 xs
++
++-- A finite trace ends with one final read. Only an evaluation failure
++-- includes a visit at that position. The successful pairs precede it.
++pub data Stop (T E : Type 0) : Type 0 where
++  eof : Stop T E
++  read-error : E → Stop T E
++  visit-error : T → E → Stop T E
++
++abbrev pub answer : {T E : Type 0} → Stop T E → Result ⊤ E
++answer eof = Ok tt
++answer (read-error e) = Err e
++answer (visit-error v e) = Err e
++
++-- Relate occurrences to the correctly positioned input. A failure can
++-- leave an arbitrary, unobserved suffix. EOF requires exact exhaustion.
++abbrev pub Positioned : {T E : Type 0} → List T → Stop T E → List (Result T E) → Type 0
++Positioned [] eof xs = xs ≡ []
++Positioned [] (read-error e) xs = (rest : _) × xs ≡ Err e ∷ rest
++Positioned [] (visit-error v e) xs = (rest : _) × xs ≡ Ok v ∷ rest
++Positioned (v ∷ vs) stop xs = (rest : _) × xs ≡ Ok v ∷ rest × Positioned vs stop rest
++
++-- The output boundaries belong to visit occurrences, not closure states.
++-- A failing visit can still have written a prefix of its own output.
++abbrev pub Observed : {T A E : Type 0} → (T → List (Result A E)) → (A → ℕ) →
++    List T → Stop T E → (List A × ℕ) → (List A × ℕ) → Type 0
++Observed meaning score [] eof before after = after ≡ before
++Observed meaning score [] (read-error e) before after = after ≡ before
++Observed meaning score [] (visit-error v e) before after = Delivers score (meaning v) before (Err e) after
++Observed meaning score (v ∷ vs) stop before after =
++    (mid : _) × Delivers score (meaning v) before (Ok tt) mid × Observed meaning score vs stop mid after
++
++abbrev pub Refines : {T E : Type 0} → List T → Stop T E → Result ⊤ E → Type 1
++Refines {T} {E} done stop result =
++    (A : Type 0) (meaning : T → List (Result A E)) (score : A → ℕ)
++    (rows : List (Result T E)) (before after : List A × ℕ) →
++    Positioned done stop rows → Observed meaning score done stop before after →
++    Delivers score (events meaning rows) before result after
++
++mod _ {ℓ} {R F T E : Type 0} (read : R → Result (Option T) E → R → Type ℓ)
++    (visit : F → T → Result ⊤ E → F → Type ℓ) where
++  abbrev pub Prefix : List T → R → F → R → F → Type ℓ
++  Prefix [] r h s k = Lift {0, ℓ} (s ≡ r × k ≡ h)
++  Prefix (v ∷ vs) r h s k =
++      (u : R) × (j : F) × read r (Ok (Some v)) u × visit h v (Ok tt) j × Prefix vs u j s k
++
++  abbrev pub Last : Stop T E → R → F → R → F → Type ℓ
++  Last eof r h s k = read r (Ok None) s × Lift {0, ℓ} (k ≡ h)
++  Last (read-error e) r h s k = read r (Err e) s × Lift {0, ℓ} (k ≡ h)
++  Last (visit-error v e) r h s k = read r (Ok (Some v)) s × visit h v (Err e) k
++
++  abbrev pub Trace : R → F → Result ⊤ E → R → F → Type (ℓ ⊔ 1)
++  Trace r h result s k =
++      (done : List T) × (stop : Stop T E) × (u : R) × (j : F) ×
++      Prefix done r h u j × Last stop u j s k × result ≡ answer stop × Refines done stop result
+diff --git a/src/main.rt b/src/main.rt
+index 1b54bedef91c7ff720b8904f036cf1087fe29996..8bec304578cbd88328e0c52678285895b0edc7cb 100644
+--- a/src/main.rt
++++ b/src/main.rt
+@@ -147,0 +148,28 @@ impl InputFile<'_> {
++// Each occurrence in the trace pairs one successful read with one
++// application of that value. Even shared callbacks can advance their
++// private cursors without changing their logical state.
++#[inline]
++fn serial_records<level l, T: Drop, E: Drop,
++          R: FnMut(()) -> Result<Option<T>, E> + std::marker::Unconditional,
++          F: FnMut(&T) -> Result<(), E> + std::marker::Unconditional>(
++    read: &mut R, apply: &mut F,
++) -> Result<(), E>
++    where l >= 1, logic l
++    ensures stream {
++        specs.Trace (λ r x s. R-FnMut.post r tt x s)
++            (λ h v y k. F-FnMut.post h (record { now = v }) y k)
++            read.old apply.old result read.new apply.new
++    }
++{
++    'records: loop {
++        match read(()) {
++            Ok(Some(value)) => match apply(&value) {
++                Ok(()) => {}
++                Err(error) => break Err(error),
++            },
++            Ok(None) => break Ok(()),
++            Err(error) => break Err(error),
++        }
++    }
++}
++
+@@ -413 +441 @@ impl Program {
+-                while let Some(value) = runtime.next_input()? {
++                serial_records(&mut |()| runtime.next_input(), &mut |value| {
+@@ -417,2 +445,2 @@ impl Program {
+-                        match test.accepts(&value) {
+-                            Ok(false) => continue,
++                        match test.accepts(value) {
++                            Ok(false) => return Ok(()),
+@@ -423,2 +451,2 @@ impl Program {
+-                    self.apply(expr, &runtime, &value, sink, status, batch)?;
+-                }
++                    self.apply(expr, &runtime, value, sink, status, batch).map(|_| ())
++                })?;
+diff --git a/src/tests.rt b/src/tests.rt
+index 8b1c8109a18615729c11a02e534d8a076baad71f..11c346df3b700363394ac69036b2f6818f5322e0 100644
+--- a/src/tests.rt
++++ b/src/tests.rt
+@@ -15,0 +16,131 @@ fn file_exit_status_keeps_the_last_result() {
++#[test]
++#[unconfined]
++fn serial_records_preserve_prefix_and_first_failure() {
++    // Record 1 has already committed. Both failures must leave record 4 unread.
++    for read_error in [true, false] {
++        let third = if read_error { Err(53) } else { Ok(3) };
++        let mut input = vec![Ok(1), Ok(2), third, Ok(4)].into_iter();
++        let first = input.next().unwrap().unwrap();
++        let mut written = vec![first, first];
++        let answer = crate::serial_records(&mut |()| input.next().transpose(), &mut |value| {
++            written.push(*value);
++            if *value == 3 { return Err(37); }
++            written.push(*value);
++            Ok(())
++        });
++        assert_eq!(input.next(), Some(Ok(4)));
++        if read_error {
++            assert_eq!(answer, Err(53));
++            assert_eq!(written, vec![1, 1, 2, 2]);
++        } else {
++            assert_eq!(answer, Err(37));
++            assert_eq!(written, vec![1, 1, 2, 2, 3]);
++        }
++    }
++
++    let mut opts = cli::Options::default();
++    opts.compact = true;
++    for (query, rows, expected, answer) in [
++        ("(., .) | .", "1\n2\n3\n", "1\n1\n2\n2\n3\n3\n", Ok(0)),
++        ("if . == 0 then empty else . end", "2\nfalse\n0\n0\n", "2\nfalse\n", Ok(1)),
++        ("empty", "1\n2\n", "", Ok(4)),
++        (".v, .v[]", "{\"v\":[6,1]}\n{\"v\":4}\n[1,]\n", "[6,1]\n6\n1\n4\n",
++         Err((5, "cannot use 4 as iterable (array or object)".to_string()))),
++        (".v, .v[]", "{\"v\":[6,1]}\n[1,]\n{\"v\":4}\n", "[6,1]\n6\n1\n",
++         Err((5, "input starting at line 2: expected JSON value at byte 3".to_string()))),
++    ] {
++        let program = crate::Program {
++            expr: crate::parser::parse(query).unwrap(),
++            vars: Vec::new(),
++            printer: crate::output::Printer::new(&opts).unwrap(),
++        };
++        let input = BufReader::with_capacity(2, Cursor::new(rows.as_bytes().to_vec()));
++        let mut out = Vec::new();
++        let result = program.process(input, "rows.jsonl", &opts, &mut out,
++            &mut crate::Diagnostic::new(), &mut crate::FileResults::new(None));
++        assert_eq!(out.as_slice(), expected.as_bytes());
++        assert_eq!(result, answer);
++    }
++}
++
++#[test]
++#[unconfined]
++fn serial_records_with_shared_state() {
++    use std::cell::{Cell, RefCell};
++    use json::Value::Bool;
++
++    // Neither closure mutates a capture. Both the cursor and the writes
++    // are hidden behind shared references, just as in the proof witness.
++    let mut opts = cli::Options::default();
++    opts.compact = true;
++    for (query, expected, answer) in [
++        ("(., .) | .", "true\ntrue\nfalse\nfalse\n", Ok(())),
++        ("., if . then . else .[] end", "true\ntrue\nfalse\n",
++         Err((5, "cannot use false as iterable (array or object)".to_string()))),
++    ] {
++        let program = crate::Program {
++            expr: crate::parser::parse(query).unwrap(),
++            vars: Vec::new(),
++            printer: crate::output::Printer::new(&opts).unwrap(),
++        };
++        let mut rows = vec![Bool(true), Bool(false)];
++        if answer.is_err() { rows.push(Bool(true)); }
++        let runtime = eval::Runtime::new(Vec::new(), rows);
++        let reads = Cell::new(0usize);
++        let out = RefCell::new(Vec::new());
++        let status = RefCell::new(crate::FileResults::new(None));
++        let visits = RefCell::new(Vec::new());
++        let result = crate::serial_records(&mut |()| {
++            reads.set(reads.get().saturating_add(1));
++            runtime.next_input()
++        }, &mut |value| {
++            let result = program.apply(&program.expr, &runtime, value, &mut *out.borrow_mut(),
++                &mut *status.borrow_mut(), false);
++            visits.borrow_mut().push((reads.get(), status.borrow().last));
++            result.map(|_| ())
++        });
++        assert_eq!(result, answer);
++        assert_eq!(out.borrow().as_slice(), expected.as_bytes());
++        assert_eq!(visits.borrow().as_slice(), &[(1usize, 0), (2, 1)]);
++        assert_eq!(status.borrow().last, 1);
++        if answer.is_err() {
++            assert_eq!(reads.get(), 2);
++            assert!(matches!(runtime.next_input(), Ok(Some(Bool(true)))));
++        } else {
++            assert_eq!(reads.get(), 3);
++        }
++    }
++}
++
++
++#[test]
++#[unconfined]
++fn positioned_serial_suffix_preserves_the_last_actual_result() {
++    let mut opts = cli::Options::default();
++    opts.compact = true;
++    let program = crate::Program {
++        expr: crate::parser::parse("if . == 0 then empty else . end").unwrap(),
++        vars: Vec::new(),
++        printer: crate::output::Printer::new(&opts).unwrap(),
++    };
++    for (rows, expected, tail_status, combined) in [
++        ("false\n0\n0\n", "false\n", 4, 1),
++        ("false\n9\n0\n", "false\n9\n", 0, 0),
++        ("7\nnull\n0\n", "7\nnull\n", 1, 1),
++    ] {
++        let mut stream = json::Stream::new(BufReader::new(Cursor::new(rows.as_bytes().to_vec())));
++        let mut out = Vec::new();
++        let mut status = crate::FileResults::new(None);
++        let mut report = crate::Diagnostic::new();
++        let first = stream.read_path(&[]).unwrap().unwrap();
++        let runtime = eval::Runtime::new(Vec::new(), Vec::new());
++        program.apply(&program.expr, &runtime, &first, &mut out, &mut status, false).unwrap();
++        let previous = status.last;
++        let file = program.checked_plan("rows.jsonl", &opts, &mut report).unwrap();
++        let tail = program.execute_stream(stream, file, &mut out, &mut report, &mut status).unwrap();
++        assert_eq!(out.as_slice(), expected.as_bytes());
++        assert_eq!(tail, tail_status);
++        assert_eq!(crate::file_exit_status(previous, tail), combined);
++    }
++}
++
+diff --git a/tests/ci_checks.py b/tests/ci_checks.py
+index 23b7eb46fa5e69225d9dbc55268510eaaa4130c4..4818f4a0d26adda6a6febb7ed95b99117e91ca86 100644
+--- a/tests/ci_checks.py
++++ b/tests/ci_checks.py
+@@ -1108 +1108 @@ def offline_steps(work):
+-        for directory in ("src", "scripts", "docs", "Formula", ".github", "examples", "tests", "proofs", "paper"):
++        for directory in ("src", "scripts", "docs", "Formula", ".github", "examples", "tests", "proofs", "specs", "paper"):
+diff --git a/tests/semantic_coverage_checks.py b/tests/semantic_coverage_checks.py
+index 079bd34b6f2cde4d90aeca78f84b697f0800e01b..f98b5ae140e5f453f974b35ac50a39500ffb3e57 100644
+--- a/tests/semantic_coverage_checks.py
++++ b/tests/semantic_coverage_checks.py
+@@ -15 +15 @@ import semantic_coverage as sc
+-from semantic_mutations import MATCH, MUTANTS, rejected, validate
++from semantic_mutations import MATCH, MUTANTS, TARGETS, rejected, validate
+@@ -78 +78 @@ def data(manifest=MANIFEST):
+-            sc.MODEL: MODEL.encode(), sc.BRIDGE: BRIDGE.encode()}
++            sc.MODEL: MODEL.encode(), sc.BRIDGE: BRIDGE.encode(), sc.SPECS: b""}
+@@ -163 +163 @@ class Bindings(unittest.TestCase):
+-        for key in sc.COMPOSITIONS:
++        for key in (*sc.COMPOSITIONS, "rjaq.stream"):
+@@ -165,0 +166,21 @@ class Bindings(unittest.TestCase):
++            ("src/main.rt", "runtime.next_input(), &mut |value|", "Ok(None), &mut |value|"),
++            ("src/main.rt", "self.apply(expr, &runtime, value, sink", "self.apply(expr, &runtime, &Value::Null, sink"),
++            ("src/main.rt", "specs.Trace (λ r x s.", "specs.Trace (λ r x other."),
++            ("src/tests.rt", "serial_records_with_shared_state", "unrelated_with_shared_state"),
++            (sc.SPECS, "visit h v (Ok tt) j", "visit h v (Ok tt) h"),
++            (sc.SPECS, "visit h v (Err e) k", "visit h v (Err e) h"),
++            (sc.SPECS, "Refines done stop result", "Refines [] stop result"),
++            (sc.SPECS, "Observed meaning score done stop before after", "⊥"),
++            (sc.BRIDGE, "hidden-eof", "unrelated-eof"),
++            (sc.BRIDGE, "hidden-failure", "unrelated-failure"),
++            (sc.BRIDGE, "trace.7 Bool partial truth-score", "unused Bool partial truth-score"),
++            (sc.BRIDGE, "fresh-suffix", "unrelated-suffix"),
++            (sc.BRIDGE, "tail.1 ≡ 4 → combined ≡ middle.1", "tail.1 ≡ 4 → combined ≡ 4"),
++            (sc.BRIDGE, "serial-observed meaning score done stop rows", "unrelated mean score done stop rows"),
++            (sc.REPLAY, r"true\ntrue\nfalse\nfalse\n", r"true\ntrue\ntrue\ntrue\n"),
++            (sc.REPLAY, r"2\nfalse\n0\n0\n", r"2\nfalse\n"),
++            (sc.SPECS, "result ≡ first xs", "result ≡ result"),
++            (sc.MODEL, "expand x ++ serial expand xs", "serial expand xs ++ expand x"),
++            (sc.BRIDGE, "let complete = trace-complete", "let complete = other"),
++            (sc.BRIDGE, "serial-resume meaning score (Ok v ∷ [])", "unused meaning score (Ok v ∷ [])"),
++            (sc.REPLAY, r"1\n1\n2\n2\n3\n3\n", r"1\n1\n1\n1\n3\n3\n"),
+@@ -206,0 +228,8 @@ class Bindings(unittest.TestCase):
++    def test_serial_contract_dependencies_are_compared(self):
++        sources = {p.relative_to(ROOT).as_posix(): p.read_bytes() for p in (ROOT / "src").rglob("*.rt")}
++        inputs = {p: (ROOT / p).read_bytes() for p in sc.INPUTS}
++        previous = sc.inventory(inputs, sources)
++        inputs[sc.SPECS] = inputs[sc.SPECS].replace(b"status score prior [] = prior", b"status score prior [] = 4")
++        with self.assertRaisesRegex(ValueError, "changed clause or model"):
++            sc.compare(previous, sc.inventory(inputs, sources))
++
+@@ -249,2 +278,2 @@ class Controls(unittest.TestCase):
+-        original = (ROOT / "src/eval.rt").read_text()
+-        validate(MUTANTS, original)
++        sources = {path: (ROOT / path).read_text() for path, _, _ in TARGETS.values()}
++        validate(MUTANTS, sources)
+@@ -256 +285 @@ class Controls(unittest.TestCase):
+-                validate([MUTANTS[0], duplicate], original)
++                validate([MUTANTS[0], duplicate], sources)
+@@ -261,0 +291 @@ class Controls(unittest.TestCase):
++            ("stream", "serial_records-records-preserved"),
+diff --git a/tests/semantic_mutations.py b/tests/semantic_mutations.py
+index 213336801db401824d999db9bafb6f56f9867230..bdc0426feb97d32dfa64b0575ee652b945e04d28 100644
+--- a/tests/semantic_mutations.py
++++ b/tests/semantic_mutations.py
+@@ -1 +1 @@
+-"""Require compilable evaluator faults to fail their own AnTT obligations.
++"""Require compilable production faults to fail their own AnTT obligations.
+@@ -16,4 +16,5 @@ TARGETS = {
+-    "identity": ("eval_leaf", "identity"),
+-    "empty": ("eval_leaf", "empty"),
+-    "comma": ("eval_comma", "comma"),
+-    "pipe": ("pipe_step", "dispatch"),
++    "identity": ("src/eval.rt", "eval-eval_leaf", "returns-clause-identity"),
++    "empty": ("src/eval.rt", "eval-eval_leaf", "returns-clause-empty"),
++    "comma": ("src/eval.rt", "eval-eval_comma", "returns-clause-comma"),
++    "pipe": ("src/eval.rt", "eval-pipe_step", "returns-clause-dispatch"),
++    "stream": ("src/main.rt", "serial_records", "records-preserved"),
+@@ -22,0 +24,2 @@ COMMA = "match visit((left, input)) {\n        Ok(()) => visit((right, input)),"
++COMMITTED = "Ok(()) => {}\n                Err(error) => break Err(error),"
++REPLAY = "if read(()).ok().flatten().is_some() { let _ = apply(&value); }"
+@@ -29,0 +33 @@ MUTANTS = [
++    ("stream", "replayed-record", COMMITTED, COMMITTED.replace("{}", "{ " + REPLAY + " }")),
+@@ -33 +37 @@ MUTANTS = [
+-def validate(controls, original):
++def validate(controls, sources):
+@@ -35 +39,2 @@ def validate(controls, original):
+-    for _, label, before, after in controls:
++    for kind, label, before, after in controls:
++        original = sources[TARGETS[kind][0]]
+@@ -37 +42 @@ def validate(controls, original):
+-            raise ValueError(f"review {label} against the current evaluator")
++            raise ValueError(f"review {label} against the current source")
+@@ -40 +45 @@ def validate(controls, original):
+-    if (not edits or len(edits) != len(controls) or original in edits.values()
++    if (not edits or len(edits) != len(controls) or set(sources.values()) & set(edits.values())
+@@ -49,2 +54,2 @@ def rejected(kind, bridge, exit_code, diagnosis):
+-    function, clause = TARGETS[kind]
+-    name = f"eval-{function}-returns-clause-{clause}"
++    _, function, obligation = TARGETS[kind]
++    name = f"{function}-{obligation}"
+@@ -61,0 +67,18 @@ def rejected(kind, bridge, exit_code, diagnosis):
++def replayed_record(project, env):
++    # Only the rejected mutant gets a disposable executable. Its compiled
++    # bodies must also demonstrate the claimed fault on both input paths.
++    from semantic_replay import stream_runs
++
++    rattle = "../rattle+/rattle"
++    library = ROOT / "bazel-bin/external/rattle+/library"
++    bodies = [library / dep / f"{dep}.rtb" for dep in ("core", "os", "access", "global", "alloc", "heap", "std")]
++    subprocess.run([rattle, "object", "--crate-name", "rjaq", "--threads", "2", "-O3", "--whole-program",
++                    "--output", "mutant.rts", "rjaq.rtb", *bodies], cwd=project, env=env, timeout=300, check=True)
++    subprocess.run([rattle, "link", "--unproved", "--crate-name", "rjaq", "--output", "mutant", "mutant.rts"],
++                   cwd=project, env=env, timeout=60, check=True)
++    for name, result in stream_runs(project / "mutant", "-ec", "(., .) | .", b"1\n2\n3\n"):
++        # The original also has six lines and status zero. Only the bytes differ.
++        if (result.returncode, result.stdout, result.stderr) != (0, b"1\n1\n1\n1\n3\n3\n", b""):
++            raise ValueError(f"missing committed-record replay on {name}: {result}")
++
++
+@@ -70 +93 @@ def run(work):
+-    for name in ("src", "proofs"):
++    for name in ("src", "proofs", "specs"):
+@@ -73,2 +96 @@ def run(work):
+-    source = project / "src/eval.rt"
+-    original = source.read_text()
++    sources = {name: (project / name).read_text() for name, _, _ in TARGETS.values()}
+@@ -82 +104 @@ def run(work):
+-    edits = validate(MUTANTS, original)
++    edits = validate(MUTANTS, sources)
+@@ -85,2 +107,2 @@ def run(work):
+-    def trial(function, text):
+-        source.write_text(text)
++    def trial(path, function, text):
++        (project / path).write_text(text)
+@@ -88 +110 @@ def run(work):
+-        return subprocess.run(["bash", "rjaq.dev", "--only", "eval-" + function],
++        return subprocess.run(["bash", "rjaq.dev", "--only", function],
+@@ -92,2 +114,2 @@ def run(work):
+-    for function in dict.fromkeys(TARGETS[k][0] for k, *_ in MUTANTS):
+-        result = trial(function, original)
++    for path, function in dict.fromkeys(TARGETS[k][:2] for k, *_ in MUTANTS):
++        result = trial(path, function, sources[path])
+@@ -97 +119 @@ def run(work):
+-            if TARGETS[kind][0] != function:
++            if TARGETS[kind][:2] != (path, function):
+@@ -99 +121 @@ def run(work):
+-            result = trial(function, edits[label])
++            result = trial(path, function, edits[label])
+@@ -101 +123,5 @@ def run(work):
+-            print(f"jq.{kind}/{label}", flush=True)
++            if kind == "stream":
++                replayed_record(project, env)
++            namespace = "jq" if path.startswith("src/eval") else "rjaq"
++            print(f"{namespace}.{kind}/{label}", flush=True)
++        (project / path).write_text(sources[path])
+diff --git a/tests/semantic_replay.py b/tests/semantic_replay.py
+index 55e9f04589a9b2644caf172df18c01731325ed3a..cad0f7adb55d3726fb236c4921282cedb1839153 100644
+--- a/tests/semantic_replay.py
++++ b/tests/semantic_replay.py
+@@ -2,0 +3 @@ import argparse
++import json
+@@ -5,0 +7 @@ import subprocess
++import tempfile
+@@ -55,0 +58,15 @@ CASES = {
++    "rjaq.stream": [
++        ("(., .) | .", b'true\nfalse\n', b'true\ntrue\nfalse\nfalse\n', "-ec", 1, b''),
++        ("(., .) | .", b'1\n2\n3\n', b'1\n1\n2\n2\n3\n3\n', "-ec", 0, b''),
++        ("if . == 0 then empty else . end", b'2\nfalse\n0\n0\n', b'2\nfalse\n', "-ec", 1, b''),
++        ("if . == 0 then empty else . end", b'false\n9\n0\n', b'false\n9\n', "-ec", 0, b''),
++        ("empty", b'1\n2\n', b'', "-ec", 4, b''),
++        ("(., .) | .", b'', b'', "-ec", 4, b''),
++        (".v, .v[]", b'{"v":[6,1]}\n{"v":4}\n[1,]\n', b'[6,1]\n6\n1\n4\n', "-ec", 5,
++         b'{"kind":"diagnostic","file":"<stdin>","category":"evaluation",'
++         b'"message":"cannot use 4 as iterable (array or object)","status":5}\n'),
++        (".v, .v[]", b'{"v":[6,1]}\n[1,]\n{"v":4}\n', b'[6,1]\n6\n1\n', "-ec", 5,
++         b'{"kind":"diagnostic","line":2,"byte":3,"file":"<stdin>","category":"input",'
++         b'"message":"input starting at line 2: expected JSON value at byte 3",'
++         b'"status":5,"code":"invalid_input"}\n'),
++    ],
+@@ -59 +76 @@ CASES = {
+-def run(program, options, query, data):
++def run(program, options, query, data, files=(), cwd=None):
+@@ -61 +78 @@ def run(program, options, query, data):
+-        [program, *options, query], input=data, capture_output=True, timeout=10,
++        [program, *options, query, *files], input=data, capture_output=True, timeout=10, cwd=cwd,
+@@ -65,0 +83,14 @@ def run(program, options, query, data):
++def stream_runs(program, option, query, data):
++    # Exercise both readers on the regular records path. A planner shortcut
++    # could preserve these bytes while bypassing the loop under test.
++    with tempfile.TemporaryDirectory() as root:
++        filename = "rows.jsonl"
++        (Path(root) / filename).write_bytes(data)
++        for name, files, stdin in (("<stdin>", (), data), (filename, (filename,), b"")):
++            flags = [option, "--json-errors"]
++            explain = run(program, ["--explain", *flags], query, stdin, files, root)
++            if explain.returncode or explain.stderr or json.loads(explain.stdout)["plan"] != "records":
++                raise ValueError(f"expected records for {query!r} on {name}: {explain}")
++            yield name, run(program, flags, query, stdin, files, root)
++
++
+@@ -72,4 +103,7 @@ def check(program, rule):
+-        result = run(program, [option], query, source)
+-        if (result.returncode, result.stdout, result.stderr) != (code, expected, errors):
+-            raise ValueError(f"{rule} failed {option} {query!r} on {source!r}, got "
+-                             f"{result.returncode}, {result.stdout!r}, {result.stderr!r}")
++        results = (stream_runs(program, option, query, source) if rule == "rjaq.stream" else
++                   [("<stdin>", run(program, [option], query, source))])
++        for name, result in results:
++            diagnostic = errors.replace(b"<stdin>", name.encode())
++            if (result.returncode, result.stdout, result.stderr) != (code, expected, diagnostic):
++                raise ValueError(f"{rule} failed {option} {query!r} on {name} {source!r}, got "
++                                 f"{result.returncode}, {result.stdout!r}, {result.stderr!r}")
+diff --git a/tests/stable_report_checks.py b/tests/stable_report_checks.py
+index 6107160dc8f700ab7594051ba543a595a2178408..c6a4ceb6893a11684eac67fb15c402f1f7882b63 100644
+--- a/tests/stable_report_checks.py
++++ b/tests/stable_report_checks.py
+@@ -101 +101 @@ class DisplayChecks(unittest.TestCase):
+-        for folder in ("scripts", "docs", "src", "tests", "proofs", "Formula", "examples", ".github", "paper"):
++        for folder in ("scripts", "docs", "src", "tests", "proofs", "specs", "Formula", "examples", ".github", "paper"):
