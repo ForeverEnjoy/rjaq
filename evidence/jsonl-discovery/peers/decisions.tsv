@@ -1,0 +1,34 @@
+rjaq	Verify the release asset against the formula. Use this as a CLI control for all four files.	正式版二进制与配方摘要一致，四份文件都作为命令行对照。
+jq	Check one scalar per input in source order. Keep exact stream checks.	每个输入输出一个标量，保留顺序并核对两个输出流。
+jaq	Run the release with the pinned loader and the same filter. Keep integer and string cases.	使用固定加载器执行正式版及相同过滤器，保留整数和字符串两类输入。
+gojq	Check the independent evaluator with the same arguments. Require both large-field cases.	按相同参数运行独立求值器，同时核对大字段被保留和被丢弃的情形。
+qj	Verify loader dependencies and the full scalar stream. Keep the same file interface.	复核加载库和所有标量输出，保留相同文件接口。
+sjq	Check SIMD projection on ordered rows. Measure valid inputs independently of malformed-tail semantics.	核对 SIMD 提取值及顺序。合法输入测量与错误尾部语义分开。
+zq	Require byte equality on all four files. Limit the conclusion to this query.	四份材料均按字节核对，结论仅限本次查询。
+qq	Unpack the JSONL array. The scanner rejected both files containing 128 KiB fields.	对 JSONL 数组逐项取值。含 128 KiB 字段的两份输入均因扫描器长度限制被拒绝。
+tq	Decode as JSONL. Exclude the short-row timeout and retain the three exact outputs.	按 JSONL 解码。短记录用例超时，保留其余三份精确匹配的输出。
+fq	Use the JSONL decoder and iterate its array. This avoids the pilot timeout on short rows.	使用内置 JSONL 解码器后逐项取值，解决先导试验的短记录超时。
+yq	Request compact JSON from the JSON reader. Check document separators explicitly.	指定 JSON 读取和紧凑 JSON 输出，核对记录分隔符。
+fx	Use the strict JavaScript reducer with JSON serialization to preserve quotes on strings.	以严格 JavaScript 表达式序列化结果，保留字符串引号。
+jello	Stream a Python projection over input records. Verify final newlines for both scalar types.	用 Python 生成器逐条提取字段，两种标量都核验最后一个换行。
+mlr	Print JSON-encoded fields in the JSONL reader. This preserves quoted strings.	读取 JSONL 并打印 JSON 编码后的字段，保留字符串双引号。
+polars	Project one column. Headerless CSV quoting matches these integers and letters. It has different escaping rules for other strings.	提取单列并去表头。CSV 引号规则在本组整数和英文字母上匹配，其他字符串的转义规则可能不同。
+duckdb	Use a single SQL thread and to_json on the selected column. Check row order.	限定单线程 SQL，以 to_json 输出所选列并核对顺序。
+qsv	The SQL projection included a CSV header. Keep the original output and exclude all four.	SQL 投影包含 CSV 表头，保留原始结果，四份均不计时。
+dsq	The native SQL query returned an array of objects. Exclude the wrapped results.	SQL 查询返回对象数组，排除带额外封装的结果。
+sq	Use json_quote in a single text column. Native CSV had lost quotes around the selected strings.	对单列文本使用 json_quote，修正先导 CSV 输出缺失字符串引号的问题。
+trdsql	Raw SQL output preserved integers and stripped string quotes. Time the integer cases only.	SQL 原始输出保留整数，但去掉字符串引号，仅计时整数用例。
+logq	Use one scan thread. CSV omitted JSON quotes on strings. Keep the integer cases.	限定一个扫描线程。CSV 输出缺少 JSON 字符串引号，保留整数用例。
+jsift	TSV selected the requested column. Its unquoted string output excludes the large selected field.	TSV 提取目标列，字符串未加引号，排除选中大字段的用例。
+super	Emit each selected value as JSON and check the full output order.	逐项输出选中的 JSON 值并核对完整顺序。
+jg	Use the machine-readable JSONL path selection without label or color bytes.	使用机器可读的 JSONL 路径提取方式，核对无标签和色彩字节。
+jdx	The noninteractive NDJSON query emitted input objects without the last LF. Exclude all four.	非交互 NDJSON 查询输出输入对象且缺少最后一个换行，四份均排除。
+jql	Use the line reader and inline JSON selector. Limit its scope to one value per line.	用逐行读取器和内联 JSON 选择器，范围限于每行一个值。
+jp	Direct file projection produced one null on each input. Exclude this single-document path.	直接对文件投影时每份材料只输出一个 null，排除该单文档路径。
+jj	The stream selector produced one array. Keep its framing visible and exclude all four.	流选择器输出一个数组，保留分帧差异，四份均排除。
+dasel	Compact JSON still contained extra blank lines. Exclude the four nonmatching streams.	紧凑 JSON 输出仍含额外空行，排除四份不匹配的结果。
+nu	Read strict JSON objects and print one serialized value per row. Joining alone omitted the final LF.	严格逐行读取 JSON 对象，逐条打印序列化结果。仅拼接会缺少最后的换行。
+jonq	Use raw projection for scalar output. Keep the two exact cases and retain the two chunk-limit errors.	使用原始标量投影。保留两份匹配结果，并记录另外两份分块限制错误。
+flatjsonl	The raw-key reader logged progress even at verbosity zero and omitted string quotes. Require empty stderr.	原始字段读取器在详细级别零仍输出进度，还缺少字符串引号。要求标准错误流为空。
+ndjson-map	Use the published NDJSON map command with d.n on regular-file stdin. Retain this additional streaming control.	在标准输入重定向到普通文件时使用 d.n，作为新增的流式处理对照。
+jsonfilter	Use the published key selector and check each scalar including the final LF. Keep this additional stream parser.	按键名提取，核对每个标量及最后的换行，作为新增的流式解析对照。

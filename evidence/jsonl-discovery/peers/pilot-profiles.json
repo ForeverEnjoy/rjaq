@@ -1,0 +1,320 @@
+{
+  "rjaq": {
+    "args": [
+      "-c",
+      ".n",
+      "{file}"
+    ],
+    "group": "identical"
+  },
+  "jq": {
+    "args": [
+      "-c",
+      ".n",
+      "{file}"
+    ],
+    "group": "identical"
+  },
+  "jaq": {
+    "args": [
+      "-c",
+      ".n",
+      "{file}"
+    ],
+    "group": "identical"
+  },
+  "gojq": {
+    "args": [
+      "-c",
+      ".n",
+      "{file}"
+    ],
+    "group": "identical"
+  },
+  "qj": {
+    "args": [
+      "-c",
+      ".n",
+      "{file}"
+    ],
+    "group": "identical"
+  },
+  "sjq": {
+    "args": [
+      "-c",
+      ".n",
+      "{file}"
+    ],
+    "group": "identical"
+  },
+  "zq": {
+    "args": [
+      "-c",
+      ".n",
+      "{file}"
+    ],
+    "group": "identical"
+  },
+  "qq": {
+    "args": [
+      "-i",
+      "jsonl",
+      "-c",
+      ".[] | .n",
+      "{file}"
+    ],
+    "group": "native-file"
+  },
+  "tq": {
+    "args": [
+      "-i",
+      "jsonl",
+      "-c",
+      ".n",
+      "{file}"
+    ],
+    "group": "native-file"
+  },
+  "fq": {
+    "args": [
+      "-c",
+      "-n",
+      "-R",
+      "inputs | fromjson | .n",
+      "{file}"
+    ],
+    "group": "native-file"
+  },
+  "yq": {
+    "args": [
+      "-p=json",
+      "-o=json",
+      "-I=0",
+      ".n",
+      "{file}"
+    ],
+    "group": "native-file"
+  },
+  "fx": {
+    "args": [
+      "--strict",
+      "{file}",
+      "x => JSON.stringify(x.n)"
+    ],
+    "group": "native-file"
+  },
+  "jello": {
+    "args": [
+      "-Scl",
+      "(x.n for x in _)",
+      "-f",
+      "{file}"
+    ],
+    "group": "native-file"
+  },
+  "mlr": {
+    "args": [
+      "--ijsonl",
+      "put",
+      "-q",
+      "print json_stringify($n)",
+      "{file}"
+    ],
+    "group": "native-file"
+  },
+  "polars": {
+    "args": [
+      "-c",
+      "import sys; sys.path.insert(0,sys.argv[1]); import polars as pl; pl.scan_ndjson(sys.argv[2],credential_provider=None).select(\"n\").collect(engine=\"streaming\").write_csv(sys.stdout,include_header=False,quote_style=\"non_numeric\")",
+      "{polars_root}",
+      "{file}"
+    ],
+    "group": "native-file"
+  },
+  "duckdb": {
+    "args": [
+      "-batch",
+      "-noheader",
+      "-list",
+      ":memory:",
+      "-c",
+      "SET threads=1; SELECT to_json(n) FROM read_ndjson('{file}')"
+    ],
+    "group": "native-file"
+  },
+  "qsv": {
+    "args": [
+      "sqlp",
+      "SKIP_INPUT",
+      "SELECT n FROM read_ndjson('{file}')",
+      "--format",
+      "csv",
+      "--streaming",
+      "--quiet"
+    ],
+    "group": "native-file"
+  },
+  "dsq": {
+    "args": [
+      "{file}",
+      "SELECT n FROM {}"
+    ],
+    "group": "native-file"
+  },
+  "sq": {
+    "args": [
+      "sql",
+      "--csv",
+      "--no-header",
+      "SELECT n FROM data"
+    ],
+    "group": "native-stdin"
+  },
+  "trdsql": {
+    "args": [
+      "-ijson",
+      "-oraw",
+      "SELECT n FROM `{file}`"
+    ],
+    "group": "native-file"
+  },
+  "logq": {
+    "args": [
+      "query",
+      "SELECT n FROM it",
+      "--table",
+      "it:jsonl={file}",
+      "--output",
+      "csv",
+      "--threads",
+      "1"
+    ],
+    "group": "native-file"
+  },
+  "jsift": {
+    "args": [
+      "--file",
+      "{file}",
+      "--format",
+      "tsv",
+      "SELECT",
+      "n"
+    ],
+    "group": "native-file"
+  },
+  "super": {
+    "args": [
+      "-i",
+      "json",
+      "-j",
+      "-c",
+      "values n",
+      "{file}"
+    ],
+    "group": "native-file"
+  },
+  "jg": {
+    "args": [
+      "--porcelain",
+      "-f",
+      "jsonl",
+      "[*].n",
+      "{file}"
+    ],
+    "group": "native-file"
+  },
+  "jdx": {
+    "args": [
+      "--non-interactive",
+      "-i",
+      "ndjson",
+      "-o",
+      "ndjson",
+      "-Q",
+      ".[*].n",
+      "{file}"
+    ],
+    "group": "native-file"
+  },
+  "jql": {
+    "args": [
+      "-s",
+      "-i",
+      "\"n\"",
+      "{file}"
+    ],
+    "group": "native-file"
+  },
+  "jp": {
+    "args": [
+      "-c",
+      "-f",
+      "{file}",
+      "[].n"
+    ],
+    "group": "native-file"
+  },
+  "jj": {
+    "args": [
+      "-n",
+      "-i",
+      "{file}",
+      "..#.n"
+    ],
+    "group": "native-file"
+  },
+  "dasel": {
+    "args": [
+      "-i",
+      "json",
+      "-o",
+      "json",
+      "--compact",
+      "n"
+    ],
+    "group": "native-stdin"
+  },
+  "nu": {
+    "args": [
+      "--no-config-file",
+      "--commands",
+      "open --raw {file} | from json --objects --strict | each {|r| $r.n | to json --raw } | str join (char nl)"
+    ],
+    "group": "native-file"
+  },
+  "jonq": {
+    "args": [
+      "{file}",
+      "select n",
+      "--ndjson",
+      "--format",
+      "jsonl"
+    ],
+    "group": "native-file"
+  },
+  "flatjsonl": {
+    "args": [
+      "-input",
+      "{file}",
+      "-raw",
+      "/dev/stdout",
+      "-get-key",
+      ".n",
+      "-verbosity",
+      "0"
+    ],
+    "group": "native-file"
+  },
+  "ndjson-map": {
+    "args": [
+      "d.n"
+    ],
+    "group": "native-stdin"
+  },
+  "jsonfilter": {
+    "args": [
+      "n"
+    ],
+    "group": "native-stdin"
+  }
+}

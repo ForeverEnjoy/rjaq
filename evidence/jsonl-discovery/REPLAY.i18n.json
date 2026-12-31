@@ -1,0 +1,30 @@
+[
+  {
+    "path": [],
+    "en": "72892d687a6cf1fe16af26eb98e682f4512df1eed69389c685c4f96efe6122de",
+    "zh-CN": "72892d687a6cf1fe16af26eb98e682f4512df1eed69389c685c4f96efe6122de"
+  },
+  {
+    "path": [
+      "Reproduce the range measurements [1]"
+    ],
+    "en": "c05a0a52107c60a9beb88fede27dcf6cf7d4b3b61efcb89bdaf9e66131ce24ef",
+    "zh-CN": "7acf43d0a9b1156960af99a799dbff25aeec3aca5b68e6514de1bc5e3fcf248c"
+  },
+  {
+    "path": [
+      "Reproduce the range measurements [1]",
+      "Check the saved observations offline [1]"
+    ],
+    "en": "943fa295c2a98b5c826ded024dba00897c53bd0a4df3727b169f9085c0cd5445",
+    "zh-CN": "d6dc0c1bfdd2968a308a88f86f8bd4bc4ae3db14e4da8e2a35874c9c25e0dacb"
+  },
+  {
+    "path": [
+      "Reproduce the range measurements [1]",
+      "Rebuild and remeasure [1]"
+    ],
+    "en": "1acf84b5bb26052198e0d5f4f4a28d890f7c3d4a40749fd938aaae4457227cbd",
+    "zh-CN": "0bc0bdf90767deb1597fdddbdfeba9863cbe92c86e4ffaae4f7f927628fc11e7"
+  }
+]

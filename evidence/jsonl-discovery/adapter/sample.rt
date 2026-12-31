@@ -1,0 +1,6 @@
+
+impl<R: Read + Drop> JsonRanges<R> {
+    pub(crate) fn sample(&mut self, counts: &mut crate::probe::Counts) {
+        // GET_COUNTS
+    }
+}

@@ -1,0 +1,57 @@
+{
+  "pilot": {
+    "rows": 136,
+    "streams": 272,
+    "forms": {
+      "exact": 92,
+      "line too long": 2,
+      "prefix before timeout": 2,
+      "CSV with header": 4,
+      "array of objects": 4,
+      "unquoted string": 4,
+      "input objects without last LF": 4,
+      "single null": 4,
+      "one array": 4,
+      "extra blank lines": 4,
+      "missing last LF": 4,
+      "chunk limit": 2,
+      "one object per line": 2,
+      "progress stderr": 3,
+      "progress stderr and unquoted string": 1
+    }
+  },
+  "interrupted": {
+    "rows": 32,
+    "streams": 64,
+    "forms": {
+      "exact": 30,
+      "line too long": 2
+    }
+  },
+  "probes": {
+    "rows": 136,
+    "streams": 272,
+    "forms": {
+      "exact": 100,
+      "line too long": 2,
+      "prefix before timeout": 1,
+      "CSV with header": 4,
+      "array of objects": 4,
+      "unquoted string": 3,
+      "input objects without last LF": 4,
+      "single null": 4,
+      "one array": 4,
+      "extra blank lines": 4,
+      "chunk limit": 2,
+      "progress stderr": 3,
+      "progress stderr and unquoted string": 1
+    }
+  },
+  "samples": {
+    "rows": 600,
+    "streams": 1200,
+    "forms": {
+      "exact": 600
+    }
+  }
+}

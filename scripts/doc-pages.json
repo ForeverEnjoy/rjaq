@@ -36,6 +36,11 @@
     "docs/scripting.md",
     "docs/stable-comparison.md",
     "docs/translation-glossary.md",
+    "evidence/jsonl-discovery/README.md",
+    "evidence/jsonl-discovery/REPLAY.md",
+    "evidence/jsonl-discovery/adapter/README.md",
+    "evidence/jsonl-discovery/peers/README.md",
+    "evidence/jsonl-discovery/peers/comparison.md",
     "tests/jsonl_order.md",
     "tests/upstream/README.md"
   ],

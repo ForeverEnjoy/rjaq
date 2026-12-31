@@ -1,0 +1,179 @@
+// Offline range-discovery adapter. The production reader always decides the boundaries.
+use crate::{Diagnostic, Failure, FileResults, InputLog, Options, Program, Runtime, Value};
+use crate::{io_error, json, planner};
+use crate::json::ranges::{JsonRanges, Step};
+use std::fs::File;
+use std::io::{self, BufReader, BufWriter, Read, Write};
+
+#[derive(Drop)]
+struct Source {
+    input: File,
+    width: usize,
+}
+
+impl Read for Source {
+    #[unconfined]
+    fn read(&mut self, bytes: &mut [u8]) -> io::Result<usize> {
+        if self.width == 0 { return self.input.read(bytes); }
+        let n = self.width.min(bytes.len());
+        let part = bytes.get_mut(..n).ok_or_else(|| io::Error::other("bad probe width"))?;
+        self.input.read(part)
+    }
+}
+
+#[derive(Default, Drop)]
+pub(crate) struct Request {
+    mode: String,
+    stats: String,
+    trace: Option<BufWriter<File>>,
+    window: usize,
+    width: usize,
+    input_bytes: u64,
+    ready: usize,
+    committed: usize,
+    committed_end: usize,
+    range_bytes: usize,
+    largest: usize,
+    evaluated: usize,
+    serial_rows: usize,
+    fallback: bool,
+    discovery: Counts,
+    evaluation: Counts,
+    serial: Counts,
+}
+
+impl Request {
+    #[unconfined]
+    pub(crate) fn parse(opts: &mut Options) -> Self {
+        let mut args = std::env::args_os();
+        args.next();
+        let mut next = || args.next().and_then(|s| s.into_string().ok());
+        let mut req = Self::default();
+        req.mode = next().expect("discover|evaluate|serial");
+        assert!(matches!(req.mode.as_str(), "discover" | "evaluate" | "serial"));
+        let path = next().expect("input file");
+        req.window = next().and_then(|s| s.parse::<usize>().ok()).expect("window bytes");
+        req.stats = next().expect("stats path or -");
+        let trace = next().unwrap_or_else(|| "-".to_string());
+        req.width = next().map_or(0, |s| s.parse::<usize>().expect("read width"));
+        assert!(next().is_none());
+        assert!(path != req.stats && path != trace && (trace == "-" || trace != req.stats));
+        if trace != "-" {
+            req.trace = Some(BufWriter::new(File::create(&trace).expect("trace file")));
+        }
+        opts.compact = true;
+        opts.json_errors = true;
+        opts.filter = Some(".n".to_string());
+        opts.files = vec![path];
+        req
+    }
+
+    #[unconfined]
+    pub(crate) fn save(&mut self) {
+        if let Some(out) = &mut self.trace { out.flush().expect("trace flush"); }
+        if self.stats == "-" { return; }
+        let mut out = File::create(&self.stats).expect("stats file");
+        write!(out, "{{\"mode\":\"{}\",\"window\":{},\"width\":{},\"input_bytes\":{},",
+               self.mode, self.window, self.width, self.input_bytes).expect("stats header");
+        write!(out, "\"ready\":{},\"committed\":{},\"committed_end\":{},\"range_bytes\":{},\"largest\":{},",
+               self.ready, self.committed, self.committed_end, self.range_bytes, self.largest).expect("range stats");
+        write!(out, "\"evaluated\":{},\"serial_rows\":{},\"fallback\":{},",
+               self.evaluated, self.serial_rows, self.fallback).expect("evaluation stats");
+        writeln!(out, "\"discovery\":{},\"evaluation\":{},\"serial\":{}}}",
+                 self.discovery.json(), self.evaluation.json(), self.serial.json()).expect("reader stats");
+    }
+
+    #[unconfined]
+    pub(crate) fn run(&mut self, program: &Program, opts: &Options, out: &mut dyn Write,
+                      report: &mut Diagnostic) -> Result<i32, Failure> {
+        let [path] = opts.files.as_slice() else { return Err((2, "expected one input".to_string())); };
+        let mut results = FileResults::new(None);
+        let mut read = || {
+            let input = File::open(path).map_err(io_error)?;
+            let meta = input.metadata().map_err(io_error)?;
+            if !meta.is_file() { return Err((2, "expected a regular file".to_string())); }
+            self.input_bytes = meta.len();
+            let file = program.checked_plan(path, opts, report)?;
+            let planner::Plan::Regular { input: planner::Input::Path(keys), batch } = file.plan
+                else { return Err((2, "expected the path plan".to_string())); };
+            if file.format != "json" { return Err((2, "expected JSON".to_string())); }
+            report.file = Some(path.to_string());
+            report.input = InputLog::enabled();
+            let mut runtime = Runtime::new(file.vars, Vec::new());
+            runtime.printer = Some(program.printer.clone());
+            runtime.input_log = report.input.clone();
+            let data = Source { input, width: self.width };
+            let mut drive = |sink: &mut dyn Write| {
+                let mut apply = |row: &Value| {
+                    program.apply(&program.expr, &runtime, row, sink, &mut results, batch)
+                };
+                self.drive(data, &keys, report, &mut apply)
+            };
+            if batch { drive(&mut BufWriter::new(out)) } else { drive(out) }
+        };
+        read().map_err(|e| results.error(Some(path), opts, report, e))
+    }
+
+    #[unconfined]
+    fn drive(&mut self, data: Source, keys: &[Value], report: &Diagnostic,
+             apply: &mut (dyn FnMut(&Value) -> Result<usize, Failure> + Drop + std::marker::Unconditional))
+        -> Result<i32, Failure>
+    {
+        if self.mode == "serial" {
+            return self.tail(json::Stream::new(BufReader::new(data)), keys, report, apply);
+        }
+        let mut ranges = JsonRanges::new(data, self.window, 1);
+        let mut scan = || {
+            loop {
+                match ranges.next() {
+                    Step::Ready(row) => {
+                        self.ready = row.number;
+                        let n = row.end.saturating_sub(row.start);
+                        self.range_bytes = self.range_bytes.saturating_add(n);
+                        self.largest = self.largest.max(n);
+                        if let Some(out) = &mut self.trace {
+                            writeln!(out, "{}\t{}\t{}", row.number, row.start, row.end).map_err(io_error)?;
+                        }
+                        if self.mode == "evaluate" {
+                            let bytes = ranges.bytes(row.number).ok_or((5, "lost ready range".to_string()))?;
+                            let value = json::probe_path(bytes, keys, &mut self.evaluation)
+                                .map_err(|message| (5, message))?;
+                            apply(&value)?;
+                            self.evaluated = self.evaluated.saturating_add(1);
+                        }
+                        if !ranges.commit(row.number) { return Err((5, "range commit failed".to_string())); }
+                        self.committed = row.number;
+                        self.committed_end = row.end;
+                    }
+                    Step::End => return Ok(false),
+                    Step::Serial => return Ok(true),
+                    Step::Full => return Err((5, "range stayed full after commit".to_string())),
+                }
+            }
+        };
+        let result = scan();
+        ranges.sample(&mut self.discovery);
+        self.fallback = result?;
+        if !self.fallback { return Ok(0); }
+        if self.mode == "discover" { return Err((42, String::new())); }
+        self.tail(ranges.into_serial(), keys, report, apply)
+    }
+
+    #[unconfined]
+    fn tail<R: Read + Drop>(&mut self, mut stream: json::Stream<R>, keys: &[Value], report: &Diagnostic,
+            apply: &mut (dyn FnMut(&Value) -> Result<usize, Failure> + Drop + std::marker::Unconditional))
+        -> Result<i32, Failure>
+    {
+        stream.diagnostics = report.input.clone();
+        let mut run = || {
+            while let Some(row) = stream.read_path(keys)? {
+                apply(&row)?;
+                self.serial_rows = self.serial_rows.saturating_add(1);
+            }
+            Ok(0)
+        };
+        let result = run();
+        stream.sample(&mut self.serial);
+        result
+    }
+}

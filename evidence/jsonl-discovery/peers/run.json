@@ -1,0 +1,445 @@
+{
+  "started": "2026-12-31T09:17:26.573717+00:00",
+  "probed": "2026-12-31T09:20:46.598713+00:00",
+  "finished": "2026-12-31T09:27:59.848656+00:00",
+  "cpu": 46,
+  "cpu_model": "AMD EPYC 7K83 64-Core Processor",
+  "system": "Linux",
+  "kernel": "5.4.119-19.0009.40",
+  "architecture": "x86_64",
+  "python": "3.13.5",
+  "env": {
+    "PATH": "/usr/bin:/bin",
+    "USER": "bench",
+    "LC_ALL": "C.UTF-8",
+    "TZ": "UTC",
+    "NO_COLOR": "1",
+    "QSV_NO_UPDATE": "1",
+    "QSV_NO_NEWS": "1",
+    "POLARS_MAX_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "GOMAXPROCS": "1",
+    "RAYON_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "limits": {
+    "max_kib": 4194304,
+    "max_ns": 120000000000
+  },
+  "seed": 711,
+  "gnu_time": "8f691f006f1e922e59889531a641409df3652f95095bf492191dfac1c61c57ab",
+  "versions": {
+    "jq": "jq-1.8.2",
+    "qj": "qj 0.3.0",
+    "gojq": "gojq 0.12.21 (rev: d12562d/go1.27.4)",
+    "jaq": "jaq 3.3.0",
+    "sjq": "sjq 0.4.1 (simdjson 5.3.0)",
+    "zq": "zq 0.2.3",
+    "mlr": "mlr 6.25.0",
+    "yq": "yq (https://github.com/mikefarah/yq/) version v4.55.1",
+    "fx": "40.0.2",
+    "jql": "jql 9.0.6",
+    "dasel": "3.12.1",
+    "jg": "jg 0.11.0",
+    "jj": "jj - JSON Stream Editor 1.9.2",
+    "jp": "jp version 0.2.1",
+    "qq": "qq version v0.6.0",
+    "fq": "0.18.0 (linux amd64 go1.27.0)",
+    "duckdb": "v2.0.1 (Cyanoptera) 8d78114e90",
+    "tq": "tq 0.5.0 (TOON v4.4; jq target 1.8.x; revision unknown)",
+    "qsv": "qsv 30.0.0-jemalloc+bgthread-apply",
+    "jello": "jello:  Version: 2.2.0\n        Python Version: 3.14.8",
+    "trdsql": "trdsql version v1.2.3",
+    "jsift": "jsift v3.1.0",
+    "dsq": "dsq v0.23.0",
+    "super": "Version: v0.6.0",
+    "logq": "logq 0.6.1",
+    "jdx": "jdx 0.2.0",
+    "sq": "sq v0.61.0",
+    "rjaq": "rjaq 0.19.0",
+    "polars": "2.2.0",
+    "nu": "0.118.0",
+    "jonq": "jonq 0.3.4",
+    "flatjsonl": "v0.10.8",
+    "ndjson-map": "0.3.1",
+    "jsonfilter": "1.1.2"
+  },
+  "commands": {
+    "rjaq": {
+      "args": [
+        "-c",
+        ".n",
+        "{file}"
+      ],
+      "group": "identical"
+    },
+    "jq": {
+      "args": [
+        "-c",
+        ".n",
+        "{file}"
+      ],
+      "group": "identical"
+    },
+    "jaq": {
+      "args": [
+        "-c",
+        ".n",
+        "{file}"
+      ],
+      "group": "identical"
+    },
+    "gojq": {
+      "args": [
+        "-c",
+        ".n",
+        "{file}"
+      ],
+      "group": "identical"
+    },
+    "qj": {
+      "args": [
+        "-c",
+        ".n",
+        "{file}"
+      ],
+      "group": "identical"
+    },
+    "sjq": {
+      "args": [
+        "-c",
+        ".n",
+        "{file}"
+      ],
+      "group": "identical"
+    },
+    "zq": {
+      "args": [
+        "-c",
+        ".n",
+        "{file}"
+      ],
+      "group": "identical"
+    },
+    "qq": {
+      "args": [
+        "-i",
+        "jsonl",
+        "-c",
+        ".[] | .n",
+        "{file}"
+      ],
+      "group": "native-file"
+    },
+    "tq": {
+      "args": [
+        "-i",
+        "jsonl",
+        "-c",
+        ".n",
+        "{file}"
+      ],
+      "group": "native-file"
+    },
+    "fq": {
+      "args": [
+        "-c",
+        "-d",
+        "jsonl",
+        ".[] | .n",
+        "{file}"
+      ],
+      "group": "native-file"
+    },
+    "yq": {
+      "args": [
+        "-p=json",
+        "-o=json",
+        "-I=0",
+        ".n",
+        "{file}"
+      ],
+      "group": "native-file"
+    },
+    "fx": {
+      "args": [
+        "--strict",
+        "{file}",
+        "x => JSON.stringify(x.n)"
+      ],
+      "group": "native-file"
+    },
+    "jello": {
+      "args": [
+        "-Scl",
+        "(x.n for x in _)",
+        "-f",
+        "{file}"
+      ],
+      "group": "native-file"
+    },
+    "mlr": {
+      "args": [
+        "--ijsonl",
+        "put",
+        "-q",
+        "print json_stringify($n)",
+        "{file}"
+      ],
+      "group": "native-file"
+    },
+    "polars": {
+      "args": [
+        "-c",
+        "import sys; sys.path.insert(0,sys.argv[1]); import polars as pl; pl.scan_ndjson(sys.argv[2],credential_provider=None).select(\"n\").collect(engine=\"streaming\").write_csv(sys.stdout,include_header=False,quote_style=\"non_numeric\")",
+        "{polars_root}",
+        "{file}"
+      ],
+      "group": "native-file"
+    },
+    "duckdb": {
+      "args": [
+        "-batch",
+        "-noheader",
+        "-list",
+        ":memory:",
+        "-c",
+        "SET threads=1; SELECT to_json(n) FROM read_ndjson('{file}')"
+      ],
+      "group": "native-file"
+    },
+    "qsv": {
+      "args": [
+        "sqlp",
+        "SKIP_INPUT",
+        "SELECT n FROM read_ndjson('{file}')",
+        "--format",
+        "csv",
+        "--streaming",
+        "--quiet"
+      ],
+      "group": "native-file"
+    },
+    "dsq": {
+      "args": [
+        "{file}",
+        "SELECT n FROM {}"
+      ],
+      "group": "native-file"
+    },
+    "sq": {
+      "args": [
+        "sql",
+        "--text",
+        "--no-header",
+        "SELECT json_quote(n) FROM data"
+      ],
+      "group": "native-stdin"
+    },
+    "trdsql": {
+      "args": [
+        "-ijson",
+        "-oraw",
+        "SELECT n FROM `{file}`"
+      ],
+      "group": "native-file"
+    },
+    "logq": {
+      "args": [
+        "query",
+        "SELECT n FROM it",
+        "--table",
+        "it:jsonl={file}",
+        "--output",
+        "csv",
+        "--threads",
+        "1"
+      ],
+      "group": "native-file"
+    },
+    "jsift": {
+      "args": [
+        "--file",
+        "{file}",
+        "--format",
+        "tsv",
+        "SELECT",
+        "n"
+      ],
+      "group": "native-file"
+    },
+    "super": {
+      "args": [
+        "-i",
+        "json",
+        "-j",
+        "-c",
+        "values n",
+        "{file}"
+      ],
+      "group": "native-file"
+    },
+    "jg": {
+      "args": [
+        "--porcelain",
+        "-f",
+        "jsonl",
+        "[*].n",
+        "{file}"
+      ],
+      "group": "native-file"
+    },
+    "jdx": {
+      "args": [
+        "--non-interactive",
+        "-i",
+        "ndjson",
+        "-o",
+        "ndjson",
+        "-Q",
+        ".[*].n",
+        "{file}"
+      ],
+      "group": "native-file"
+    },
+    "jql": {
+      "args": [
+        "-s",
+        "-i",
+        "\"n\"",
+        "{file}"
+      ],
+      "group": "native-file"
+    },
+    "jp": {
+      "args": [
+        "-c",
+        "-f",
+        "{file}",
+        "[].n"
+      ],
+      "group": "native-file"
+    },
+    "jj": {
+      "args": [
+        "-n",
+        "-i",
+        "{file}",
+        "..#.n"
+      ],
+      "group": "native-file"
+    },
+    "dasel": {
+      "args": [
+        "-i",
+        "json",
+        "-o",
+        "json",
+        "--compact",
+        "n"
+      ],
+      "group": "native-stdin"
+    },
+    "nu": {
+      "args": [
+        "--no-config-file",
+        "--commands",
+        "open --raw {file} | from json --objects --strict | each {|r| $r.n | to json --raw | print } | ignore"
+      ],
+      "group": "native-file"
+    },
+    "jonq": {
+      "args": [
+        "{file}",
+        "select n",
+        "--ndjson",
+        "-r"
+      ],
+      "group": "native-file"
+    },
+    "flatjsonl": {
+      "args": [
+        "-input",
+        "{file}",
+        "-raw",
+        "/dev/stdout",
+        "-get-key",
+        ".n",
+        "-verbosity",
+        "0"
+      ],
+      "group": "native-file"
+    },
+    "ndjson-map": {
+      "args": [
+        "d.n"
+      ],
+      "group": "native-stdin"
+    },
+    "jsonfilter": {
+      "args": [
+        "n"
+      ],
+      "group": "native-stdin"
+    }
+  },
+  "inputs": {
+    "small": {
+      "rows": 196608,
+      "input": {
+        "bytes": 3624442,
+        "sha256": "a240ca4808fef01d85a95cd4a912cfa6d51d3e463bc0617c0a321a3227043285"
+      },
+      "output": {
+        "bytes": 1265146,
+        "sha256": "aaad3995fa7c43e68b1a5879da3715e1eef675bebcd9d1be50aeeb284c1d41a0"
+      }
+    },
+    "discarded": {
+      "rows": 32,
+      "input": {
+        "bytes": 4194902,
+        "sha256": "1874f6910fd9755300a736841cfd6b1cd933c07eeca5cc45db887a118e449198"
+      },
+      "output": {
+        "bytes": 86,
+        "sha256": "5537515ad91ab0ec7c8d3a1f84a7cc81006a1ad7c3d9f24b7d0b2ec0b2261222"
+      }
+    },
+    "nested": {
+      "rows": 1024,
+      "input": {
+        "bytes": 4195242,
+        "sha256": "e3066d60d0d0482e5baf1374e1f7efdda6e8f298700ce3fcdfaec9cba94a85bc"
+      },
+      "output": {
+        "bytes": 4010,
+        "sha256": "ed464aab5e293cc3c6eb2c3b9b39c05e390c8323b3718134eeb3e64942756252"
+      }
+    },
+    "selected": {
+      "rows": 32,
+      "input": {
+        "bytes": 4194902,
+        "sha256": "1134280d7d679acb99e29052fd389465b7bf4809b08e86d74a0fa43a4ec5503a"
+      },
+      "output": {
+        "bytes": 4194400,
+        "sha256": "0e5cb80cc51879993487c096030fdf7db5cc297779042ed32e73c9f0ffa08ece"
+      }
+    }
+  },
+  "warmups": 1,
+  "measured": 5,
+  "hashes": {
+    "meter.py": "7152868ba5c150231c7e79b3c21e4db7808a6717752c78b5549f5000aff69665",
+    "identity.py": "d921b7637a0f13468702fd3d6aecd9b3d13db3c6113bcf5abf0fe3a6c727c53e",
+    "profiles.py": "7f7b4d54a536720a62bc910d712d0e2dbc1bf93a1837749adeaef6b126adc8ee",
+    "run.py": "38b18c4f8daa1ccd002b6e10c45eea7c807a2abe6be4750486675249cee54bde",
+    "programs.json": "1f2fdab5d86b8aeecdaada76a017e8ccf1f85d69ad2e55645332fb8a5e4b3044"
+  },
+  "logs": {
+    "probes.jsonl": "a6cae5e4776b1f769f2e054799dfdbd32078eeff5282b7fd1e5a9fee6a84927c",
+    "samples.jsonl": "326e04ef800bf82b6073cf5f0e514f9cc7de2168dfbecbb3024edffc28afe98b"
+  }
+}

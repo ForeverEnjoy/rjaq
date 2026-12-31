@@ -1,0 +1,15 @@
+
+// The borrowed range is already a complete value. Use the path and grammar selected by the CLI.
+pub(crate) fn probe_path(input: &[u8], keys: &[Value], counts: &mut crate::probe::Counts) -> Result<Value, String> {
+    let mut reader = Reader::new(input, 0, Syntax::Input);
+    // LOAD_COUNTS
+    let result = reader.next(false, Keep::path(keys, None));
+    // SAVE_COUNTS
+    result?.ok_or_else(|| "empty ready range".to_string())
+}
+
+impl<R: Read + Drop> Stream<R> {
+    pub(crate) fn sample(&mut self, counts: &mut crate::probe::Counts) {
+        // GET_COUNTS
+    }
+}

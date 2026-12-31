@@ -1,0 +1,1052 @@
+{
+  "binaries": {
+    "stable": "649d7c5bd804411583295a50d10bdac29aca4d632bfb7d2eb65a86ddd3ded4b5",
+    "current": "569c6e6b49c1f9f1fa336e0e477c2bb3ee30397b40deba4efb972989b9165624"
+  },
+  "comparisons": [
+    {
+      "case": "small",
+      "mode": "file",
+      "argv": [
+        "-c",
+        "--json-errors",
+        ".n",
+        "small.jsonl"
+      ],
+      "input": "a240ca4808fef01d85a95cd4a912cfa6d51d3e463bc0617c0a321a3227043285",
+      "code": 0,
+      "bytes": 1265146,
+      "stdout_sha256": "aaad3995fa7c43e68b1a5879da3715e1eef675bebcd9d1be50aeeb284c1d41a0",
+      "stderr": ""
+    },
+    {
+      "case": "small",
+      "mode": "pipe",
+      "argv": [
+        "-c",
+        "--json-errors",
+        ".n"
+      ],
+      "input": "a240ca4808fef01d85a95cd4a912cfa6d51d3e463bc0617c0a321a3227043285",
+      "code": 0,
+      "bytes": 1265146,
+      "stdout_sha256": "aaad3995fa7c43e68b1a5879da3715e1eef675bebcd9d1be50aeeb284c1d41a0",
+      "stderr": ""
+    },
+    {
+      "case": "small",
+      "mode": "file",
+      "argv": [
+        "-c",
+        "--json-errors",
+        ".",
+        "small.jsonl"
+      ],
+      "input": "a240ca4808fef01d85a95cd4a912cfa6d51d3e463bc0617c0a321a3227043285",
+      "code": 0,
+      "bytes": 3624442,
+      "stdout_sha256": "a240ca4808fef01d85a95cd4a912cfa6d51d3e463bc0617c0a321a3227043285",
+      "stderr": ""
+    },
+    {
+      "case": "small",
+      "mode": "pipe",
+      "argv": [
+        "-c",
+        "--json-errors",
+        "."
+      ],
+      "input": "a240ca4808fef01d85a95cd4a912cfa6d51d3e463bc0617c0a321a3227043285",
+      "code": 0,
+      "bytes": 3624442,
+      "stdout_sha256": "a240ca4808fef01d85a95cd4a912cfa6d51d3e463bc0617c0a321a3227043285",
+      "stderr": ""
+    },
+    {
+      "case": "small",
+      "mode": "file",
+      "argv": [
+        "-c",
+        "--json-errors",
+        ".n | type",
+        "small.jsonl"
+      ],
+      "input": "a240ca4808fef01d85a95cd4a912cfa6d51d3e463bc0617c0a321a3227043285",
+      "code": 0,
+      "bytes": 1769472,
+      "stdout_sha256": "36c0f8e3cac481338f5f1537e6dd3021da33000a1c13e086bcf071983ce5667e",
+      "stderr": ""
+    },
+    {
+      "case": "small",
+      "mode": "pipe",
+      "argv": [
+        "-c",
+        "--json-errors",
+        ".n | type"
+      ],
+      "input": "a240ca4808fef01d85a95cd4a912cfa6d51d3e463bc0617c0a321a3227043285",
+      "code": 0,
+      "bytes": 1769472,
+      "stdout_sha256": "36c0f8e3cac481338f5f1537e6dd3021da33000a1c13e086bcf071983ce5667e",
+      "stderr": ""
+    },
+    {
+      "case": "small",
+      "mode": "file",
+      "argv": [
+        "-c",
+        "--json-errors",
+        "[.n]",
+        "small.jsonl"
+      ],
+      "input": "a240ca4808fef01d85a95cd4a912cfa6d51d3e463bc0617c0a321a3227043285",
+      "code": 0,
+      "bytes": 1658362,
+      "stdout_sha256": "e1f3af65b606d7253a9bac95343637d092c3b9af3141a3e7b192eaff9d6aa41d",
+      "stderr": ""
+    },
+    {
+      "case": "small",
+      "mode": "pipe",
+      "argv": [
+        "-c",
+        "--json-errors",
+        "[.n]"
+      ],
+      "input": "a240ca4808fef01d85a95cd4a912cfa6d51d3e463bc0617c0a321a3227043285",
+      "code": 0,
+      "bytes": 1658362,
+      "stdout_sha256": "e1f3af65b606d7253a9bac95343637d092c3b9af3141a3e7b192eaff9d6aa41d",
+      "stderr": ""
+    },
+    {
+      "case": "discarded",
+      "mode": "file",
+      "argv": [
+        "-c",
+        "--json-errors",
+        ".n",
+        "discarded.jsonl"
+      ],
+      "input": "1874f6910fd9755300a736841cfd6b1cd933c07eeca5cc45db887a118e449198",
+      "code": 0,
+      "bytes": 86,
+      "stdout_sha256": "5537515ad91ab0ec7c8d3a1f84a7cc81006a1ad7c3d9f24b7d0b2ec0b2261222",
+      "stderr": ""
+    },
+    {
+      "case": "discarded",
+      "mode": "pipe",
+      "argv": [
+        "-c",
+        "--json-errors",
+        ".n"
+      ],
+      "input": "1874f6910fd9755300a736841cfd6b1cd933c07eeca5cc45db887a118e449198",
+      "code": 0,
+      "bytes": 86,
+      "stdout_sha256": "5537515ad91ab0ec7c8d3a1f84a7cc81006a1ad7c3d9f24b7d0b2ec0b2261222",
+      "stderr": ""
+    },
+    {
+      "case": "discarded",
+      "mode": "file",
+      "argv": [
+        "-c",
+        "--json-errors",
+        ".",
+        "discarded.jsonl"
+      ],
+      "input": "1874f6910fd9755300a736841cfd6b1cd933c07eeca5cc45db887a118e449198",
+      "code": 0,
+      "bytes": 4194902,
+      "stdout_sha256": "1874f6910fd9755300a736841cfd6b1cd933c07eeca5cc45db887a118e449198",
+      "stderr": ""
+    },
+    {
+      "case": "discarded",
+      "mode": "pipe",
+      "argv": [
+        "-c",
+        "--json-errors",
+        "."
+      ],
+      "input": "1874f6910fd9755300a736841cfd6b1cd933c07eeca5cc45db887a118e449198",
+      "code": 0,
+      "bytes": 4194902,
+      "stdout_sha256": "1874f6910fd9755300a736841cfd6b1cd933c07eeca5cc45db887a118e449198",
+      "stderr": ""
+    },
+    {
+      "case": "discarded",
+      "mode": "file",
+      "argv": [
+        "-c",
+        "--json-errors",
+        ".n | type",
+        "discarded.jsonl"
+      ],
+      "input": "1874f6910fd9755300a736841cfd6b1cd933c07eeca5cc45db887a118e449198",
+      "code": 0,
+      "bytes": 288,
+      "stdout_sha256": "d6df525f71afa07d8d46fcd67809a220503d7496bf6b789cfbf070fb215dbaf3",
+      "stderr": ""
+    },
+    {
+      "case": "discarded",
+      "mode": "pipe",
+      "argv": [
+        "-c",
+        "--json-errors",
+        ".n | type"
+      ],
+      "input": "1874f6910fd9755300a736841cfd6b1cd933c07eeca5cc45db887a118e449198",
+      "code": 0,
+      "bytes": 288,
+      "stdout_sha256": "d6df525f71afa07d8d46fcd67809a220503d7496bf6b789cfbf070fb215dbaf3",
+      "stderr": ""
+    },
+    {
+      "case": "discarded",
+      "mode": "file",
+      "argv": [
+        "-c",
+        "--json-errors",
+        "[.n]",
+        "discarded.jsonl"
+      ],
+      "input": "1874f6910fd9755300a736841cfd6b1cd933c07eeca5cc45db887a118e449198",
+      "code": 0,
+      "bytes": 150,
+      "stdout_sha256": "53129ab9ba4a4fe2b784ad43e96f0cf19d8ff977ae844d625bcd3df3dfd36cff",
+      "stderr": ""
+    },
+    {
+      "case": "discarded",
+      "mode": "pipe",
+      "argv": [
+        "-c",
+        "--json-errors",
+        "[.n]"
+      ],
+      "input": "1874f6910fd9755300a736841cfd6b1cd933c07eeca5cc45db887a118e449198",
+      "code": 0,
+      "bytes": 150,
+      "stdout_sha256": "53129ab9ba4a4fe2b784ad43e96f0cf19d8ff977ae844d625bcd3df3dfd36cff",
+      "stderr": ""
+    },
+    {
+      "case": "nested",
+      "mode": "file",
+      "argv": [
+        "-c",
+        "--json-errors",
+        ".n",
+        "nested.jsonl"
+      ],
+      "input": "e3066d60d0d0482e5baf1374e1f7efdda6e8f298700ce3fcdfaec9cba94a85bc",
+      "code": 0,
+      "bytes": 4010,
+      "stdout_sha256": "ed464aab5e293cc3c6eb2c3b9b39c05e390c8323b3718134eeb3e64942756252",
+      "stderr": ""
+    },
+    {
+      "case": "nested",
+      "mode": "pipe",
+      "argv": [
+        "-c",
+        "--json-errors",
+        ".n"
+      ],
+      "input": "e3066d60d0d0482e5baf1374e1f7efdda6e8f298700ce3fcdfaec9cba94a85bc",
+      "code": 0,
+      "bytes": 4010,
+      "stdout_sha256": "ed464aab5e293cc3c6eb2c3b9b39c05e390c8323b3718134eeb3e64942756252",
+      "stderr": ""
+    },
+    {
+      "case": "nested",
+      "mode": "file",
+      "argv": [
+        "-c",
+        "--json-errors",
+        ".",
+        "nested.jsonl"
+      ],
+      "input": "e3066d60d0d0482e5baf1374e1f7efdda6e8f298700ce3fcdfaec9cba94a85bc",
+      "code": 0,
+      "bytes": 4195242,
+      "stdout_sha256": "e3066d60d0d0482e5baf1374e1f7efdda6e8f298700ce3fcdfaec9cba94a85bc",
+      "stderr": ""
+    },
+    {
+      "case": "nested",
+      "mode": "pipe",
+      "argv": [
+        "-c",
+        "--json-errors",
+        "."
+      ],
+      "input": "e3066d60d0d0482e5baf1374e1f7efdda6e8f298700ce3fcdfaec9cba94a85bc",
+      "code": 0,
+      "bytes": 4195242,
+      "stdout_sha256": "e3066d60d0d0482e5baf1374e1f7efdda6e8f298700ce3fcdfaec9cba94a85bc",
+      "stderr": ""
+    },
+    {
+      "case": "nested",
+      "mode": "file",
+      "argv": [
+        "-c",
+        "--json-errors",
+        ".n | type",
+        "nested.jsonl"
+      ],
+      "input": "e3066d60d0d0482e5baf1374e1f7efdda6e8f298700ce3fcdfaec9cba94a85bc",
+      "code": 0,
+      "bytes": 9216,
+      "stdout_sha256": "e62b7d8f57073d455ac1c2055fb7965810272a07675846b4b1f2e3a7e299b3d3",
+      "stderr": ""
+    },
+    {
+      "case": "nested",
+      "mode": "pipe",
+      "argv": [
+        "-c",
+        "--json-errors",
+        ".n | type"
+      ],
+      "input": "e3066d60d0d0482e5baf1374e1f7efdda6e8f298700ce3fcdfaec9cba94a85bc",
+      "code": 0,
+      "bytes": 9216,
+      "stdout_sha256": "e62b7d8f57073d455ac1c2055fb7965810272a07675846b4b1f2e3a7e299b3d3",
+      "stderr": ""
+    },
+    {
+      "case": "nested",
+      "mode": "file",
+      "argv": [
+        "-c",
+        "--json-errors",
+        "[.n]",
+        "nested.jsonl"
+      ],
+      "input": "e3066d60d0d0482e5baf1374e1f7efdda6e8f298700ce3fcdfaec9cba94a85bc",
+      "code": 0,
+      "bytes": 6058,
+      "stdout_sha256": "1ca30e2b59c177ef242650d58b02cdba36a136e9a72c32be2dac1b99970d2aba",
+      "stderr": ""
+    },
+    {
+      "case": "nested",
+      "mode": "pipe",
+      "argv": [
+        "-c",
+        "--json-errors",
+        "[.n]"
+      ],
+      "input": "e3066d60d0d0482e5baf1374e1f7efdda6e8f298700ce3fcdfaec9cba94a85bc",
+      "code": 0,
+      "bytes": 6058,
+      "stdout_sha256": "1ca30e2b59c177ef242650d58b02cdba36a136e9a72c32be2dac1b99970d2aba",
+      "stderr": ""
+    },
+    {
+      "case": "selected",
+      "mode": "file",
+      "argv": [
+        "-c",
+        "--json-errors",
+        ".n",
+        "selected.jsonl"
+      ],
+      "input": "1134280d7d679acb99e29052fd389465b7bf4809b08e86d74a0fa43a4ec5503a",
+      "code": 0,
+      "bytes": 4194400,
+      "stdout_sha256": "0e5cb80cc51879993487c096030fdf7db5cc297779042ed32e73c9f0ffa08ece",
+      "stderr": ""
+    },
+    {
+      "case": "selected",
+      "mode": "pipe",
+      "argv": [
+        "-c",
+        "--json-errors",
+        ".n"
+      ],
+      "input": "1134280d7d679acb99e29052fd389465b7bf4809b08e86d74a0fa43a4ec5503a",
+      "code": 0,
+      "bytes": 4194400,
+      "stdout_sha256": "0e5cb80cc51879993487c096030fdf7db5cc297779042ed32e73c9f0ffa08ece",
+      "stderr": ""
+    },
+    {
+      "case": "selected",
+      "mode": "file",
+      "argv": [
+        "-c",
+        "--json-errors",
+        ".",
+        "selected.jsonl"
+      ],
+      "input": "1134280d7d679acb99e29052fd389465b7bf4809b08e86d74a0fa43a4ec5503a",
+      "code": 0,
+      "bytes": 4194902,
+      "stdout_sha256": "1134280d7d679acb99e29052fd389465b7bf4809b08e86d74a0fa43a4ec5503a",
+      "stderr": ""
+    },
+    {
+      "case": "selected",
+      "mode": "pipe",
+      "argv": [
+        "-c",
+        "--json-errors",
+        "."
+      ],
+      "input": "1134280d7d679acb99e29052fd389465b7bf4809b08e86d74a0fa43a4ec5503a",
+      "code": 0,
+      "bytes": 4194902,
+      "stdout_sha256": "1134280d7d679acb99e29052fd389465b7bf4809b08e86d74a0fa43a4ec5503a",
+      "stderr": ""
+    },
+    {
+      "case": "selected",
+      "mode": "file",
+      "argv": [
+        "-c",
+        "--json-errors",
+        ".n | type",
+        "selected.jsonl"
+      ],
+      "input": "1134280d7d679acb99e29052fd389465b7bf4809b08e86d74a0fa43a4ec5503a",
+      "code": 0,
+      "bytes": 288,
+      "stdout_sha256": "340fe1678befbb80a8476a73dbeda190c2a51eb86c80a057c81c8c4f882f39ab",
+      "stderr": ""
+    },
+    {
+      "case": "selected",
+      "mode": "pipe",
+      "argv": [
+        "-c",
+        "--json-errors",
+        ".n | type"
+      ],
+      "input": "1134280d7d679acb99e29052fd389465b7bf4809b08e86d74a0fa43a4ec5503a",
+      "code": 0,
+      "bytes": 288,
+      "stdout_sha256": "340fe1678befbb80a8476a73dbeda190c2a51eb86c80a057c81c8c4f882f39ab",
+      "stderr": ""
+    },
+    {
+      "case": "selected",
+      "mode": "file",
+      "argv": [
+        "-c",
+        "--json-errors",
+        "[.n]",
+        "selected.jsonl"
+      ],
+      "input": "1134280d7d679acb99e29052fd389465b7bf4809b08e86d74a0fa43a4ec5503a",
+      "code": 0,
+      "bytes": 4194464,
+      "stdout_sha256": "671a7207427ed33997dc2b1cbbeec5287b75de31134acf5e2cb0a4f0015dd3a7",
+      "stderr": ""
+    },
+    {
+      "case": "selected",
+      "mode": "pipe",
+      "argv": [
+        "-c",
+        "--json-errors",
+        "[.n]"
+      ],
+      "input": "1134280d7d679acb99e29052fd389465b7bf4809b08e86d74a0fa43a4ec5503a",
+      "code": 0,
+      "bytes": 4194464,
+      "stdout_sha256": "671a7207427ed33997dc2b1cbbeec5287b75de31134acf5e2cb0a4f0015dd3a7",
+      "stderr": ""
+    },
+    {
+      "case": "tail-error",
+      "mode": "file",
+      "argv": [
+        "-c",
+        "--json-errors",
+        ".n",
+        "tail-error.jsonl"
+      ],
+      "input": "ce1a549cfb961e5ebf0128faf9919ff4944bbd5aaceb571c5522769cb86b5c06",
+      "code": 5,
+      "bytes": 2,
+      "stdout_sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "stderr": "{\"kind\":\"diagnostic\",\"line\":2,\"byte\":17,\"file\":\"tail-error.jsonl\",\"category\":\"input\",\"message\":\"input starting at line 2: expected JSON value at byte 17\",\"status\":5,\"code\":\"invalid_input\"}\n"
+    },
+    {
+      "case": "tail-error",
+      "mode": "pipe",
+      "argv": [
+        "-c",
+        "--json-errors",
+        ".n"
+      ],
+      "input": "ce1a549cfb961e5ebf0128faf9919ff4944bbd5aaceb571c5522769cb86b5c06",
+      "code": 5,
+      "bytes": 2,
+      "stdout_sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "stderr": "{\"kind\":\"diagnostic\",\"line\":2,\"byte\":17,\"file\":\"<stdin>\",\"category\":\"input\",\"message\":\"input starting at line 2: expected JSON value at byte 17\",\"status\":5,\"code\":\"invalid_input\"}\n"
+    },
+    {
+      "case": "tail-error",
+      "mode": "file",
+      "argv": [
+        "-c",
+        "--json-errors",
+        ".",
+        "tail-error.jsonl"
+      ],
+      "input": "ce1a549cfb961e5ebf0128faf9919ff4944bbd5aaceb571c5522769cb86b5c06",
+      "code": 5,
+      "bytes": 8,
+      "stdout_sha256": "cedf74272c9fc8db5448283a93277e7e7eb7534b71df3bd8ab35fd9b1b73404c",
+      "stderr": "{\"kind\":\"diagnostic\",\"line\":2,\"byte\":17,\"file\":\"tail-error.jsonl\",\"category\":\"input\",\"message\":\"input starting at line 2: expected JSON value at byte 17\",\"status\":5,\"code\":\"invalid_input\"}\n"
+    },
+    {
+      "case": "tail-error",
+      "mode": "pipe",
+      "argv": [
+        "-c",
+        "--json-errors",
+        "."
+      ],
+      "input": "ce1a549cfb961e5ebf0128faf9919ff4944bbd5aaceb571c5522769cb86b5c06",
+      "code": 5,
+      "bytes": 8,
+      "stdout_sha256": "cedf74272c9fc8db5448283a93277e7e7eb7534b71df3bd8ab35fd9b1b73404c",
+      "stderr": "{\"kind\":\"diagnostic\",\"line\":2,\"byte\":17,\"file\":\"<stdin>\",\"category\":\"input\",\"message\":\"input starting at line 2: expected JSON value at byte 17\",\"status\":5,\"code\":\"invalid_input\"}\n"
+    },
+    {
+      "case": "tail-error",
+      "mode": "file",
+      "argv": [
+        "-c",
+        "--json-errors",
+        ".n | type",
+        "tail-error.jsonl"
+      ],
+      "input": "ce1a549cfb961e5ebf0128faf9919ff4944bbd5aaceb571c5522769cb86b5c06",
+      "code": 5,
+      "bytes": 9,
+      "stdout_sha256": "407abbdd495d1614b621538270224edb777256a1d86941b12f1492afd3f5726e",
+      "stderr": "{\"kind\":\"diagnostic\",\"line\":2,\"byte\":17,\"file\":\"tail-error.jsonl\",\"category\":\"input\",\"message\":\"input starting at line 2: expected JSON value at byte 17\",\"status\":5,\"code\":\"invalid_input\"}\n"
+    },
+    {
+      "case": "tail-error",
+      "mode": "pipe",
+      "argv": [
+        "-c",
+        "--json-errors",
+        ".n | type"
+      ],
+      "input": "ce1a549cfb961e5ebf0128faf9919ff4944bbd5aaceb571c5522769cb86b5c06",
+      "code": 5,
+      "bytes": 9,
+      "stdout_sha256": "407abbdd495d1614b621538270224edb777256a1d86941b12f1492afd3f5726e",
+      "stderr": "{\"kind\":\"diagnostic\",\"line\":2,\"byte\":17,\"file\":\"<stdin>\",\"category\":\"input\",\"message\":\"input starting at line 2: expected JSON value at byte 17\",\"status\":5,\"code\":\"invalid_input\"}\n"
+    },
+    {
+      "case": "tail-error",
+      "mode": "file",
+      "argv": [
+        "-c",
+        "--json-errors",
+        "[.n]",
+        "tail-error.jsonl"
+      ],
+      "input": "ce1a549cfb961e5ebf0128faf9919ff4944bbd5aaceb571c5522769cb86b5c06",
+      "code": 5,
+      "bytes": 4,
+      "stdout_sha256": "acc07b62f23f458923737c4cd4a66bd05d1e71eb4f384003baaf2dcc760d6349",
+      "stderr": "{\"kind\":\"diagnostic\",\"line\":2,\"byte\":17,\"file\":\"tail-error.jsonl\",\"category\":\"input\",\"message\":\"input starting at line 2: expected JSON value at byte 17\",\"status\":5,\"code\":\"invalid_input\"}\n"
+    },
+    {
+      "case": "tail-error",
+      "mode": "pipe",
+      "argv": [
+        "-c",
+        "--json-errors",
+        "[.n]"
+      ],
+      "input": "ce1a549cfb961e5ebf0128faf9919ff4944bbd5aaceb571c5522769cb86b5c06",
+      "code": 5,
+      "bytes": 4,
+      "stdout_sha256": "acc07b62f23f458923737c4cd4a66bd05d1e71eb4f384003baaf2dcc760d6349",
+      "stderr": "{\"kind\":\"diagnostic\",\"line\":2,\"byte\":17,\"file\":\"<stdin>\",\"category\":\"input\",\"message\":\"input starting at line 2: expected JSON value at byte 17\",\"status\":5,\"code\":\"invalid_input\"}\n"
+    },
+    {
+      "case": "empty",
+      "mode": "file",
+      "argv": [
+        "-c",
+        "--json-errors",
+        ".n",
+        "empty.jsonl"
+      ],
+      "input": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "code": 0,
+      "bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": ""
+    },
+    {
+      "case": "empty",
+      "mode": "pipe",
+      "argv": [
+        "-c",
+        "--json-errors",
+        ".n"
+      ],
+      "input": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "code": 0,
+      "bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": ""
+    },
+    {
+      "case": "empty",
+      "mode": "file",
+      "argv": [
+        "-c",
+        "--json-errors",
+        ".",
+        "empty.jsonl"
+      ],
+      "input": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "code": 0,
+      "bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": ""
+    },
+    {
+      "case": "empty",
+      "mode": "pipe",
+      "argv": [
+        "-c",
+        "--json-errors",
+        "."
+      ],
+      "input": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "code": 0,
+      "bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": ""
+    },
+    {
+      "case": "empty",
+      "mode": "file",
+      "argv": [
+        "-c",
+        "--json-errors",
+        ".n | type",
+        "empty.jsonl"
+      ],
+      "input": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "code": 0,
+      "bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": ""
+    },
+    {
+      "case": "empty",
+      "mode": "pipe",
+      "argv": [
+        "-c",
+        "--json-errors",
+        ".n | type"
+      ],
+      "input": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "code": 0,
+      "bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": ""
+    },
+    {
+      "case": "empty",
+      "mode": "file",
+      "argv": [
+        "-c",
+        "--json-errors",
+        "[.n]",
+        "empty.jsonl"
+      ],
+      "input": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "code": 0,
+      "bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": ""
+    },
+    {
+      "case": "empty",
+      "mode": "pipe",
+      "argv": [
+        "-c",
+        "--json-errors",
+        "[.n]"
+      ],
+      "input": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "code": 0,
+      "bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": ""
+    },
+    {
+      "case": "spacing",
+      "mode": "file",
+      "argv": [
+        "-c",
+        "--json-errors",
+        ".n",
+        "spacing.jsonl"
+      ],
+      "input": "6cfa628df88fe7eb6a3851534eaa6d6db89f9d90c18e6ac1f7c87a10f81eb142",
+      "code": 0,
+      "bytes": 23,
+      "stdout_sha256": "579dc563b4ae3bd2e307f41df1163340c9a62aeafdf7e48f2e8355cf99e47640",
+      "stderr": ""
+    },
+    {
+      "case": "spacing",
+      "mode": "pipe",
+      "argv": [
+        "-c",
+        "--json-errors",
+        ".n"
+      ],
+      "input": "6cfa628df88fe7eb6a3851534eaa6d6db89f9d90c18e6ac1f7c87a10f81eb142",
+      "code": 0,
+      "bytes": 23,
+      "stdout_sha256": "579dc563b4ae3bd2e307f41df1163340c9a62aeafdf7e48f2e8355cf99e47640",
+      "stderr": ""
+    },
+    {
+      "case": "spacing",
+      "mode": "file",
+      "argv": [
+        "-c",
+        "--json-errors",
+        ".",
+        "spacing.jsonl"
+      ],
+      "input": "6cfa628df88fe7eb6a3851534eaa6d6db89f9d90c18e6ac1f7c87a10f81eb142",
+      "code": 0,
+      "bytes": 72,
+      "stdout_sha256": "9c43f3c27230e2636c193bebb26ff423407a0dd1b2d36ea2dcea73d5e5842268",
+      "stderr": ""
+    },
+    {
+      "case": "spacing",
+      "mode": "pipe",
+      "argv": [
+        "-c",
+        "--json-errors",
+        "."
+      ],
+      "input": "6cfa628df88fe7eb6a3851534eaa6d6db89f9d90c18e6ac1f7c87a10f81eb142",
+      "code": 0,
+      "bytes": 72,
+      "stdout_sha256": "9c43f3c27230e2636c193bebb26ff423407a0dd1b2d36ea2dcea73d5e5842268",
+      "stderr": ""
+    },
+    {
+      "case": "spacing",
+      "mode": "file",
+      "argv": [
+        "-c",
+        "--json-errors",
+        ".n | type",
+        "spacing.jsonl"
+      ],
+      "input": "6cfa628df88fe7eb6a3851534eaa6d6db89f9d90c18e6ac1f7c87a10f81eb142",
+      "code": 0,
+      "bytes": 53,
+      "stdout_sha256": "2b2a08bb124f0a4b8be37b5ea2f800b73a6e47c004e1f290a9ca4eb3b77ea0f8",
+      "stderr": ""
+    },
+    {
+      "case": "spacing",
+      "mode": "pipe",
+      "argv": [
+        "-c",
+        "--json-errors",
+        ".n | type"
+      ],
+      "input": "6cfa628df88fe7eb6a3851534eaa6d6db89f9d90c18e6ac1f7c87a10f81eb142",
+      "code": 0,
+      "bytes": 53,
+      "stdout_sha256": "2b2a08bb124f0a4b8be37b5ea2f800b73a6e47c004e1f290a9ca4eb3b77ea0f8",
+      "stderr": ""
+    },
+    {
+      "case": "spacing",
+      "mode": "file",
+      "argv": [
+        "-c",
+        "--json-errors",
+        "[.n]",
+        "spacing.jsonl"
+      ],
+      "input": "6cfa628df88fe7eb6a3851534eaa6d6db89f9d90c18e6ac1f7c87a10f81eb142",
+      "code": 0,
+      "bytes": 35,
+      "stdout_sha256": "79a4cf768ba6039cc7d763c7c44f683caa37b7b7ee90c96280ddc4785e6c2b7e",
+      "stderr": ""
+    },
+    {
+      "case": "spacing",
+      "mode": "pipe",
+      "argv": [
+        "-c",
+        "--json-errors",
+        "[.n]"
+      ],
+      "input": "6cfa628df88fe7eb6a3851534eaa6d6db89f9d90c18e6ac1f7c87a10f81eb142",
+      "code": 0,
+      "bytes": 35,
+      "stdout_sha256": "79a4cf768ba6039cc7d763c7c44f683caa37b7b7ee90c96280ddc4785e6c2b7e",
+      "stderr": ""
+    },
+    {
+      "case": "escape",
+      "mode": "file",
+      "argv": [
+        "-c",
+        "--json-errors",
+        ".n",
+        "escape.jsonl"
+      ],
+      "input": "4ba983f0baa1f392f3c5384d1fc2bcdd09c13f7d29cb18609906bf23307dabaf",
+      "code": 0,
+      "bytes": 15,
+      "stdout_sha256": "b62f6f31263911c4d26e47abd4cb69d24b7b91f6680d2167ba490becdf9dba35",
+      "stderr": ""
+    },
+    {
+      "case": "escape",
+      "mode": "pipe",
+      "argv": [
+        "-c",
+        "--json-errors",
+        ".n"
+      ],
+      "input": "4ba983f0baa1f392f3c5384d1fc2bcdd09c13f7d29cb18609906bf23307dabaf",
+      "code": 0,
+      "bytes": 15,
+      "stdout_sha256": "b62f6f31263911c4d26e47abd4cb69d24b7b91f6680d2167ba490becdf9dba35",
+      "stderr": ""
+    },
+    {
+      "case": "escape",
+      "mode": "file",
+      "argv": [
+        "-c",
+        "--json-errors",
+        ".",
+        "escape.jsonl"
+      ],
+      "input": "4ba983f0baa1f392f3c5384d1fc2bcdd09c13f7d29cb18609906bf23307dabaf",
+      "code": 0,
+      "bytes": 65574,
+      "stdout_sha256": "0eebfbe3376bb0b0e0ae1fbd146a262b8d2176f91029bda69ccff77ed104eb46",
+      "stderr": ""
+    },
+    {
+      "case": "escape",
+      "mode": "pipe",
+      "argv": [
+        "-c",
+        "--json-errors",
+        "."
+      ],
+      "input": "4ba983f0baa1f392f3c5384d1fc2bcdd09c13f7d29cb18609906bf23307dabaf",
+      "code": 0,
+      "bytes": 65574,
+      "stdout_sha256": "0eebfbe3376bb0b0e0ae1fbd146a262b8d2176f91029bda69ccff77ed104eb46",
+      "stderr": ""
+    },
+    {
+      "case": "escape",
+      "mode": "file",
+      "argv": [
+        "-c",
+        "--json-errors",
+        ".n | type",
+        "escape.jsonl"
+      ],
+      "input": "4ba983f0baa1f392f3c5384d1fc2bcdd09c13f7d29cb18609906bf23307dabaf",
+      "code": 0,
+      "bytes": 27,
+      "stdout_sha256": "fb49838dd3da0d135254125a814fdaae2f12c209387bdcb435f357f054cb51da",
+      "stderr": ""
+    },
+    {
+      "case": "escape",
+      "mode": "pipe",
+      "argv": [
+        "-c",
+        "--json-errors",
+        ".n | type"
+      ],
+      "input": "4ba983f0baa1f392f3c5384d1fc2bcdd09c13f7d29cb18609906bf23307dabaf",
+      "code": 0,
+      "bytes": 27,
+      "stdout_sha256": "fb49838dd3da0d135254125a814fdaae2f12c209387bdcb435f357f054cb51da",
+      "stderr": ""
+    },
+    {
+      "case": "escape",
+      "mode": "file",
+      "argv": [
+        "-c",
+        "--json-errors",
+        "[.n]",
+        "escape.jsonl"
+      ],
+      "input": "4ba983f0baa1f392f3c5384d1fc2bcdd09c13f7d29cb18609906bf23307dabaf",
+      "code": 0,
+      "bytes": 21,
+      "stdout_sha256": "9efc753b2dffaddeb3683a2156f04a846f3d68f1dae96828e7d81705492bbefb",
+      "stderr": ""
+    },
+    {
+      "case": "escape",
+      "mode": "pipe",
+      "argv": [
+        "-c",
+        "--json-errors",
+        "[.n]"
+      ],
+      "input": "4ba983f0baa1f392f3c5384d1fc2bcdd09c13f7d29cb18609906bf23307dabaf",
+      "code": 0,
+      "bytes": 21,
+      "stdout_sha256": "9efc753b2dffaddeb3683a2156f04a846f3d68f1dae96828e7d81705492bbefb",
+      "stderr": ""
+    },
+    {
+      "case": "outlier",
+      "mode": "file",
+      "argv": [
+        "-c",
+        "--json-errors",
+        ".n",
+        "outlier.jsonl"
+      ],
+      "input": "9189b97c195c967b3b97ef575ee393b8142c7410d447842d783ad9c4411aab05",
+      "code": 0,
+      "bytes": 7,
+      "stdout_sha256": "39654b7e52257c295f49a578bc4fd0dfd8177d46dbea9ac10e623982dd22270c",
+      "stderr": ""
+    },
+    {
+      "case": "outlier",
+      "mode": "pipe",
+      "argv": [
+        "-c",
+        "--json-errors",
+        ".n"
+      ],
+      "input": "9189b97c195c967b3b97ef575ee393b8142c7410d447842d783ad9c4411aab05",
+      "code": 0,
+      "bytes": 7,
+      "stdout_sha256": "39654b7e52257c295f49a578bc4fd0dfd8177d46dbea9ac10e623982dd22270c",
+      "stderr": ""
+    },
+    {
+      "case": "outlier",
+      "mode": "file",
+      "argv": [
+        "-c",
+        "--json-errors",
+        ".",
+        "outlier.jsonl"
+      ],
+      "input": "9189b97c195c967b3b97ef575ee393b8142c7410d447842d783ad9c4411aab05",
+      "code": 0,
+      "bytes": 524320,
+      "stdout_sha256": "9189b97c195c967b3b97ef575ee393b8142c7410d447842d783ad9c4411aab05",
+      "stderr": ""
+    },
+    {
+      "case": "outlier",
+      "mode": "pipe",
+      "argv": [
+        "-c",
+        "--json-errors",
+        "."
+      ],
+      "input": "9189b97c195c967b3b97ef575ee393b8142c7410d447842d783ad9c4411aab05",
+      "code": 0,
+      "bytes": 524320,
+      "stdout_sha256": "9189b97c195c967b3b97ef575ee393b8142c7410d447842d783ad9c4411aab05",
+      "stderr": ""
+    },
+    {
+      "case": "outlier",
+      "mode": "file",
+      "argv": [
+        "-c",
+        "--json-errors",
+        ".n | type",
+        "outlier.jsonl"
+      ],
+      "input": "9189b97c195c967b3b97ef575ee393b8142c7410d447842d783ad9c4411aab05",
+      "code": 0,
+      "bytes": 27,
+      "stdout_sha256": "125fa269343e34e380a61f23bb26ad75fbf6b16188f961bb0c93f8946fafdb22",
+      "stderr": ""
+    },
+    {
+      "case": "outlier",
+      "mode": "pipe",
+      "argv": [
+        "-c",
+        "--json-errors",
+        ".n | type"
+      ],
+      "input": "9189b97c195c967b3b97ef575ee393b8142c7410d447842d783ad9c4411aab05",
+      "code": 0,
+      "bytes": 27,
+      "stdout_sha256": "125fa269343e34e380a61f23bb26ad75fbf6b16188f961bb0c93f8946fafdb22",
+      "stderr": ""
+    },
+    {
+      "case": "outlier",
+      "mode": "file",
+      "argv": [
+        "-c",
+        "--json-errors",
+        "[.n]",
+        "outlier.jsonl"
+      ],
+      "input": "9189b97c195c967b3b97ef575ee393b8142c7410d447842d783ad9c4411aab05",
+      "code": 0,
+      "bytes": 13,
+      "stdout_sha256": "3b43cb1894685c5d706ac63347abc8e52dca775505523cd30aef6c8f03842932",
+      "stderr": ""
+    },
+    {
+      "case": "outlier",
+      "mode": "pipe",
+      "argv": [
+        "-c",
+        "--json-errors",
+        "[.n]"
+      ],
+      "input": "9189b97c195c967b3b97ef575ee393b8142c7410d447842d783ad9c4411aab05",
+      "code": 0,
+      "bytes": 13,
+      "stdout_sha256": "3b43cb1894685c5d706ac63347abc8e52dca775505523cd30aef6c8f03842932",
+      "stderr": ""
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+[
+  {
+    "path": [],
+    "en": "72892d687a6cf1fe16af26eb98e682f4512df1eed69389c685c4f96efe6122de",
+    "zh-CN": "72892d687a6cf1fe16af26eb98e682f4512df1eed69389c685c4f96efe6122de"
+  },
+  {
+    "path": [
+      "Projecting .n from four regular files [1]"
+    ],
+    "en": "2ecde8dbc889e963fcb636524cd0059bcda9083b3142dd32a264f510951c8d95",
+    "zh-CN": "057816d32c790eb7c9a70303c171920ce6ab5dbfd6dcd5de375bcb7b82aeec8e"
+  },
+  {
+    "path": [
+      "Projecting .n from four regular files [1]",
+      "Identical arguments, `-c .n FILE` [1]"
+    ],
+    "en": "320d021567dc4acccec3f36410b3053428cea6c81945469caf54e7240222812b",
+    "zh-CN": "ee3e4a64e4130c3ad0ca6b0eb701c571a031a071bcb70051a496ec8da1eb2d99"
+  },
+  {
+    "path": [
+      "Projecting .n from four regular files [1]",
+      "Native commands with a file argument [1]"
+    ],
+    "en": "75dd68bc120656ebd77c38f95ce56e434920bead82ca38c013d1099ce1f20e88",
+    "zh-CN": "b42c65702d7293ca934484b9f56f7bec8e779f854c885e2b686dfda88ed08bea"
+  },
+  {
+    "path": [
+      "Projecting .n from four regular files [1]",
+      "Native commands with regular-file stdin [1]"
+    ],
+    "en": "7de69276a442f651324225e707ffad0e0af955c4bdd98978126c92606d6ec71e",
+    "zh-CN": "7e8785a828f586641bf8e05774ea55bd1af3dba4489fa3962cfe0149e742bad3"
+  },
+  {
+    "path": [
+      "Projecting .n from four regular files [1]",
+      "Excluded from every case [1]"
+    ],
+    "en": "4cfa7ef2a80b6df75867d445a84f9fa9971057a5184cce8fabd37b2f7e9b5415",
+    "zh-CN": "aa92cf4e57eba10988e6a6cbc0494cd0172bc4d0dd097de36d444c6b24ae9e43"
+  },
+  {
+    "path": [
+      "Projecting .n from four regular files [1]",
+      "Pilot and revised commands [1]"
+    ],
+    "en": "855e5e0422a84589970f22dc4de730aee39d21c83de321fcd0602abd2e9a9a5a",
+    "zh-CN": "e0a053967511e093c897816fcfbef67a500691474bfe8da0554edaceb2464f91"
+  }
+]

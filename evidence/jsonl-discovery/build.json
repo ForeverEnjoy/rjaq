@@ -1,0 +1,30 @@
+{
+  "commit": "55aea31d39ea76ff91b1bb64b9886f09e9aaf78c",
+  "tree": "aa68eceac50c39d9b6857037b843a83ba5c362bb",
+  "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
+  "verified_cli": "569c6e6b49c1f9f1fa336e0e477c2bb3ee30397b40deba4efb972989b9165624",
+  "verified_harness": "657685a29d5d669900cde583fa97dbe9b3a89e3a61bd2dc7081308bf4be39154",
+  "native": 437,
+  "stages": [
+    "core | Setup and proof-checked build | passed | 207.000 s |",
+    "core | Native tests and harness verification | passed | 223.000 s |",
+    "core | Standalone CLI tests | passed | 37.000 s |",
+    "core | Scale and memory | passed | 308.000 s |",
+    "core | Differential tests | passed | 1.000 s |",
+    "core | Planner tests | passed | 6.000 s |",
+    "core | Forward upgrade | passed | 2.000 s |",
+    "core | Same-build upgrade | passed | 0.000 s |",
+    "core | Pinned upstream verification | passed | 58.000 s |"
+  ],
+  "stable": {
+    "version": "rjaq 0.19.0",
+    "sha256": "649d7c5bd804411583295a50d10bdac29aca4d632bfb7d2eb65a86ddd3ded4b5"
+  },
+  "time_digest": "8f691f006f1e922e59889531a641409df3652f95095bf492191dfac1c61c57ab",
+  "affinity": [
+    2
+  ],
+  "cpu": "AMD EPYC 7K83 64-Core Processor",
+  "host": "Shared Linux x86-64"
+}

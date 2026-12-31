@@ -1,0 +1,38 @@
+[
+  {
+    "path": [],
+    "en": "72892d687a6cf1fe16af26eb98e682f4512df1eed69389c685c4f96efe6122de",
+    "zh-CN": "72892d687a6cf1fe16af26eb98e682f4512df1eed69389c685c4f96efe6122de"
+  },
+  {
+    "path": [
+      "JSONL range discovery on four regular files [1]"
+    ],
+    "en": "ec2702a1992196816430365cc41cc494ffd147763e263f0959c16ae9a7727b0b",
+    "zh-CN": "3e5806d9617d810a6ccda04ba15356868958aa119d200d0becae715a11bb7047"
+  },
+  {
+    "path": [
+      "JSONL range discovery on four regular files [1]",
+      "Measured costs [1]"
+    ],
+    "en": "83162d13e54d4e2ea3a708657d3f8c3241fcd1744fcf7182b850edcbe498894b",
+    "zh-CN": "d66ba6b70c24bde0a6353fa4a91ed9434dd779063ca7ca8b0351373aeafd3947"
+  },
+  {
+    "path": [
+      "JSONL range discovery on four regular files [1]",
+      "What was constructed [1]"
+    ],
+    "en": "8d2fcb999d53cf3d316e0ca4d32518f6408449096862a02cdb1a39976a610cfc",
+    "zh-CN": "f8a69d70e2816c1a9e4f279be00bc20d05eef1737c967b786ec8a4d315302718"
+  },
+  {
+    "path": [
+      "JSONL range discovery on four regular files [1]",
+      "Controls and limits [1]"
+    ],
+    "en": "68cb897fbb97e07d833bf2fcb5b2ef4621e970cce33e79ea91cdc00888e42c50",
+    "zh-CN": "f1b9e2ba9b448732279c53bce21a9cc851817f624fb1a926d28f8a2e261e190c"
+  }
+]

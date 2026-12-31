@@ -1,0 +1,38 @@
+[
+  {
+    "path": [],
+    "en": "72892d687a6cf1fe16af26eb98e682f4512df1eed69389c685c4f96efe6122de",
+    "zh-CN": "72892d687a6cf1fe16af26eb98e682f4512df1eed69389c685c4f96efe6122de"
+  },
+  {
+    "path": [
+      "JSONL projection checks for [rjaq #711](https://github.com/Constantine3/rjaq/issues/711) [1]"
+    ],
+    "en": "043df648cc3b024f2c6095ead440f7d07df210b92018c805d7dfa8cbbd83ea11",
+    "zh-CN": "d2805a2c5e082fd271d4acc24a1fc06d40d655043ce8b8bd80ee85f5f7595521"
+  },
+  {
+    "path": [
+      "JSONL projection checks for [rjaq #711](https://github.com/Constantine3/rjaq/issues/711) [1]",
+      "Recompute without downloading any tools [1]"
+    ],
+    "en": "d6cce64e8b9f1f4912ecd28246284b8441f1f6f103abc1f0e0ce3017915c6ec8",
+    "zh-CN": "e40f438b3b8bb29f8f514b13e135d58dd2ddb1df186add3fa7931da35a51bfcb"
+  },
+  {
+    "path": [
+      "JSONL projection checks for [rjaq #711](https://github.com/Constantine3/rjaq/issues/711) [1]",
+      "Measurement and eligibility [1]"
+    ],
+    "en": "1a34da4f94d64e6b1c0d60f7482a6957fec93f96265a69bd78a28ab3d4325609",
+    "zh-CN": "4b6525e9e3396455198bb30c49985021e64728aef5f09ee77876248d7b97c41f"
+  },
+  {
+    "path": [
+      "JSONL projection checks for [rjaq #711](https://github.com/Constantine3/rjaq/issues/711) [1]",
+      "Tool inventory and replay [1]"
+    ],
+    "en": "264602afb5ef4f6dfad4622cebdfcf67e4bbb961178886ea737788839464e657",
+    "zh-CN": "f0afc58b20168ae0456bb0024d54607a46eab7e191e1968733d2f3df5c2d596c"
+  }
+]
